@@ -25,58 +25,42 @@ I am particularly interested in turning emerging technologies into solutions tha
 
 ---
 
+
 ## What I Do
 
 <table>
   <tr>
     <td width="50%" valign="top">
-
-**Technology Leadership & Strategy**
-
-Technology strategy, enterprise architecture, governance, digital transformation, operating models and technology roadmaps.
-
+      <h3>Technology Leadership &amp; Strategy</h3>
+      Technology strategy, enterprise architecture, governance, digital transformation, operating models and technology roadmaps.
     </td>
     <td width="50%" valign="top">
-
-**AI & Machine Learning**
-
-Applied AI engineering, LLM applications, agentic systems, RAG, model evaluation, MLOps and intelligent automation.
-
+      <h3>AI &amp; Machine Learning</h3>
+      Applied AI engineering, LLM applications, agentic systems, RAG, model evaluation, MLOps and intelligent automation.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-
-**Digital Health & Health Informatics**
-
-AI-enabled health systems, digital health platforms, interoperability, health data engineering and offline-first workflows.
-
+      <h3>Digital Health &amp; Health Informatics</h3>
+      AI-enabled health systems, digital health platforms, interoperability, health data engineering and offline-first workflows.
     </td>
     <td width="50%" valign="top">
-
-**Enterprise Architecture**
-
-Distributed systems, API ecosystems, cloud-native platforms, integration architecture and infrastructure modernization.
-
+      <h3>Enterprise Architecture</h3>
+      Distributed systems, API ecosystems, cloud-native platforms, integration architecture and infrastructure modernization.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-
-**Responsible AI & Governance**
-
-AI risk management, model evaluation, human oversight, privacy, security and AI assurance.
-
+      <h3>Responsible AI &amp; Governance</h3>
+      AI risk management, model evaluation, human oversight, privacy, security and AI assurance.
     </td>
     <td width="50%" valign="top">
-
-**Cybersecurity, Telecom & Resilience**
-
-Enterprise security architecture, Zero Trust, security operations, network infrastructure, service assurance and operational resilience.
-
+      <h3>Cybersecurity, Telecom &amp; Resilience</h3>
+      Enterprise security architecture, Zero Trust, security operations, network infrastructure, service assurance and operational resilience.
     </td>
   </tr>
 </table>
+
 
 ## Featured Engineering & Research
 
