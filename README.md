@@ -72,6 +72,8 @@ I am particularly interested in turning emerging technologies into solutions tha
 
 ## Portfolio Architecture at a Glance
 
+<img src="assets/portfolio-lifecycle-motion.svg" alt="Animated lifecycle showing strategy, architecture, engineering, assurance and outcomes" width="100%"/>
+
 <img src="assets/portfolio-domain-map.svg" alt="Architecture map showing separate telecommunications, digital health, AI and machine learning, data science, cybersecurity, AI-native engineering, and technology strategy portfolios under shared engineering standards" width="100%"/>
 
 The portfolios share engineering standards and governance principles while retaining separate domain ownership, evidence and project lifecycles. See the [solution architecture and workflow diagrams](docs/SOLUTION_ARCHITECTURE.md).
