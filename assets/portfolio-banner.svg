@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="390" viewBox="0 0 1400 390" role="img" aria-labelledby="title desc">
+<title id="title">Technology leadership and applied AI portfolio</title>
+<desc id="desc">A dark navy technology architecture visual connecting strategy, enterprise architecture, applied AI engineering, and domain-specific portfolios.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d35"/><stop offset="1" stop-color="#173c59"/></linearGradient>
+  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#37c6d0"/><stop offset="1" stop-color="#6e9eff"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8bb6d0" stroke-opacity=".10" stroke-width="1"/></pattern>
+</defs>
+<rect width="1400" height="390" rx="24" fill="url(#bg)"/><rect width="1400" height="390" rx="24" fill="url(#grid)"/>
+<circle cx="1190" cy="65" r="170" fill="#2e9ca9" opacity=".10"/><circle cx="1190" cy="65" r="110" fill="none" stroke="#56cbd0" stroke-opacity=".25"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f4f8fc">
+ <text x="74" y="93" font-size="19" letter-spacing="4" fill="#72d6dc" font-weight="700">TECHNOLOGY LEADERSHIP • ARCHITECTURE • ENGINEERING</text>
+ <text x="72" y="164" font-size="49" font-weight="700">Strategy into</text><text x="72" y="222" font-size="49" font-weight="700">engineered outcomes.</text>
+ <text x="76" y="266" font-size="20" fill="#c5d7e5">Enterprise architecture · Applied AI/ML · Digital transformation</text>
+ <text x="76" y="296" font-size="20" fill="#c5d7e5">Governance · Telecom intelligence · Digital health</text>
+</g>
+<g stroke="url(#glow)" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M850 110H1000V170H1115"/><path d="M850 195H1020V195H1115"/><path d="M850 280H1000V220H1115"/>
+ <path d="M1115 170V220"/><path d="M1115 195H1240"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+ <rect x="720" y="84" width="130" height="52" rx="12" fill="#213d59" stroke="#58cbd3"/><text x="785" y="116" fill="#fff" font-size="16" font-weight="600">STRATEGY</text>
+ <rect x="720" y="169" width="130" height="52" rx="12" fill="#213d59" stroke="#58cbd3"/><text x="785" y="201" fill="#fff" font-size="16" font-weight="600">ARCHITECTURE</text>
+ <rect x="720" y="254" width="130" height="52" rx="12" fill="#213d59" stroke="#58cbd3"/><text x="785" y="286" fill="#fff" font-size="16" font-weight="600">ENGINEERING</text>
+ <rect x="1115" y="143" width="180" height="104" rx="16" fill="#1e5366" stroke="#7be0dc" stroke-width="2"/><text x="1205" y="184" fill="#fff" font-size="17" font-weight="700">MEASURABLE</text><text x="1205" y="210" fill="#fff" font-size="17" font-weight="700">VALUE</text>
+</g>
+<text x="76" y="356" fill="#8fb0c7" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="1.5">DEREJE MITIKU JARA  |  DJM2050</text>
+</svg>
