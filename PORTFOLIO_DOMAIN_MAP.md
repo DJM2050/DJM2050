@@ -1,0 +1,32 @@
+# Portfolio Domain & Sector Structure
+
+This index keeps different industries and technical disciplines separate. Projects are grouped by their primary domain; shared technologies do not make two domains the same portfolio.
+
+## Domain groups
+
+| Domain / group | Scope | Primary repository or current home | Boundary |
+|---|---|---|---|
+| **Telecommunications** | RAN, transport, core/service assurance, QoS, energy, network analytics, inventory, site readiness and telecom visual inspection | [Telecom ML & AI Engineering](https://github.com/DJM2050/Telecom-ML-AI-Engineering) | Telecom-specific datasets, project numbering, tests, dashboards, documentation and roadmap stay together here. |
+| **Cybersecurity** | Security architecture, Zero Trust, threat detection, AI security, security testing, cyber risk, security operations and resilience | Cybersecurity capabilities currently appear in the [BARI AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0); a dedicated cybersecurity portfolio should remain a separate domain/repository when established. | Do not place cybersecurity projects inside the telecom project sequence. Telecom security controls may be referenced as dependencies, not reclassified as telecom AI projects. |
+| **Digital Health & Health Informatics** | Clinical and public-health workflows, digital health platforms, FHIR/HL7, DHIS2/eCHIS integration, health AI/ML and offline-first systems | [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio) | Health-specific workflows, terminology, interoperability, safety, privacy and evaluation remain within the health portfolio. |
+| **AI/ML & Agentic Engineering** | General-purpose AI engineering, agent frameworks, RAG, model evaluation, orchestration, inference, MLOps and AI security research | [BARI AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) | This is a technology capability portfolio. Sector-specific implementations belong in their sector repositories; reusable components can be linked or versioned. |
+| **Data Science & Machine Learning** | General data analysis, statistical learning, model development and reusable ML exercises | [Data-Science-Project](https://github.com/DJM2050/Data-Science-Project), [MLEProjects](https://github.com/DJM2050/MLEProjects), [AI_Engineer-Projects](https://github.com/DJM2050/AI_Engineer-Projects) | Keep general learning and reusable methods separate from domain-specific delivery portfolios. |
+| **AI-Native Software Engineering** | AI-assisted software engineering, agentic development workflows, engineering automation and software quality | [AI-Native Engineering Portfolio](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0) | Software engineering practices are not a substitute for sector ownership or sector-specific validation. |
+| **Technology Strategy, Governance & Enterprise Architecture** | Enterprise architecture, IT governance, technology strategy, operating models, risk and transformation | Profile-level leadership and research area; related evidence is linked from the relevant sector and engineering repositories | Cross-cutting governance capability; do not combine unrelated project backlogs into one sector folder. |
+
+## Classification rules
+
+1. **One primary owner:** Every project has one primary domain and one accountable project group.
+2. **No mixed sector folders:** Telecom, cybersecurity, digital health and other sectors do not share a project directory merely because they use Python, AI, cloud or data engineering.
+3. **Cross-domain integration is explicit:** A project spanning domains is documented as an integration project with named contributing domains, interfaces, data boundaries and owners. It is not used to merge the source portfolios.
+4. **Shared components are reusable, not duplicated blindly:** Common libraries, CI templates, security controls and evaluation utilities may be maintained in a shared engineering layer and consumed by domain repositories.
+5. **Evidence stays with the project:** Each domain maintains its own README, architecture, maturity status, datasets/provenance, tests, evaluation and roadmap.
+6. **Do not imply a standalone portfolio exists before it does:** Where a domain currently has work embedded in a broader repository, identify that home transparently until a dedicated repository is created.
+
+## Current telecom repository boundary
+
+[Telecom-ML-AI-Engineering](https://github.com/DJM2050/Telecom-ML-AI-Engineering) is a telecommunications-only portfolio. Its 17 project suites remain grouped under telecom engineering. Cybersecurity is a separate domain and should not be added as another numbered telecom project. Telecom-specific security requirements may be documented within telecom architecture as controls and dependencies.
+
+## Recommended next separation
+
+Establish a dedicated **Cybersecurity Engineering** repository when the cybersecurity work is ready to be organized as a coherent portfolio. Move or reproduce only explicitly cybersecurity-owned projects there after reviewing their history, dependencies and licenses; preserve the original BARI AI/ML portfolio and avoid breaking existing project links.
