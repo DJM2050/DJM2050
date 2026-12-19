@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/portfolio-banner.svg" alt="Technology leadership, enterprise architecture and applied AI engineering portfolio banner" width="100%"/>
+
 # Dereje Mitiku Jara
 
 ### Technology Executive | AI & Digital Transformation | Enterprise Architecture | AI/ML Engineering
@@ -19,7 +21,7 @@ My experience and independent engineering work span enterprise architecture, AI 
 
 I am particularly interested in turning emerging technologies into solutions that are secure, scalable, interoperable and sustainable in real operating environments.
 
-[Explore my repositories](https://github.com/DJM2050?tab=repositories) · [Portfolio domain map](PORTFOLIO_DOMAIN_MAP.md) · [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio) · [BARI AI/ML Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0)
+[Explore my repositories](https://github.com/DJM2050?tab=repositories) · [Portfolio domain map](PORTFOLIO_DOMAIN_MAP.md) · [Solution architecture](docs/SOLUTION_ARCHITECTURE.md) · [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio) · [BARI AI/ML Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0)
 
 </div>
 
@@ -67,6 +69,12 @@ I am particularly interested in turning emerging technologies into solutions tha
     </tr>
 </table>
 
+
+## Portfolio Architecture at a Glance
+
+<img src="assets/portfolio-domain-map.svg" alt="Architecture map showing separate telecommunications, digital health, AI and machine learning, data science, cybersecurity, AI-native engineering, and technology strategy portfolios under shared engineering standards" width="100%"/>
+
+The portfolios share engineering standards and governance principles while retaining separate domain ownership, evidence and project lifecycles. See the [solution architecture and workflow diagrams](docs/SOLUTION_ARCHITECTURE.md).
 
 ## Featured Engineering & Research
 
