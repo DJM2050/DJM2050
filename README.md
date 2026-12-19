@@ -154,19 +154,13 @@ An end-to-end telecom engineering portfolio applying machine learning, applied A
 
 ### 04 · AI-Native Engineering & Enterprise Architecture
 
-An AI-native engineering companion repository covering agent harnesses, software quality automation, secure tool use and enterprise AI patterns. Its current project catalogue overlaps materially with the BARI AI/ML portfolio; the two repositories are being reviewed for consolidation and distinct evidence before they are presented as independent project sets.
+AI-native engineering, agent harnesses, software quality automation and enterprise AI patterns are now consolidated under the **BARI Technologies AI/ML & Agentic Engineering Portfolio**, which is the canonical active repository.
 
-**Focus areas**
-
-- Agentic software engineering and workflow orchestration.
-- Secure tool execution and sandboxing concepts.
-- AI-assisted code review and software reliability.
-- Engineering evaluation, quality gates and regression testing.
-- Enterprise RAG and AI platform architecture.
-- Intelligent automation and operational intelligence.
+The earlier AI-Native repository is retained only as a legacy companion for continuity; its project catalogue is not counted as a separate portfolio.
 
 <p>
-  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI--Native%20Engineering-315B75?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native Engineering Portfolio"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-Canonical%20BARI%20AI%20Engineering-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore canonical BARI AI engineering portfolio"></a>
+  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/LEGACY-Companion%20Repository-6B7280?style=for-the-badge&logo=github&logoColor=white" alt="Open legacy companion repository"></a>
 </p>
 
 ### 05 · Data Science & Enterprise AI Architecture
