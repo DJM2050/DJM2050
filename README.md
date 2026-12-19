@@ -155,7 +155,9 @@ An engineering initiative exploring AI-native software development, reusable ent
 - Enterprise RAG and AI platform architecture.
 - Intelligent automation and operational intelligence.
 
-[Explore the AI-Native Engineering Portfolio →](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0)
+<p>
+  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI--Native%20Engineering-315B75?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native Engineering Portfolio"></a>
+</p>
 
 ### 05 · Data Science & Machine Learning
 
@@ -166,6 +168,12 @@ Practical work in data science, machine learning engineering, analytical workflo
 | Data Science | [Data-Science-Project](https://github.com/DJM2050/Data-Science-Project) |
 | Machine Learning Engineering | [MLEProjects](https://github.com/DJM2050/MLEProjects) |
 | AI Engineering | [AI_Engineer-Projects](https://github.com/DJM2050/AI_Engineer-Projects) |
+
+<p>
+  <a href="https://github.com/DJM2050/Data-Science-Project"><img src="https://img.shields.io/badge/EXPLORE-Data%20Science-276749?style=for-the-badge&logo=github&logoColor=white" alt="Explore Data Science Project"></a>
+  <a href="https://github.com/DJM2050/MLEProjects"><img src="https://img.shields.io/badge/EXPLORE-Machine%20Learning-8A4B08?style=for-the-badge&logo=github&logoColor=white" alt="Explore Machine Learning Projects"></a>
+  <a href="https://github.com/DJM2050/AI_Engineer-Projects"><img src="https://img.shields.io/badge/EXPLORE-AI%20Engineering-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI Engineering Projects"></a>
+</p>
 
 ---
 
