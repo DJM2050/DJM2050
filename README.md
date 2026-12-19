@@ -55,10 +55,20 @@ I am particularly interested in turning emerging technologies into solutions tha
       AI risk management, model evaluation, human oversight, privacy, security and AI assurance.
     </td>
     <td width="50%" valign="top">
-      <h3>Cybersecurity, Telecom &amp; Resilience</h3>
-      Telecom AI/ML, RAN intelligence, AI-RAN advisory patterns, network assurance, predictive maintenance, inventory analytics, visual inspection, Zero Trust and operational resilience.
+      <h3>Cybersecurity</h3>
+      Security architecture, Zero Trust, AI security, threat detection, security governance, risk management and cyber resilience.
     </td>
   </tr>
+    <tr>
+      <td width="50%" valign="top">
+        <h3>Telecommunications</h3>
+        RAN and network intelligence, AI-RAN advisory patterns, network assurance, predictive maintenance, QoS, energy, inventory analytics and field inspection.
+      </td>
+      <td width="50%" valign="top">
+        <h3>Cybersecurity</h3>
+        Security architecture, Zero Trust, AI security, threat detection, security governance, risk management and cyber resilience.
+      </td>
+    </tr>
 </table>
 
 
