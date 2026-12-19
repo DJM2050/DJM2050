@@ -21,7 +21,7 @@ My experience and independent engineering work span enterprise architecture, AI 
 
 I am particularly interested in turning emerging technologies into solutions that are secure, scalable, interoperable and sustainable in real operating environments.
 
-[Explore my repositories](https://github.com/DJM2050?tab=repositories) · [Portfolio domain map](PORTFOLIO_DOMAIN_MAP.md) · [Solution architecture](docs/SOLUTION_ARCHITECTURE.md) · [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio) · [BARI AI/ML Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0)
+[Explore my repositories](https://github.com/DJM2050?tab=repositories) · [Portfolio domain map](PORTFOLIO_DOMAIN_MAP.md) · [Portfolio product standard](docs/PORTFOLIO_PRODUCT_STANDARD.md) · [Solution architecture](docs/SOLUTION_ARCHITECTURE.md) · [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio) · [BARI AI/ML Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0)
 
 </div>
 
