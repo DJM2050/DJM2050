@@ -159,7 +159,7 @@ A specialist engineering portfolio focused on AI-assisted software delivery, aut
 **Active engineering projects**
 - Project 35: AI-Native SDLC Control System — planning, independent test/review/verification gates and human release authorization.
 - Project 36: Repository Intelligence & Change Impact Analyzer — Python dependency graphs, transitive impact and affected-test inference.
-- Project 37: Agent Workspace Guard — path, secret, symlink, resource and staged-artifact integrity controls.
+- Project 37: Agent Workspace Guard — path, secret, symlink, resource and staged-artifact integrity controls.\n- Project 38: Signed Evidence Bundle & Release Attestation — Ed25519 signatures, candidate digests and trusted-key verification.
 
 <p>
   <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI--Native%20Software%20Engineering-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native Software Engineering Portfolio"></a>
