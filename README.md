@@ -152,16 +152,21 @@ An end-to-end telecom engineering portfolio applying machine learning, applied A
 
 **Engineering safeguards:** The portfolio uses synthetic and public datasets; no carrier production data or customer-identifiable information is included. “Validated” refers to the documented software prototype and its automated tests—not carrier-grade readiness, live-network deployment, field performance or production authorization. Network-changing actions remain subject to policy controls and explicit human approval.
 
-### 04 · AI-Native Engineering & Enterprise Architecture
+### 04 · AI-Native Software Engineering & Enterprise Architecture
 
-AI-native engineering, agent harnesses, software quality automation and enterprise AI patterns are now consolidated under the **BARI Technologies AI/ML & Agentic Engineering Portfolio**, which is the canonical active repository.
+A specialist engineering portfolio focused on AI-assisted software delivery, autonomous SDLC workflows, repository intelligence, engineering quality gates and bounded agent workspaces. It complements the BARI AI/ML portfolio rather than duplicating its broad model, RAG and MLOps catalogue.
 
-The earlier AI-Native repository is retained only as a legacy companion for continuity; its project catalogue is not counted as a separate portfolio.
+**Active engineering projects**
+- Project 35: AI-Native SDLC Control System — planning, independent test/review/verification gates and human release authorization.
+- Project 36: Repository Intelligence & Change Impact Analyzer — Python dependency graphs, transitive impact and affected-test inference.
+- Project 37: Agent Workspace Guard — path, secret, symlink, resource and staged-artifact integrity controls.
 
 <p>
-  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-Canonical%20BARI%20AI%20Engineering-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore canonical BARI AI engineering portfolio"></a>
-  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/LEGACY-Companion%20Repository-6B7280?style=for-the-badge&logo=github&logoColor=white" alt="Open legacy companion repository"></a>
+  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI--Native%20Software%20Engineering-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native Software Engineering Portfolio"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20AI%2FML%20Portfolio-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI AI/ML Portfolio"></a>
 </p>
+
+> **Evidence boundary:** These are tested reference prototypes. The workspace guard is not an operating-system sandbox, and the integrated demo does not execute generated code or deploy software.
 
 ### 05 · Data Science & Enterprise AI Architecture
 
