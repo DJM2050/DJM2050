@@ -65,8 +65,8 @@ I am particularly interested in turning emerging technologies into solutions tha
         RAN and network intelligence, AI-RAN advisory patterns, network assurance, predictive maintenance, QoS, energy, inventory analytics and field inspection.
       </td>
       <td width="50%" valign="top">
-        <h3>Cybersecurity</h3>
-        Security architecture, Zero Trust, AI security, threat detection, security governance, risk management and cyber resilience.
+        <h3> </h3>
+        Domain maintained separately from cybersecurity and other sector portfolios.
       </td>
     </tr>
 </table>
