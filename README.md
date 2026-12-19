@@ -56,7 +56,7 @@ I am particularly interested in turning emerging technologies into solutions tha
     </td>
     <td width="50%" valign="top">
       <h3>Cybersecurity, Telecom &amp; Resilience</h3>
-      Enterprise security architecture, Zero Trust, security operations, network infrastructure, service assurance and operational resilience.
+      Telecom AI/ML, RAN intelligence, AI-RAN advisory patterns, network assurance, predictive maintenance, inventory analytics, visual inspection, Zero Trust and operational resilience.
     </td>
   </tr>
 </table>
@@ -106,7 +106,37 @@ A structured engineering portfolio comprising **34 projects and 35 runnable demo
   <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20AI%2FML%20%26%20AGENTIC-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI AI/ML Agentic Portfolio"></a>
 </p>
 
-### 03 · AI-Native Engineering & Enterprise Architecture
+### 03 · Telecom AI/ML & Network Intelligence Engineering
+
+An end-to-end telecom engineering portfolio applying machine learning, applied AI, data engineering and operational analytics across RAN, transport, site infrastructure, energy, QoS, inventory and network operations.
+
+<p>
+  <a href="https://github.com/DJM2050/Telecom-ML-AI-Engineering"><img src="https://img.shields.io/badge/EXPLORE-Telecom%20AI%2FML%20Engineering-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore Telecom ML and AI Engineering"></a>
+  <img src="https://img.shields.io/badge/17-Project%20Suites-176B87?style=for-the-badge" alt="17 project suites">
+  <img src="https://img.shields.io/badge/209-Automated%20Tests-238636?style=for-the-badge" alt="209 automated tests">
+</p>
+
+**Integrated project coverage**
+
+| Engineering domain | Selected projects and capabilities |
+|---|---|
+| **RAN & network intelligence** | RAN KPI intelligence, fault prediction, traffic forecasting, QoS degradation prediction and AI-RAN KPI forecasting advisory patterns. |
+| **Reliability & energy** | Predictive maintenance, network KPI anomaly detection, site energy analytics and explainable risk prioritization. |
+| **GenAI & governed operations** | Telecom RAG copilot with cited evidence and access controls; governed operations workflows with risk tiers, independent approvals and tamper-evident audit trails. |
+| **Network planning & assurance** | Deterministic network digital-twin scenarios, integrated multi-domain network assurance and a read-only Telecom Operations Intelligence API. |
+| **Inventory & field intelligence** | Purchase-order/warehouse/deployed-asset reconciliation, site readiness analytics, PyTorch-based equipment visual inspection and tower/antenna inspection workflows with human review. |
+| **Data integration** | RAN, transport, energy and operations data adapters, reconciliation, canonical datasets and data-quality reporting. |
+
+**Verified engineering baseline — 19 December 2026**
+
+- **17 project suites** with documented prototype deliverables.
+- **209 automated tests** and **18 successful workflow jobs** in the latest verified baseline.
+- CI validation includes the integrated Project 09 evidence workflow and the restricted Project 13 Docker runtime smoke test.
+- [Latest verified CI run](https://github.com/DJM2050/Telecom-ML-AI-Engineering/actions/runs/50476598068) · [Validation report](https://github.com/DJM2050/Telecom-ML-AI-Engineering/blob/main/docs/VALIDATION_REPORT.md) · [Project status register](https://github.com/DJM2050/Telecom-ML-AI-Engineering/blob/main/docs/PROJECT_STATUS.md)
+
+**Engineering safeguards:** The portfolio uses synthetic and public datasets; no carrier production data or customer-identifiable information is included. “Validated” refers to the documented software prototype and its automated tests—not carrier-grade readiness, live-network deployment, field performance or production authorization. Network-changing actions remain subject to policy controls and explicit human approval.
+
+### 04 · AI-Native Engineering & Enterprise Architecture
 
 An engineering initiative exploring AI-native software development, reusable enterprise engineering patterns and the architecture required to integrate AI capabilities into software and business platforms.
 
@@ -121,7 +151,7 @@ An engineering initiative exploring AI-native software development, reusable ent
 
 [Explore the AI-Native Engineering Portfolio →](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0)
 
-### 04 · Data Science & Machine Learning
+### 05 · Data Science & Machine Learning
 
 Practical work in data science, machine learning engineering, analytical workflows and AI application development.
 
