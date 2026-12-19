@@ -154,7 +154,7 @@ An end-to-end telecom engineering portfolio applying machine learning, applied A
 
 ### 04 · AI-Native Engineering & Enterprise Architecture
 
-An engineering initiative exploring AI-native software development, reusable enterprise engineering patterns and the architecture required to integrate AI capabilities into software and business platforms.
+An AI-native engineering companion repository covering agent harnesses, software quality automation, secure tool use and enterprise AI patterns. Its current project catalogue overlaps materially with the BARI AI/ML portfolio; the two repositories are being reviewed for consolidation and distinct evidence before they are presented as independent project sets.
 
 **Focus areas**
 
@@ -169,20 +169,18 @@ An engineering initiative exploring AI-native software development, reusable ent
   <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI--Native%20Engineering-315B75?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native Engineering Portfolio"></a>
 </p>
 
-### 05 · Data Science & Machine Learning
+### 05 · Data Science & Enterprise AI Architecture
 
-Practical work in data science, machine learning engineering, analytical workflows and AI application development.
+A focused notebook portfolio for applied data science, alongside a separate enterprise AI operations and voice-intelligence solution architecture portfolio.
 
 | Portfolio | Repository |
 |---|---|
-| Data Science | [Data-Science-Project](https://github.com/DJM2050/Data-Science-Project) |
-| Machine Learning Engineering | [MLEProjects](https://github.com/DJM2050/MLEProjects) |
-| AI Engineering | [AI_Engineer-Projects](https://github.com/DJM2050/AI_Engineer-Projects) |
+| Data Science & Applied ML | [Data-Science-Project](https://github.com/DJM2050/Data-Science-Project) |
+| Enterprise AI Operations & Voice Intelligence | [AI_Engineer-Projects](https://github.com/DJM2050/AI_Engineer-Projects) |
 
 <p>
   <a href="https://github.com/DJM2050/Data-Science-Project"><img src="https://img.shields.io/badge/EXPLORE-Data%20Science-276749?style=for-the-badge&logo=github&logoColor=white" alt="Explore Data Science Project"></a>
-  <a href="https://github.com/DJM2050/MLEProjects"><img src="https://img.shields.io/badge/EXPLORE-Machine%20Learning-8A4B08?style=for-the-badge&logo=github&logoColor=white" alt="Explore Machine Learning Projects"></a>
-  <a href="https://github.com/DJM2050/AI_Engineer-Projects"><img src="https://img.shields.io/badge/EXPLORE-AI%20Engineering-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI Engineering Projects"></a>
+  <a href="https://github.com/DJM2050/AI_Engineer-Projects"><img src="https://img.shields.io/badge/EXPLORE-Enterprise%20AI%20Architecture-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore Enterprise AI Operations Portfolio"></a>
 </p>
 
 ---
