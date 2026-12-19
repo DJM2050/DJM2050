@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="t d">
+<title id="t">Animated engineering lifecycle</title><desc id="d">Animated data pulses move through strategy, architecture, engineering, assurance and measurable outcomes.</desc>
+<rect width="1200" height="250" rx="20" fill="#101d35"/>
+<text x="600" y="42" text-anchor="middle" fill="#f4f8fc" font-family="Arial" font-size="22" font-weight="700">FROM STRATEGY TO EVIDENCE-LED OUTCOMES</text>
+<path id="route" d="M120 135H1080" fill="none" stroke="#416b82" stroke-width="5" stroke-linecap="round"/>
+<path d="M120 135H1080" fill="none" stroke="#58d2d3" stroke-width="3" stroke-dasharray="10 18" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-112" dur="3s" repeatCount="indefinite"/></path>
+<g font-family="Arial" text-anchor="middle" font-size="16" font-weight="700">
+ <g><circle cx="120" cy="135" r="34" fill="#214e68" stroke="#69d6db" stroke-width="2"/><text x="120" y="141" fill="#fff">01</text><text x="120" y="202" fill="#dceaf1">STRATEGY</text></g>
+ <g><circle cx="360" cy="135" r="34" fill="#214e68" stroke="#69d6db" stroke-width="2"/><text x="360" y="141" fill="#fff">02</text><text x="360" y="202" fill="#dceaf1">ARCHITECTURE</text></g>
+ <g><circle cx="600" cy="135" r="34" fill="#214e68" stroke="#69d6db" stroke-width="2"/><text x="600" y="141" fill="#fff">03</text><text x="600" y="202" fill="#dceaf1">ENGINEERING</text></g>
+ <g><circle cx="840" cy="135" r="34" fill="#214e68" stroke="#69d6db" stroke-width="2"/><text x="840" y="141" fill="#fff">04</text><text x="840" y="202" fill="#dceaf1">ASSURANCE</text></g>
+ <g><circle cx="1080" cy="135" r="34" fill="#1d5a59" stroke="#7be1c3" stroke-width="2"/><text x="1080" y="141" fill="#fff">05</text><text x="1080" y="202" fill="#dceaf1">OUTCOMES</text></g>
+</g>
+<circle r="7" fill="#a2ffff"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></circle>
+<circle r="5" fill="#a2ffff" opacity=".7"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+</svg>
