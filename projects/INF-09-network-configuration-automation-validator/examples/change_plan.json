@@ -1,0 +1,13 @@
+{
+  "change_id": "CHG-SAMPLE-1042",
+  "approval_status": "approved",
+  "approval_gate": true,
+  "devices": [
+    {"id": "edge-01", "hostname": "edge-01.example.test", "platform": "ios-xe", "management_address": "192.0.2.10"}
+  ],
+  "tasks": [
+    {"name": "backup_config", "device_id": "edge-01"},
+    {"name": "validate_candidate", "device_id": "edge-01"},
+    {"name": "verify_state", "device_id": "edge-01"}
+  ]
+}
