@@ -3,11 +3,13 @@ name: INF-01 Architecture Workbench
 on:
   push:
     paths:
-      - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**"
+      - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**
+      - "projects/INF-02-data-centre-capacity-resilience-planner/**""
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
-      - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**"
+      - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**
+      - "projects/INF-02-data-centre-capacity-resilience-planner/**""
       - ".github/workflows/inf-01-architecture-workbench.yml"
   workflow_dispatch:
 
@@ -24,5 +26,9 @@ jobs:
           python-version: "3.12"
       - name: Run unit tests
         run: python -m unittest discover -s projects/INF-01-enterprise-infrastructure-architecture-workbench/tests -v
-      - name: Validate example architecture
+      - name: Run INF-02 capacity planner tests
+        run: python -m unittest discover -s projects/INF-02-data-centre-capacity-resilience-planner/tests -v
+      - name: Validate INF-01 example architecture
         run: python projects/INF-01-enterprise-infrastructure-architecture-workbench/src/architecture_workbench.py validate projects/INF-01-enterprise-infrastructure-architecture-workbench/examples/enterprise_architecture.json
+      - name: Evaluate INF-02 sample capacity
+        run: python projects/INF-02-data-centre-capacity-resilience-planner/src/capacity_planner.py projects/INF-02-data-centre-capacity-resilience-planner/examples/site_capacity.json
