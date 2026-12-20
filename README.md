@@ -61,30 +61,20 @@ A distinct security engineering domain covering enterprise defence architecture,
 
 ## Enterprise Infrastructure, Cloud & Network Engineering
 
-A dedicated portfolio domain for the architecture, modernization, automation and governance of enterprise technology foundations. It connects data-centre and hybrid-cloud design with enterprise networking, software-defined infrastructure, platform engineering and IT service management.
+Enterprise technology foundations across **data centres, hybrid cloud, enterprise networks, SDN, software platforms, automation and IT service delivery**—designed for resilience, security, scalability and operational control.
 
-<p align="center"><img src="assets/showcase/enterprise-infrastructure-reference-architecture.svg" alt="Enterprise infrastructure reference architecture connecting users and sites, enterprise network and SDN, data-centre and hybrid-cloud platforms, applications and shared security, observability, resilience and IT service management controls" width="100%"/></p>
+<p align="center"><img src="assets/showcase/enterprise-infrastructure-reference-architecture.svg" alt="Enterprise infrastructure reference architecture connecting enterprise networks, data centres, hybrid cloud, applications, security, observability and IT service management" width="100%"/></p>
 
-<p align="center"><img src="assets/showcase/enterprise-infrastructure-engineering-lifecycle.svg" alt="Enterprise infrastructure engineering lifecycle mapping all 18 projects across business service context, infrastructure and cloud foundations, networking, software, IT operations, observability, assurance and governance" width="100%"/></p>
+**18 engineering projects** cover infrastructure architecture, data-centre capacity, virtualization, backup and disaster recovery, cloud governance and FinOps, IPAM, SDN, network automation, observability, CMDB, ITSM, API integration, configuration assurance, site readiness and technology investment governance.
 
-**Engineering workstreams**
+**Professional experience:** Technology operations across 500+ bank branches; university infrastructure supporting 2,000+ computers; Microsoft 365 adoption and training reaching approximately 35,000 users; and multi-region telecom technology operations.
 
-| Workstream | Planned engineering evidence |
-|---|---|
-| **Data centres & core infrastructure** | Tier III-aligned reference designs, compute/storage capacity models, virtualization patterns, backup, disaster recovery and resilience assessments. |
-| **Cloud & hybrid platforms** | AWS, Azure and OCI architecture patterns, landing-zone controls, workload placement, cloud governance and FinOps models. |
-| **Enterprise networking & SDN** | LAN/WAN architecture, routing and switching labs, SD-WAN/SDN control-plane simulations, network automation and configuration compliance. |
-| **Infrastructure automation & observability** | Ansible automation, infrastructure-as-code examples, telemetry pipelines, service health dashboards and anomaly detection. |
-| **Software & enterprise integration** | API gateways, identity integration, middleware, platform services, databases and workflow automation. |
-| **IT services & operations** | ITSM workflows, CMDB relationship models, incident/problem/change processes, SLA reporting, capacity and availability management. |
-| **Security & continuity** | Zero Trust reference patterns, privileged access, segmentation, backup assurance, recovery exercises and evidence-based control checks. |
-
-**Published baseline:** 18 runnable Python reference prototypes are published, with a local integrated operations lab connecting CMDB context, telemetry assessment, event correlation, ITSM lifecycle and investment-governance checks. The shared CI workflow tests the individual prototypes and the integrated lab. All examples use synthetic or declared records; none is a live production integration. Each project identifies assumptions, tests, limitations and validation status.
-
-<p>
-  <a href="docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md"><img src="https://img.shields.io/badge/EXPLORE-Infrastructure%20Portfolio%20Blueprint-142B46?style=for-the-badge&logo=github&logoColor=white" alt="Explore infrastructure portfolio blueprint"></a>
-  <a href="assets/showcase/enterprise-infrastructure-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Enterprise%20Infrastructure%20Architecture-0B6E99?style=for-the-badge" alt="View enterprise infrastructure architecture"></a>\n  <a href="labs/enterprise-infrastructure-operations-lab/"><img src="https://img.shields.io/badge/EXPLORE-Integrated%20Operations%20Lab-087F8C?style=for-the-badge&logo=github&logoColor=white" alt="Explore integrated infrastructure operations lab"></a>
+<p align="center">
+  <a href="docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md"><img src="https://img.shields.io/badge/EXPLORE-18%20Infrastructure%20Engineering%20Projects-142B46?style=for-the-badge&logo=github&logoColor=white" alt="Explore 18 enterprise infrastructure engineering projects"></a>
+  <a href="labs/enterprise-infrastructure-operations-lab/"><img src="https://img.shields.io/badge/EXPLORE-Integrated%20Operations%20Lab-087F8C?style=for-the-badge&logo=github&logoColor=white" alt="Explore integrated infrastructure operations lab"></a>
 </p>
+
+*Engineering evidence consists of runnable reference prototypes using synthetic or declared data. Live cloud, network-device, CMDB and ITSM integrations are not claimed.*
 
 ---
 
