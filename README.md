@@ -31,7 +31,7 @@ I am particularly interested in turning emerging technologies into solutions tha
 
 ## BARI Technologies
 
-<p align="center"><img src="https://raw.githubusercontent.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/main/assets/brand/bari-corporate-banner.svg" alt="BARI Technologies corporate identity: Technology That Moves Business Forward, connecting AI engineering, enterprise architecture, digital transformation, cybersecurity, telecom, digital health and intelligent infrastructure" width="100%"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/brand/bari-corporate-identity/assets/brand/bari-corporate-banner.svg" alt="BARI Technologies corporate identity: Technology That Moves Business Forward, connecting AI engineering, enterprise architecture, digital transformation, cybersecurity, telecom, digital health and intelligent infrastructure" width="100%"/></p>
 
 I am also the founder and CTAIO of **BARI Technologies**, an AI-native technology and engineering company focused on enterprise technology modernization, applied AI, digital transformation and secure digital infrastructure.
 
