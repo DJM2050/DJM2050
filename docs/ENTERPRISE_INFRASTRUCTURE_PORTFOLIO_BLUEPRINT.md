@@ -2,7 +2,7 @@
 
 **Portfolio owner:** Dereje Mitiku Jara  
 **Corporate engineering identity:** BARI Technologies  
-**Status:** Sixteen runnable reference prototypes published; hosted CI verification for INF-09–INF-16 pending at the time of this update.
+**Status:** Eighteen runnable reference prototypes published; hosted CI verification for INF-17–INF-18 pending at the time of this update.
 
 ## Purpose and domain model
 
@@ -38,12 +38,13 @@ This portfolio demonstrates architecture and engineering methods for secure, res
 | INF-16 | Infrastructure Operations Intelligence | Planned: cross-domain event correlation and operational summaries. |
 | INF-17 | Site Readiness & Technology Handover Workbench | Planned: site readiness, BOQ/asset mapping and handover evidence. |
 | INF-17 | Site Readiness & Technology Handover Workbench | Planned: site readiness, BOQ/asset mapping and handover evidence. |
-| INF-18 | Infrastructure Governance & Investment Tracker | Planned: standards, lifecycle risk, CAPEX/OPEX and decision traceability. |
+| INF-17 | [Site Readiness & Technology Handover Workbench](../projects/INF-17-site-readiness-technology-handover-workbench/) | Readiness gates and BOQ-to-installed-asset reconciliation using synthetic records; no ERP/procurement or field-system integration. |
+| INF-18 | [Infrastructure Governance & Investment Tracker](../projects/INF-18-infrastructure-governance-investment-tracker/) | Proposal metadata, CAPEX/OPEX classification, review gates and approval traceability; no financial authorization or procurement integration. |
 
 ## CI and quality status
 
 - INF-01–INF-08: the shared GitHub Actions workflow completed successfully, including all eight unit-test suites and example evaluations.
-- INF-09–INF-16: each project includes six unit-test scenarios. The shared workflow discovers all INF-* test suites and executes example commands for INF-01–INF-16. Hosted execution is pending confirmation.
+- INF-09–INF-18: each project includes six unit-test scenarios. The shared workflow discovers all INF-* test suites and executes example commands for INF-01–INF-18. The INF-01–INF-16 run completed successfully; the final INF-17/INF-18 run is pending confirmation.
 - The workflow uses Python 3.12 and standard-library test discovery.
 - A successful test run establishes only the behaviour covered by those tests and fixtures; it does not establish production readiness or external conformance.
 
