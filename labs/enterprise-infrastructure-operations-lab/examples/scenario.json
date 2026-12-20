@@ -1,0 +1,113 @@
+{
+  "scenario_id": "BARI-OPS-SYNTH-001",
+  "description": "Synthetic branch connectivity degradation across a service, site and network edge.",
+  "cmdb": {
+    "items": [
+      {
+        "id": "branch-wan",
+        "name": "Branch WAN Service",
+        "type": "service",
+        "owner": "Network Operations"
+      },
+      {
+        "id": "site-22",
+        "name": "Branch Site 22",
+        "type": "site",
+        "owner": "Regional IT"
+      },
+      {
+        "id": "edge-02",
+        "name": "Branch Edge Router",
+        "type": "network",
+        "owner": "Network Operations"
+      }
+    ],
+    "dependencies": [
+      {
+        "from": "branch-wan",
+        "to": "site-22"
+      },
+      {
+        "from": "branch-wan",
+        "to": "edge-02"
+      }
+    ]
+  },
+  "telemetry": {
+    "thresholds": {
+      "latency_max_ms": 80,
+      "packet_loss_max_pct": 0.5
+    },
+    "samples": [
+      {
+        "device_id": "edge-02",
+        "availability_pct": 98.5,
+        "latency_ms": 125,
+        "packet_loss_pct": 1.2,
+        "utilization_pct": 91,
+        "errors": 17
+      }
+    ]
+  },
+  "events": {
+    "window_minutes": 10,
+    "events": [
+      {
+        "id": "evt-ops-001",
+        "service_id": "branch-wan",
+        "correlation_key": "site-22",
+        "severity": "warning"
+      },
+      {
+        "id": "evt-ops-002",
+        "service_id": "branch-wan",
+        "correlation_key": "site-22",
+        "severity": "critical"
+      }
+    ]
+  },
+  "ticket": {
+    "id": "INC-LAB-001",
+    "summary": "Synthetic branch WAN degradation at site-22",
+    "priority": "P2",
+    "state": "New",
+    "sla_targets_hours": {
+      "response": 1,
+      "resolution": 8
+    },
+    "transitions": [
+      {
+        "to": "Assigned",
+        "role": "agent"
+      },
+      {
+        "to": "In Progress",
+        "role": "agent"
+      },
+      {
+        "to": "Resolved",
+        "role": "agent"
+      }
+    ]
+  },
+  "governance": {
+    "proposals": [
+      {
+        "id": "INV-LAB-001",
+        "name": "Branch edge resilience improvement",
+        "owner": "Network Operations",
+        "classification": "CAPEX",
+        "currency": "ETB",
+        "amount": 0,
+        "lifecycle_risk": "high",
+        "reviews": {
+          "business_owner": "pending",
+          "architecture": "pending",
+          "security": "pending",
+          "operations": "pending"
+        },
+        "approval_status": "pending"
+      }
+    ]
+  }
+}
