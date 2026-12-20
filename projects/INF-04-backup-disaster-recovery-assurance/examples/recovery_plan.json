@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "name": "Synthetic service recovery objectives"
+  },
+  "workloads": [
+    {
+      "id": "core-banking-demo",
+      "rpo_minutes": 30,
+      "rto_minutes": 120,
+      "backup_age_minutes": 20,
+      "declared_restore_minutes": 90,
+      "restore_test_passed": true
+    },
+    {
+      "id": "analytics-demo",
+      "rpo_minutes": 240,
+      "rto_minutes": 480,
+      "backup_age_minutes": 180,
+      "declared_restore_minutes": 360,
+      "restore_test_passed": true
+    },
+    {
+      "id": "legacy-app-demo",
+      "rpo_minutes": 60,
+      "rto_minutes": 180,
+      "backup_age_minutes": 95,
+      "declared_restore_minutes": 210,
+      "restore_test_passed": false
+    }
+  ]
+}
