@@ -267,6 +267,12 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
+### INF-02 · Data Centre Capacity & Resilience Planner
+
+A runnable Python capacity-planning prototype evaluating vCPU, memory, storage and power demand against resource thresholds. Reports utilization, headroom and PASS/WARNING/FAIL outcomes using an explicitly synthetic scenario.
+
+[Explore INF-02 source, tests and example](projects/INF-02-data-centre-capacity-resilience-planner/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md)
+
 ### INF-01 · Enterprise Infrastructure Architecture Workbench
 
 A runnable Python reference prototype for modelling enterprise infrastructure components and validating dependencies, ownership metadata, architecture layers and disconnected components. Includes a synthetic architecture model, unit tests and a dedicated GitHub Actions workflow. Hosted CI execution is pending.
