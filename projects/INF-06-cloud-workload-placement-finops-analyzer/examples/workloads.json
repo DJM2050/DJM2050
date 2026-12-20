@@ -1,0 +1,46 @@
+{
+  "id": "customer-analytics",
+  "monthly_budget": 1200,
+  "required_capabilities": [
+    "managed-postgres",
+    "private-network"
+  ],
+  "allowed_regions": [
+    "region-a",
+    "region-b"
+  ],
+  "max_latency_score": 40,
+  "options": [
+    {
+      "id": "candidate-a",
+      "region": "region-a",
+      "monthly_cost": 850,
+      "latency_score": 25,
+      "capabilities": [
+        "managed-postgres",
+        "private-network"
+      ]
+    },
+    {
+      "id": "candidate-b",
+      "region": "region-b",
+      "monthly_cost": 1050,
+      "latency_score": 10,
+      "capabilities": [
+        "managed-postgres",
+        "private-network",
+        "kms"
+      ]
+    },
+    {
+      "id": "candidate-c",
+      "region": "region-c",
+      "monthly_cost": 500,
+      "latency_score": 15,
+      "capabilities": [
+        "managed-postgres",
+        "private-network"
+      ]
+    }
+  ]
+}
