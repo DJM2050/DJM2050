@@ -40,6 +40,15 @@ I am also the founder and CTAIO of **BARI Technologies**, an AI-native technolog
 
 BARI's solution portfolio spans AI and agentic systems, telecom engineering, cybersecurity, digital health, enterprise architecture and intelligent infrastructure. The corporate identity and portfolio standards are documented in the [BARI brand guidelines](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/brand/bari-corporate-identity/docs/BRAND_GUIDELINES.md).
 
+## Cybersecurity Engineering
+
+Cybersecurity is maintained as a distinct portfolio domain across enterprise security architecture, Zero Trust, identity and access, detection engineering, AI security, cloud/platform assurance and cyber resilience. Its current architecture and capability roadmap are maintained under the BARI corporate portfolio; a dedicated cybersecurity specialist repository is a future separation, not an existing published repository.
+
+<p>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/brand/bari-corporate-identity/docs/CYBERSECURITY_PORTFOLIO.md"><img src="https://img.shields.io/badge/EXPLORE-Cybersecurity%20Architecture-8A5A22?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI Cybersecurity Engineering architecture and roadmap"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/brand/bari-corporate-identity/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Reference%20Architecture-263B5A?style=for-the-badge" alt="View cybersecurity reference architecture"></a>
+</p>
+
 ## What I Do
 
 <table>
