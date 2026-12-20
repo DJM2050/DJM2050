@@ -1,0 +1,7 @@
+{
+  "thresholds": {"latency_max_ms": 80, "packet_loss_max_pct": 0.5},
+  "samples": [
+    {"device_id":"core-01","availability_pct":99.99,"latency_ms":18,"packet_loss_pct":0.02,"utilization_pct":62,"errors":1},
+    {"device_id":"edge-02","availability_pct":98.5,"latency_ms":125,"packet_loss_pct":1.2,"utilization_pct":91,"errors":17}
+  ]
+}
