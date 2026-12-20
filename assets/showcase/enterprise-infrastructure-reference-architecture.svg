@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Enterprise Infrastructure, Cloud and Network Reference Architecture</title>
+<desc id="desc">Layered enterprise architecture from users and sites through network and SDN, data centre and hybrid cloud platforms, enterprise applications, and cross-cutting security, observability, resilience and IT service management.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1426"/><stop offset="1" stop-color="#142B46"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C2D6"/><stop offset="1" stop-color="#398BFF"/></linearGradient>
+  <style>
+    .h{font:700 34px Arial,sans-serif;fill:#F4F7FA}.sub{font:400 17px Arial,sans-serif;fill:#A9B8C8}
+    .box{fill:#142B46;stroke:#398BFF;stroke-width:2;rx:18}.box2{fill:#102238;stroke:#00C2D6;stroke-width:2;rx:18}
+    .t{font:700 21px Arial,sans-serif;fill:#F4F7FA}.d{font:400 15px Arial,sans-serif;fill:#C5D2DF}
+    .line{stroke:#00C2D6;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .small{font:700 13px Arial,sans-serif;fill:#A9B8C8;letter-spacing:1.4px}
+  </style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<text x="800" y="65" text-anchor="middle" class="h">ENTERPRISE INFRASTRUCTURE &amp; DIGITAL PLATFORM ARCHITECTURE</text>
+<text x="800" y="98" text-anchor="middle" class="sub">BARI Technologies · Reference architecture · Vendor-neutral design</text>
+<rect x="80" y="145" width="1440" height="95" class="box"/>
+<text x="800" y="180" text-anchor="middle" class="small">CONSUMERS &amp; SERVICE ACCESS</text>
+<text x="800" y="212" text-anchor="middle" class="t">Employees · Branches · Field Teams · Partners · Digital Channels</text>
+<path d="M800 240 V280" class="line"/>
+<rect x="80" y="280" width="1440" height="115" class="box2"/>
+<text x="800" y="315" text-anchor="middle" class="small">CONNECTIVITY &amp; NETWORK FABRIC</text>
+<text x="800" y="350" text-anchor="middle" class="t">LAN / WAN · Routing &amp; Switching · Wi-Fi · SD-WAN · SDN Control Plane</text>
+<text x="800" y="375" text-anchor="middle" class="d">Segmentation · IP Address Management · Network Policy · Telemetry</text>
+<path d="M800 395 V435 M800 435 H420 V470 M800 435 V470 M800 435 H1180 V470" class="line"/>
+<rect x="80" y="470" width="430" height="150" class="box"/>
+<text x="295" y="508" text-anchor="middle" class="small">DATA CENTRE &amp; PRIVATE CLOUD</text>
+<text x="295" y="550" text-anchor="middle" class="t">Compute · Storage · Virtualization</text>
+<text x="295" y="580" text-anchor="middle" class="d">Clusters · Backup · DR · Capacity</text>
+<rect x="585" y="470" width="430" height="150" class="box"/>
+<text x="800" y="508" text-anchor="middle" class="small">HYBRID &amp; PUBLIC CLOUD</text>
+<text x="800" y="550" text-anchor="middle" class="t">AWS · Azure · OCI</text>
+<text x="800" y="580" text-anchor="middle" class="d">Landing Zones · IAM · FinOps · Policy</text>
+<rect x="1090" y="470" width="430" height="150" class="box"/>
+<text x="1305" y="508" text-anchor="middle" class="small">PLATFORM &amp; APPLICATION SERVICES</text>
+<text x="1305" y="550" text-anchor="middle" class="t">Linux · Containers · Kubernetes</text>
+<text x="1305" y="580" text-anchor="middle" class="d">APIs · Databases · Middleware · Apps</text>
+<path d="M295 620 V660 H1305 V620 M800 620 V660" class="line"/>
+<rect x="80" y="690" width="1440" height="125" class="box2"/>
+<text x="800" y="728" text-anchor="middle" class="small">CROSS-CUTTING ENTERPRISE CONTROLS &amp; OPERATIONS</text>
+<text x="800" y="770" text-anchor="middle" class="t">Security &amp; Identity · Observability · ITSM / CMDB · Resilience &amp; Recovery</text>
+<text x="800" y="798" text-anchor="middle" class="d">Governance · Configuration Compliance · Asset Lifecycle · Service Performance</text>
+<text x="800" y="865" text-anchor="middle" class="sub">Illustrative architecture for portfolio engineering and learning labs — not a deployed environment.</text>
+</svg>
