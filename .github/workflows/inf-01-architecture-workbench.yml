@@ -9,6 +9,8 @@ on:
       - "projects/INF-04-backup-disaster-recovery-assurance/**"
       - "projects/INF-07-network-design-ipam-workbench/**"
       - "projects/INF-05-hybrid-cloud-landing-zone-validator/**"
+      - "projects/INF-08-sdn-network-intent-validator/**"
+      - "projects/INF-06-cloud-workload-placement-finops-analyzer/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
@@ -36,6 +38,10 @@ jobs:
         run: python -m unittest discover -s projects/INF-02-data-centre-capacity-resilience-planner/tests -v
       - name: Test INF-03 virtualization simulator
         run: python -m unittest discover -s projects/INF-03-virtualization-capacity-simulator/tests -v
+      - name: Test INF-06 cloud FinOps placement
+        run: python -m unittest discover -s projects/INF-06-cloud-workload-placement-finops-analyzer/tests -v
+      - name: Test INF-08 SDN intent validator
+        run: python -m unittest discover -s projects/INF-08-sdn-network-intent-validator/tests -v
       - name: Test INF-05 hybrid cloud landing zone
         run: python -m unittest discover -s projects/INF-05-hybrid-cloud-landing-zone-validator/tests -v
       - name: Test INF-07 network IPAM
@@ -48,6 +54,10 @@ jobs:
         run: python projects/INF-02-data-centre-capacity-resilience-planner/src/capacity_planner.py projects/INF-02-data-centre-capacity-resilience-planner/examples/site_capacity.json
       - name: Simulate INF-03 VM placement
         run: python projects/INF-03-virtualization-capacity-simulator/src/placement.py projects/INF-03-virtualization-capacity-simulator/examples/cluster.json
+      - name: Evaluate INF-06 cloud placement options
+        run: python projects/INF-06-cloud-workload-placement-finops-analyzer/src/placement_finops.py projects/INF-06-cloud-workload-placement-finops-analyzer/examples/workloads.json
+      - name: Validate INF-08 SDN intent
+        run: python projects/INF-08-sdn-network-intent-validator/src/intent_validator.py projects/INF-08-sdn-network-intent-validator/examples/fabric_intent.json
       - name: Validate INF-05 landing zone
         run: python projects/INF-05-hybrid-cloud-landing-zone-validator/src/landing_zone.py projects/INF-05-hybrid-cloud-landing-zone-validator/examples/landing_zone.json
       - name: Validate INF-07 IPAM inventory
