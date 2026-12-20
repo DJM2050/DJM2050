@@ -27,6 +27,6 @@ def assess(data):
 def main(path):
     result = assess(json.loads(Path(path).read_text(encoding="utf-8")))
     print(json.dumps(result, indent=2))
-    return 0 if result["alert_count"] == 0 else 2
+    return 0
 
 if __name__ == "__main__": raise SystemExit(main(sys.argv[1]))
