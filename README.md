@@ -74,11 +74,11 @@ A dedicated portfolio domain for the architecture, modernization, automation and
 | **IT services & operations** | ITSM workflows, CMDB relationship models, incident/problem/change processes, SLA reporting, capacity and availability management. |
 | **Security & continuity** | Zero Trust reference patterns, privileged access, segmentation, backup assurance, recovery exercises and evidence-based control checks. |
 
-**Delivery standard:** Each project will identify its architecture assumptions, prerequisites, runnable lab or simulation, automated tests, security controls, operational runbook, limitations and validation status. Architecture patterns and simulations will be labelled as such; they will not be presented as proof of production deployments or vendor-certified implementations.
+**Published baseline:** 18 runnable Python reference prototypes are published, with a local integrated operations lab connecting CMDB context, telemetry assessment, event correlation, ITSM lifecycle and investment-governance checks. The shared CI workflow tests the individual prototypes and the integrated lab. All examples use synthetic or declared records; none is a live production integration. Each project identifies assumptions, tests, limitations and validation status.
 
 <p>
   <a href="docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md"><img src="https://img.shields.io/badge/EXPLORE-Infrastructure%20Portfolio%20Blueprint-142B46?style=for-the-badge&logo=github&logoColor=white" alt="Explore infrastructure portfolio blueprint"></a>
-  <a href="assets/showcase/enterprise-infrastructure-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Enterprise%20Infrastructure%20Architecture-0B6E99?style=for-the-badge" alt="View enterprise infrastructure architecture"></a>
+  <a href="assets/showcase/enterprise-infrastructure-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Enterprise%20Infrastructure%20Architecture-0B6E99?style=for-the-badge" alt="View enterprise infrastructure architecture"></a>\n  <a href="labs/enterprise-infrastructure-operations-lab/"><img src="https://img.shields.io/badge/EXPLORE-Integrated%20Operations%20Lab-087F8C?style=for-the-badge&logo=github&logoColor=white" alt="Explore integrated infrastructure operations lab"></a>
 </p>
 
 ---
