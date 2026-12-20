@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "name": "Illustrative Enterprise Reference Architecture",
+    "version": "1.0",
+    "classification": "synthetic-example"
+  },
+  "components": [
+    {
+      "id": "users",
+      "name": "Employees and Branch Users",
+      "layer": "access",
+      "kind": "user_group",
+      "criticality": "medium",
+      "owner": "Workplace IT",
+      "depends_on": [
+        "wan"
+      ]
+    },
+    {
+      "id": "wan",
+      "name": "Enterprise WAN Edge",
+      "layer": "network",
+      "kind": "network_service",
+      "criticality": "critical",
+      "owner": "Network Operations",
+      "depends_on": [
+        "core"
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Core Network Fabric",
+      "layer": "network",
+      "kind": "network_fabric",
+      "criticality": "critical",
+      "owner": "Network Architecture",
+      "depends_on": [
+        "dc"
+      ]
+    },
+    {
+      "id": "dc",
+      "name": "Primary Data Centre",
+      "layer": "infrastructure",
+      "kind": "data_centre",
+      "criticality": "critical",
+      "owner": "Infrastructure Operations",
+      "depends_on": [
+        "compute",
+        "storage"
+      ]
+    },
+    {
+      "id": "compute",
+      "name": "Virtual Compute Cluster",
+      "layer": "infrastructure",
+      "kind": "compute_cluster",
+      "criticality": "high",
+      "owner": "Platform Operations",
+      "depends_on": []
+    },
+    {
+      "id": "storage",
+      "name": "Shared Storage Service",
+      "layer": "infrastructure",
+      "kind": "storage_service",
+      "criticality": "high",
+      "owner": "Infrastructure Operations",
+      "depends_on": []
+    },
+    {
+      "id": "erp",
+      "name": "Enterprise Application",
+      "layer": "application",
+      "kind": "business_application",
+      "criticality": "high",
+      "owner": "Enterprise Applications",
+      "depends_on": [
+        "wan",
+        "compute"
+      ]
+    }
+  ]
+}
