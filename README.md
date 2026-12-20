@@ -28,6 +28,29 @@ I am particularly interested in turning emerging technologies into solutions tha
 ---
 
 
+
+## BARI Technologies
+
+<p align="center"><img src="assets/bari-corporate-banner.svg" alt="BARI Technologies corporate identity: Technology That Moves Business Forward, connecting AI engineering, enterprise architecture, digital transformation, cybersecurity, telecom, digital health and intelligent infrastructure" width="100%"/></p>
+
+I am also the founder and CTAIO of **BARI Technologies**, an AI-native technology and engineering company focused on enterprise technology modernization, applied AI, digital transformation and secure digital infrastructure.
+
+<p align="center">
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/BARI%20TECHNOLOGIES-Explore%20Corporate%20AI%20Engineering-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI Technologies AI engineering portfolio"></a>
+  <a href="https://baritechnologies.com"><img src="https://img.shields.io/badge/Corporate%20Website-BARI%20Technologies-142B46?style=for-the-badge" alt="BARI Technologies website"></a>
+</p>
+
+BARI's solution portfolio spans AI and agentic systems, telecom engineering, cybersecurity, digital health, enterprise architecture and intelligent infrastructure. The corporate identity and portfolio standards are documented in the [BARI brand guidelines](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/BRAND_GUIDELINES.md).
+
+## Cybersecurity Engineering
+
+Cybersecurity is maintained as a distinct portfolio domain across enterprise security architecture, Zero Trust, identity and access, detection engineering, AI security, cloud/platform assurance and cyber resilience. Its current architecture and capability roadmap are maintained under the BARI corporate portfolio; a dedicated cybersecurity specialist repository is a future separation, not an existing published repository.
+
+<p>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/CYBERSECURITY_PORTFOLIO.md"><img src="https://img.shields.io/badge/EXPLORE-Cybersecurity%20Architecture-8A5A22?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI Cybersecurity Engineering architecture and roadmap"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Reference%20Architecture-263B5A?style=for-the-badge" alt="View cybersecurity reference architecture"></a>
+</p>
+
 ## What I Do
 
 <table>
@@ -162,6 +185,7 @@ A specialist engineering portfolio focused on AI-assisted software delivery, aut
 - Project 37: Agent Workspace Guard — path, secret, symlink, resource and staged-artifact integrity controls.
 - Project 38: Signed Evidence Bundle & Release Attestation — Ed25519 signatures, candidate digests and trusted-key verification.
 - Project 39: SBOM Generator & Dependency Policy Gate — CycloneDX inventory, exact dependency pins and a signed SBOM digest.
+- Project 40: Fail-Closed Release Admission — binds quality evidence, signed attestations, supply-chain evidence and human approval to a specific release; deployment enforcement remains with a separately protected controller.
 
 <p>
   <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI--Native%20Software%20Engineering-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native Software Engineering Portfolio"></a>
