@@ -1,0 +1,1 @@
+{"baseline":{"ssh_root_login":"disabled","firewall_default_policy":"deny","audit_logging":"enabled","ntp_sync":"enabled","password_min_length":14},"observed":{"ssh_root_login":"enabled","firewall_default_policy":"deny","audit_logging":"enabled","password_min_length":14,"legacy_telnet":"enabled"}}
