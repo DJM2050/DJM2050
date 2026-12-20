@@ -267,6 +267,18 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
+### INF-07 · Network Design & IP Address Management Workbench
+
+Offline IPv4 CIDR inventory validation, duplicate allocation checks, subnet overlap detection and usable-address reporting. Synthetic examples; no live network discovery or device configuration.
+
+[Explore INF-07 source and tests](projects/INF-07-network-design-ipam-workbench/)
+
+### INF-05 · Hybrid Cloud Landing Zone Validator
+
+Vendor-neutral checks for declared cloud identity, MFA, audit logging, segmentation, encryption, backup, cost ownership and tagging controls. No cloud tenant APIs or enforcement integrations.
+
+[Explore INF-05 source and tests](projects/INF-05-hybrid-cloud-landing-zone-validator/)
+
 ### INF-04 · Backup & Disaster Recovery Assurance Lab
 
 Assesses declared backup age, restore-time estimates and recorded restore-test evidence against workload RPO/RTO objectives. Synthetic metadata only; no real backup systems or restore operations are connected.
