@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "projects/INF-0*/**"
+      - "projects/INF-1*/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   workflow_dispatch:
 
@@ -25,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Test all infrastructure prototype suites
         run: |
-          for d in projects/INF-0*; do
+          for d in projects/INF-*; do
             if [ -d "$d/tests" ]; then
               echo "Testing $d"
               python -m unittest discover -s "$d/tests" -v
@@ -55,3 +56,11 @@ jobs:
         run: python projects/INF-11-infrastructure-asset-cmdb-relationship-graph/src/cmdb_graph.py projects/INF-11-infrastructure-asset-cmdb-relationship-graph/examples/cmdb.json
       - name: Process INF-12 ITSM workflow
         run: python projects/INF-12-itsm-workflow-reference-platform/src/itsm.py projects/INF-12-itsm-workflow-reference-platform/examples/ticket.json
+      - name: Analyze INF-13 service SLA and capacity
+        run: python projects/INF-13-sla-availability-capacity-analytics/src/analytics.py projects/INF-13-sla-availability-capacity-analytics/examples/service_metrics.json
+      - name: Validate INF-14 API identity policy
+        run: python projects/INF-14-enterprise-api-identity-integration-lab/src/api_policy.py projects/INF-14-enterprise-api-identity-integration-lab/examples/api_catalogue.json
+      - name: Assess INF-15 configuration drift
+        run: python projects/INF-15-secure-configuration-drift-detection/src/drift.py projects/INF-15-secure-configuration-drift-detection/examples/configuration.json
+      - name: Correlate INF-16 operations events
+        run: python projects/INF-16-infrastructure-operations-intelligence/src/correlate.py projects/INF-16-infrastructure-operations-intelligence/examples/events.json
