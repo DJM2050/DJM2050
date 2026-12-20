@@ -267,6 +267,12 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
+### INF-01 · Enterprise Infrastructure Architecture Workbench
+
+A runnable Python reference prototype for modelling enterprise infrastructure components and validating dependencies, ownership metadata, architecture layers and disconnected components. Includes a synthetic architecture model, unit tests and a dedicated GitHub Actions workflow. Hosted CI execution is pending.
+
+[Explore INF-01 source, tests and example](projects/INF-01-enterprise-infrastructure-architecture-workbench/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md)
+
 ## Technology Stack & Engineering Capabilities
 
 The stack below reflects the technologies and standards represented across my engineering work. The presence of a technology in this overview is not, by itself, a claim of production deployment or independent certification.
