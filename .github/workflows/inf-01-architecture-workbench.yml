@@ -64,3 +64,7 @@ jobs:
         run: python projects/INF-15-secure-configuration-drift-detection/src/drift.py projects/INF-15-secure-configuration-drift-detection/examples/configuration.json
       - name: Correlate INF-16 operations events
         run: python projects/INF-16-infrastructure-operations-intelligence/src/correlate.py projects/INF-16-infrastructure-operations-intelligence/examples/events.json
+      - name: Analyze INF-17 site readiness
+        run: python projects/INF-17-site-readiness-technology-handover-workbench/src/handover.py projects/INF-17-site-readiness-technology-handover-workbench/examples/site_handover.json
+      - name: Assess INF-18 investment governance
+        run: python projects/INF-18-infrastructure-governance-investment-tracker/src/governance.py projects/INF-18-infrastructure-governance-investment-tracker/examples/investments.json
