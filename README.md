@@ -267,6 +267,18 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
+### INF-08 · SDN Network Intent Validator
+
+Validates segmentation intent, endpoint-to-segment references, declared policies and required communication flows. No controller integration or live network enforcement.
+
+[Explore INF-08 source and tests](projects/INF-08-sdn-network-intent-validator/)
+
+### INF-06 · Cloud Workload Placement & FinOps Analyzer
+
+Ranks declared cloud placement options against budget, region, capability and latency constraints. Uses illustrative pricing and latency inputs, not live provider data.
+
+[Explore INF-06 source and tests](projects/INF-06-cloud-workload-placement-finops-analyzer/)
+
 ### INF-07 · Network Design & IP Address Management Workbench
 
 Offline IPv4 CIDR inventory validation, duplicate allocation checks, subnet overlap detection and usable-address reporting. Synthetic examples; no live network discovery or device configuration.
