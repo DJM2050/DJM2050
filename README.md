@@ -340,7 +340,7 @@ The infrastructure engineering workbench is being implemented as a set of indepe
 | [INF-17](projects/INF-17-site-readiness-technology-handover-workbench/) | Site readiness gates and BOQ-to-installed asset reconciliation | Runnable prototype |
 | [INF-18](projects/INF-18-infrastructure-governance-investment-tracker/) | CAPEX/OPEX proposal governance, approval gates and review traceability | Runnable prototype |
 
-**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-01–INF-18 have runnable test suites and sample assessments configured in the shared CI workflow. The latest hosted CI status is recorded in the repository workflow history. None of these projects claims live device, cloud, CMDB or ITSM integration.
+**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-01–INF-18 have runnable test suites and sample assessments configured in the shared CI workflow. The latest hosted GitHub Actions run completed successfully: all 18 infrastructure test suites and all 18 sample assessments passed. None of these projects claims live device, cloud, CMDB or ITSM integration.
 
 ---
 ## Technology Stack & Engineering Capabilities
