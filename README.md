@@ -46,6 +46,8 @@ BARI's solution portfolio spans AI and agentic systems, telecom engineering, cyb
 
 **Agentic AI ecosystem:** BARI maintains a curated engineering catalogue covering LangGraph, CrewAI, Mastra, Vercel AI SDK, Inngest AgentKit, coding agents, n8n, Flowise, enterprise agent platforms, MCP and A2A. Each candidate is mapped to portfolio projects with adoption posture and security/QA gates. [Explore the Agentic AI Toolchain Ecosystem](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/AGENTIC_AI_TOOLCHAIN_ECOSYSTEM.md).
 
+**Workflow automation:** A cross-domain portfolio of governed workflows for IT operations, infrastructure, telecom, cybersecurity, digital health, FinOps and AI-native software delivery. [Explore the Workflow Automation Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/WORKFLOW_AUTOMATION_PORTFOLIO.md).
+
 
 ## Cybersecurity Engineering
 
