@@ -112,8 +112,8 @@ Technology strategy, enterprise architecture, portfolio governance and risk assu
       AI-enabled health systems, digital health platforms, interoperability, health data engineering and offline-first workflows.
     </td>
     <td width="50%" valign="top">
-      <h3>Enterprise Architecture</h3>
-      Distributed systems, API ecosystems, cloud-native platforms, integration architecture and infrastructure modernization.
+      <h3>Enterprise Infrastructure &amp; Cloud</h3>
+      Data centres, virtualization, hybrid cloud architecture, enterprise networking, SDN concepts, infrastructure automation and service resilience.
     </td>
   </tr>
   <tr>
@@ -279,7 +279,11 @@ The stack below reflects the technologies and standards represented across my en
 | **Agentic AI & AI Engineering** | Agent harnesses · Multi-agent systems · Tool orchestration · LLM evaluation · Prompt engineering · AI safety · Model routing · AI observability · OpenTelemetry |
 | **Backend & Application Engineering** | Python · FastAPI · REST APIs · SQL · SQLite · Kotlin · Android · API integration |
 | **Data Platforms & Interoperability** | PostgreSQL · Qdrant · pgvector · Neo4j · FHIR R4 · HL7 · DHIS2 · eCHIS · Health data engineering |
-| **Cloud, DevOps & Infrastructure** | Docker · Kubernetes · Git · GitHub Actions · Linux · Cloud architecture · CI/CD · Infrastructure automation |
+| **Data Centre & Enterprise Infrastructure** | Compute · Storage · Virtualization · High availability · Backup/DR · Capacity planning · Infrastructure lifecycle |
+| **Cloud & Hybrid Platforms** | AWS · Microsoft Azure · OCI · Private/hybrid cloud architecture · Cloud governance · FinOps · Docker · Kubernetes |
+| **Enterprise Networking & SDN** | LAN/WAN · Routing · Switching · IP networking · Network segmentation · SD-WAN/SDN concepts · Network automation · Telemetry |
+| **Software, IT Services & Operations** | Linux · Windows Server concepts · FastAPI · APIs · Databases · ITSM · Incident/problem/change · CMDB · SLA · Service availability |
+| **DevOps & Infrastructure Automation** | Git · GitHub Actions · CI/CD · Ansible · Terraform awareness · Python · Bash · PowerShell · Observability |
 | **Security, Governance & Architecture** | AI governance · Responsible AI · Zero Trust · Cybersecurity · Enterprise architecture · Technology risk · IT governance · DevSecOps |
 
 
