@@ -3,21 +3,11 @@ name: Enterprise Infrastructure Prototype CI
 on:
   push:
     paths:
-      - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**"
-      - "projects/INF-02-data-centre-capacity-resilience-planner/**"
-      - "projects/INF-03-virtualization-capacity-simulator/**"
-      - "projects/INF-04-backup-disaster-recovery-assurance/**"
-      - "projects/INF-07-network-design-ipam-workbench/**"
-      - "projects/INF-05-hybrid-cloud-landing-zone-validator/**"
-      - "projects/INF-08-sdn-network-intent-validator/**"
-      - "projects/INF-06-cloud-workload-placement-finops-analyzer/**"
+      - "projects/INF-0*/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
-      - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**"
-      - "projects/INF-02-data-centre-capacity-resilience-planner/**"
-      - "projects/INF-03-virtualization-capacity-simulator/**"
-      - "projects/INF-04-backup-disaster-recovery-assurance/**"
+      - "projects/INF-0*/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   workflow_dispatch:
 
@@ -32,35 +22,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test INF-01 architecture workbench
-        run: python -m unittest discover -s projects/INF-01-enterprise-infrastructure-architecture-workbench/tests -v
-      - name: Test INF-02 capacity planner
-        run: python -m unittest discover -s projects/INF-02-data-centre-capacity-resilience-planner/tests -v
-      - name: Test INF-03 virtualization simulator
-        run: python -m unittest discover -s projects/INF-03-virtualization-capacity-simulator/tests -v
-      - name: Test INF-06 cloud FinOps placement
-        run: python -m unittest discover -s projects/INF-06-cloud-workload-placement-finops-analyzer/tests -v
-      - name: Test INF-08 SDN intent validator
-        run: python -m unittest discover -s projects/INF-08-sdn-network-intent-validator/tests -v
-      - name: Test INF-05 hybrid cloud landing zone
-        run: python -m unittest discover -s projects/INF-05-hybrid-cloud-landing-zone-validator/tests -v
-      - name: Test INF-07 network IPAM
-        run: python -m unittest discover -s projects/INF-07-network-design-ipam-workbench/tests -v
-      - name: Test INF-04 disaster recovery assurance
-        run: python -m unittest discover -s projects/INF-04-backup-disaster-recovery-assurance/tests -v
+      - name: Test all infrastructure prototype suites
+        run: |
+          for d in projects/INF-0*; do
+            if [ -d "$d/tests" ]; then
+              echo "Testing $d"
+              python -m unittest discover -s "$d/tests" -v
+            fi
+          done
       - name: Validate INF-01 architecture example
         run: python projects/INF-01-enterprise-infrastructure-architecture-workbench/src/architecture_workbench.py validate projects/INF-01-enterprise-infrastructure-architecture-workbench/examples/enterprise_architecture.json
       - name: Evaluate INF-02 data centre capacity
         run: python projects/INF-02-data-centre-capacity-resilience-planner/src/capacity_planner.py projects/INF-02-data-centre-capacity-resilience-planner/examples/site_capacity.json
       - name: Simulate INF-03 VM placement
         run: python projects/INF-03-virtualization-capacity-simulator/src/placement.py projects/INF-03-virtualization-capacity-simulator/examples/cluster.json
-      - name: Evaluate INF-06 cloud placement options
-        run: python projects/INF-06-cloud-workload-placement-finops-analyzer/src/placement_finops.py projects/INF-06-cloud-workload-placement-finops-analyzer/examples/workloads.json
-      - name: Validate INF-08 SDN intent
-        run: python projects/INF-08-sdn-network-intent-validator/src/intent_validator.py projects/INF-08-sdn-network-intent-validator/examples/fabric_intent.json
-      - name: Validate INF-05 landing zone
-        run: python projects/INF-05-hybrid-cloud-landing-zone-validator/src/landing_zone.py projects/INF-05-hybrid-cloud-landing-zone-validator/examples/landing_zone.json
-      - name: Validate INF-07 IPAM inventory
-        run: python projects/INF-07-network-design-ipam-workbench/src/ipam.py projects/INF-07-network-design-ipam-workbench/examples/site_networks.json
       - name: Assess INF-04 recovery plan
         run: python projects/INF-04-backup-disaster-recovery-assurance/src/dr_assurance.py projects/INF-04-backup-disaster-recovery-assurance/examples/recovery_plan.json
+      - name: Validate INF-05 landing zone
+        run: python projects/INF-05-hybrid-cloud-landing-zone-validator/src/landing_zone.py projects/INF-05-hybrid-cloud-landing-zone-validator/examples/landing_zone.json
+      - name: Evaluate INF-06 cloud placement
+        run: python projects/INF-06-cloud-workload-placement-finops-analyzer/src/placement_finops.py projects/INF-06-cloud-workload-placement-finops-analyzer/examples/workloads.json
+      - name: Validate INF-07 IPAM inventory
+        run: python projects/INF-07-network-design-ipam-workbench/src/ipam.py projects/INF-07-network-design-ipam-workbench/examples/site_networks.json
+      - name: Validate INF-08 SDN intent
+        run: python projects/INF-08-sdn-network-intent-validator/src/intent_validator.py projects/INF-08-sdn-network-intent-validator/examples/fabric_intent.json
+      - name: Validate INF-09 network automation change plan
+        run: python projects/INF-09-network-configuration-automation-validator/src/automation_validator.py projects/INF-09-network-configuration-automation-validator/examples/change_plan.json
+      - name: Assess INF-10 network telemetry
+        run: python projects/INF-10-network-telemetry-observability-pipeline/src/telemetry.py projects/INF-10-network-telemetry-observability-pipeline/examples/telemetry.json
+      - name: Validate INF-11 CMDB graph
+        run: python projects/INF-11-infrastructure-asset-cmdb-relationship-graph/src/cmdb_graph.py projects/INF-11-infrastructure-asset-cmdb-relationship-graph/examples/cmdb.json
+      - name: Process INF-12 ITSM workflow
+        run: python projects/INF-12-itsm-workflow-reference-platform/src/itsm.py projects/INF-12-itsm-workflow-reference-platform/examples/ticket.json
