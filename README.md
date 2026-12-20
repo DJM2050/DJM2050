@@ -44,11 +44,26 @@ BARI's solution portfolio spans AI and agentic systems, telecom engineering, cyb
 
 ## Cybersecurity Engineering
 
-Cybersecurity is maintained as a distinct portfolio domain across enterprise security architecture, Zero Trust, identity and access, detection engineering, AI security, cloud/platform assurance and cyber resilience. Its current architecture and capability roadmap are maintained under the BARI corporate portfolio; a dedicated cybersecurity specialist repository is a future separation, not an existing published repository.
+A distinct security engineering domain covering enterprise defence architecture, Zero Trust, identity, endpoint and cloud security, detection engineering, AI security, incident response governance and cyber resilience. The current published scope is a reference architecture and capability roadmap—not a claim of a deployed SOC/XDR service.
+
+<p align="center"><img src="assets/showcase/cybersecurity-engineering-showcase.svg" alt="BARI cybersecurity architecture showing digital estate telemetry, detection and investigation, governed response, and cross-cutting security controls" width="100%"/></p>
 
 <p>
-  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/CYBERSECURITY_PORTFOLIO.md"><img src="https://img.shields.io/badge/EXPLORE-Cybersecurity%20Architecture-8A5A22?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI Cybersecurity Engineering architecture and roadmap"></a>
-  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Reference%20Architecture-263B5A?style=for-the-badge" alt="View cybersecurity reference architecture"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/CYBERSECURITY_PORTFOLIO.md"><img src="https://img.shields.io/badge/EXPLORE-Cybersecurity%20Portfolio-8A5A22?style=for-the-badge&logo=github&logoColor=white" alt="Explore cybersecurity portfolio and capability roadmap"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Security%20Reference%20Architecture-263B5A?style=for-the-badge" alt="View BARI cybersecurity reference architecture"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20Engineering%20Portfolio-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI engineering portfolio"></a>
+</p>
+
+## Technology Governance & Enterprise Architecture
+
+Technology strategy, enterprise architecture, portfolio governance and risk assurance connect business priorities to technology investment, design decisions, delivery controls and measurable outcomes. This showcase focuses on decision rights, architecture standards, investment traceability, AI and cyber risk, and delivery assurance.
+
+<p align="center"><img src="assets/showcase/technology-governance-enterprise-architecture.svg" alt="BARI governance and enterprise architecture model linking strategy to architecture standards, portfolio investment, risk assurance, delivery governance and evidence-led outcomes" width="100%"/></p>
+
+<p>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/BRAND_ARCHITECTURE.md"><img src="https://img.shields.io/badge/EXPLORE-Technology%20Governance-142B46?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI technology governance and brand architecture"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-enterprise-ai-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Enterprise%20AI%20Architecture-5B4B8A?style=for-the-badge" alt="View BARI enterprise AI reference architecture"></a>
+  <a href="docs/SOLUTION_ARCHITECTURE.md"><img src="https://img.shields.io/badge/VIEW-Portfolio%20Solution%20Architecture-263B5A?style=for-the-badge" alt="View portfolio solution architecture"></a>
 </p>
 
 ## What I Do
@@ -128,6 +143,13 @@ An integrated engineering initiative exploring digital health and AI capabilitie
 
 A structured engineering portfolio comprising **34 projects and 35 runnable demonstrations**, covering modern AI engineering, machine learning and enterprise agentic systems.
 
+<p align="center"><img src="assets/showcase/agentic-ai-engineering-architecture.svg" alt="BARI agentic AI architecture showing user intent, orchestration, specialist agents, scoped tools and knowledge, policy governance, evaluation and human approval" width="100%"/></p>
+
+<p>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-Agentic%20AI%20Portfolio-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI agentic AI portfolio"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-enterprise-ai-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Agentic%20%26%20Enterprise%20AI%20Architecture-263B5A?style=for-the-badge" alt="View enterprise AI reference architecture"></a>
+</p>
+
 **Key areas**
 
 - AI agent harness engineering and evaluation frameworks.
@@ -178,6 +200,14 @@ An end-to-end telecom engineering portfolio applying machine learning, applied A
 ### 04 · AI-Native Software Engineering & Enterprise Architecture
 
 A specialist engineering portfolio focused on AI-assisted software delivery, autonomous SDLC workflows, repository intelligence, engineering quality gates and bounded agent workspaces. It complements the BARI AI/ML portfolio rather than duplicating its broad model, RAG and MLOps catalogue.
+
+<p align="center"><img src="assets/showcase/ai-engineering-lifecycle.svg" alt="BARI AI engineering lifecycle connecting product and data requirements, model and agent engineering, product integration, evaluation, security assurance and human-authorized release" width="100%"/></p>
+
+<p>
+  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0"><img src="https://img.shields.io/badge/EXPLORE-AI%20Engineering%20Portfolio-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Explore AI-Native engineering portfolio"></a>
+  <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/blob/main/assets/diagrams/ai-native-governed-sdlc-reference.svg"><img src="https://img.shields.io/badge/VIEW-Governed%20AI%20SDLC%20Architecture-263B5A?style=for-the-badge" alt="View governed AI-native software delivery architecture"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20AI%2FML%20%26%20Agents-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI AI ML and agentic engineering portfolio"></a>
+</p>
 
 **Active engineering projects**
 - Project 35: AI-Native SDLC Control System — planning, independent test/review/verification gates and human release authorization.
