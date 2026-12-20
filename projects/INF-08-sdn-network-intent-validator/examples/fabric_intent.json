@@ -1,0 +1,47 @@
+{
+  "segments": [
+    {
+      "id": "users"
+    },
+    {
+      "id": "apps"
+    },
+    {
+      "id": "management"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "user-vlan",
+      "segment": "users"
+    },
+    {
+      "id": "app-tier",
+      "segment": "apps"
+    }
+  ],
+  "policies": [
+    {
+      "id": "users-to-apps",
+      "source": "users",
+      "destination": "apps",
+      "action": "allow"
+    },
+    {
+      "id": "users-to-management",
+      "source": "users",
+      "destination": "management",
+      "action": "deny"
+    }
+  ],
+  "required_flows": [
+    {
+      "source": "users",
+      "destination": "apps"
+    },
+    {
+      "source": "users",
+      "destination": "management"
+    }
+  ]
+}
