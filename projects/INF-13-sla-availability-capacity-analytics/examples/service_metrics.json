@@ -1,0 +1,1 @@
+{"services":[{"service_id":"branch-connectivity","window_minutes":43200,"downtime_minutes":30,"availability_target_pct":99.9,"capacity":{"bandwidth_mbps":{"capacity":1000,"used":620},"cpu_pct":{"capacity":100,"used":75}}},{"service_id":"payments-api","window_minutes":43200,"downtime_minutes":120,"availability_target_pct":99.5,"capacity":{"memory_gb":{"capacity":64,"used":48}}}]}
