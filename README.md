@@ -31,6 +31,8 @@ I am particularly interested in turning emerging technologies into solutions tha
 
 ## BARI Technologies
 
+<p align="center"><img src="https://raw.githubusercontent.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/main/assets/brand/bari-corporate-banner.svg" alt="BARI Technologies corporate identity: Technology That Moves Business Forward, connecting AI engineering, enterprise architecture, digital transformation, cybersecurity, telecom, digital health and intelligent infrastructure" width="100%"/></p>
+
 I am also the founder and CTAIO of **BARI Technologies**, an AI-native technology and engineering company focused on enterprise technology modernization, applied AI, digital transformation and secure digital infrastructure.
 
 <p align="center">
@@ -38,15 +40,15 @@ I am also the founder and CTAIO of **BARI Technologies**, an AI-native technolog
   <a href="https://baritechnologies.com"><img src="https://img.shields.io/badge/Corporate%20Website-BARI%20Technologies-142B46?style=for-the-badge" alt="BARI Technologies website"></a>
 </p>
 
-BARI's solution portfolio spans AI and agentic systems, telecom engineering, cybersecurity, digital health, enterprise architecture and intelligent infrastructure. The corporate identity and portfolio standards are documented in the [BARI brand guidelines](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/brand/bari-corporate-identity/docs/BRAND_GUIDELINES.md).
+BARI's solution portfolio spans AI and agentic systems, telecom engineering, cybersecurity, digital health, enterprise architecture and intelligent infrastructure. The corporate identity and portfolio standards are documented in the [BARI brand guidelines](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/BRAND_GUIDELINES.md).
 
 ## Cybersecurity Engineering
 
 Cybersecurity is maintained as a distinct portfolio domain across enterprise security architecture, Zero Trust, identity and access, detection engineering, AI security, cloud/platform assurance and cyber resilience. Its current architecture and capability roadmap are maintained under the BARI corporate portfolio; a dedicated cybersecurity specialist repository is a future separation, not an existing published repository.
 
 <p>
-  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/brand/bari-corporate-identity/docs/CYBERSECURITY_PORTFOLIO.md"><img src="https://img.shields.io/badge/EXPLORE-Cybersecurity%20Architecture-8A5A22?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI Cybersecurity Engineering architecture and roadmap"></a>
-  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/brand/bari-corporate-identity/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Reference%20Architecture-263B5A?style=for-the-badge" alt="View cybersecurity reference architecture"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/CYBERSECURITY_PORTFOLIO.md"><img src="https://img.shields.io/badge/EXPLORE-Cybersecurity%20Architecture-8A5A22?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI Cybersecurity Engineering architecture and roadmap"></a>
+  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Reference%20Architecture-263B5A?style=for-the-badge" alt="View cybersecurity reference architecture"></a>
 </p>
 
 ## What I Do
