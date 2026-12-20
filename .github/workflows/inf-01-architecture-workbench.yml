@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "projects/INF-0*/**"
+      - "projects/INF-1*/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
