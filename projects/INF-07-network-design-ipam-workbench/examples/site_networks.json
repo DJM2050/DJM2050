@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "name": "Synthetic enterprise branch network plan"
+  },
+  "networks": [
+    {
+      "id": "corp-users",
+      "cidr": "10.20.10.0/24",
+      "purpose": "User access VLAN"
+    },
+    {
+      "id": "voice",
+      "cidr": "10.20.20.0/24",
+      "purpose": "Voice VLAN"
+    },
+    {
+      "id": "servers",
+      "cidr": "10.20.30.0/24",
+      "purpose": "Server segment"
+    },
+    {
+      "id": "management",
+      "cidr": "10.20.40.0/26",
+      "purpose": "Network management"
+    }
+  ]
+}
