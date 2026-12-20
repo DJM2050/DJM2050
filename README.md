@@ -333,8 +333,12 @@ The infrastructure engineering workbench is being implemented as a set of indepe
 | [INF-10](projects/INF-10-network-telemetry-observability-pipeline/) | Threshold-based telemetry normalization and alerting | Runnable prototype |
 | [INF-11](projects/INF-11-infrastructure-asset-cmdb-relationship-graph/) | CMDB CI relationships, graph integrity and cycle detection | Runnable prototype |
 | [INF-12](projects/INF-12-itsm-workflow-reference-platform/) | Incident/change/request lifecycle and audit-event reference model | Runnable prototype |
+| [INF-13](projects/INF-13-sla-availability-capacity-analytics/) | SLA attainment, availability and capacity headroom analytics | Runnable prototype |
+| [INF-14](projects/INF-14-enterprise-api-identity-integration-lab/) | API catalogue validation and declared OAuth2 scope-policy evaluation | Runnable prototype |
+| [INF-15](projects/INF-15-secure-configuration-drift-detection/) | Secure configuration baseline comparison and drift reporting | Runnable prototype |
+| [INF-16](projects/INF-16-infrastructure-operations-intelligence/) | Deterministic event grouping and severity correlation | Runnable prototype |
 
-**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-09–INF-12 have been added to the shared CI workflow; their hosted run must complete before they are described as CI-verified. None of these projects claims live device, cloud, CMDB or ITSM integration.
+**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-09–INF-16 have runnable tests and sample assessments configured in the shared CI workflow; hosted runs must complete before these batches are described as CI-verified. None of these projects claims live device, cloud, CMDB or ITSM integration.
 
 ---
 ## Technology Stack & Engineering Capabilities
