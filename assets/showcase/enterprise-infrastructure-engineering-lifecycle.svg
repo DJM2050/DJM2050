@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Enterprise Infrastructure Engineering Lifecycle</title>
+<desc id="desc">Architecture view linking site and asset foundations, network and cloud platforms, software and IT services, observability and assurance, and investment governance. Eighteen reference projects are grouped across the lifecycle.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1426"/><stop offset="1" stop-color="#142B46"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C2D6"/><stop offset="1" stop-color="#398BFF"/></linearGradient>
+  <style>
+    .h{font:700 34px Arial,sans-serif;fill:#F4F7FA}.sub{font:18px Arial,sans-serif;fill:#A9B8C8}
+    .head{font:700 20px Arial,sans-serif;fill:#F4F7FA}.body{font:16px Arial,sans-serif;fill:#D6E1EA}
+    .small{font:14px Arial,sans-serif;fill:#A9B8C8}.panel{fill:#142B46;stroke:#3A5B79;stroke-width:2}
+    .card{fill:#102239;stroke:#2C7891;stroke-width:1.5}.line{stroke:#00C2D6;stroke-width:3;fill:none;opacity:.85}
+    .tag{fill:#0B1426;stroke:#398BFF;stroke-width:1}.tagtext{font:700 14px Arial,sans-serif;fill:#CDEEFF}
+  </style>
+</defs>
+<rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+<text x="72" y="76" class="h">Enterprise Infrastructure Engineering Lifecycle</text>
+<text x="74" y="112" class="sub">BARI Technologies · 18 runnable reference projects · architecture, operations, assurance and governance</text>
+<rect x="72" y="150" width="1456" height="120" rx="18" class="panel"/>
+<text x="104" y="190" class="head">BUSINESS &amp; SERVICE CONTEXT</text>
+<text x="104" y="225" class="body">Business services · user journeys · sites · service owners · availability objectives · risk appetite</text>
+<g transform="translate(1120 178)"><rect width="360" height="64" rx="12" class="tag"/><text x="180" y="27" text-anchor="middle" class="tagtext">INF-13 · SLA &amp; capacity analytics</text><text x="180" y="48" text-anchor="middle" class="small">Service outcomes and headroom</text></g>
+<path d="M800 270 V310" class="line"/>
+<rect x="72" y="310" width="1456" height="205" rx="18" class="panel"/>
+<text x="104" y="350" class="head">FOUNDATION &amp; PLATFORM ENGINEERING</text>
+<g transform="translate(100 378)">
+ <rect width="330" height="105" rx="12" class="card"/><text x="20" y="31" class="head">Sites &amp; data centres</text><text x="20" y="59" class="body">Architecture · capacity · virtualization</text><text x="20" y="84" class="small">INF-01 · INF-02 · INF-03 · INF-17</text>
+ <rect x="350" width="330" height="105" rx="12" class="card"/><text x="370" y="31" class="head">Resilience &amp; cloud</text><text x="370" y="59" class="body">Backup assurance · landing zones · FinOps</text><text x="370" y="84" class="small">INF-04 · INF-05 · INF-06</text>
+ <rect x="700" width="330" height="105" rx="12" class="card"/><text x="720" y="31" class="head">Network &amp; SDN</text><text x="720" y="59" class="body">IPAM · intent · change pre-flight</text><text x="720" y="84" class="small">INF-07 · INF-08 · INF-09</text>
+ <rect x="1050" width="330" height="105" rx="12" class="card"/><text x="1070" y="31" class="head">Software &amp; identity</text><text x="1070" y="59" class="body">API catalogue · access policy patterns</text><text x="1070" y="84" class="small">INF-14</text>
+</g>
+<path d="M800 515 V555" class="line"/>
+<rect x="72" y="555" width="1456" height="175" rx="18" class="panel"/>
+<text x="104" y="595" class="head">SERVICE OPERATIONS &amp; INTELLIGENCE</text>
+<g transform="translate(100 620)">
+ <rect width="430" height="80" rx="12" class="card"/><text x="20" y="31" class="head">Observability &amp; configuration assurance</text><text x="20" y="59" class="small">Telemetry · drift · event correlation · INF-10 · INF-15 · INF-16</text>
+ <rect x="455" width="380" height="80" rx="12" class="card"/><text x="475" y="31" class="head">IT service management</text><text x="475" y="59" class="small">Incidents · changes · audit lifecycle · INF-12</text>
+ <rect x="860" width="380" height="80" rx="12" class="card"/><text x="880" y="31" class="head">Configuration &amp; asset intelligence</text><text x="880" y="59" class="small">CI relationships · service dependencies · INF-11</text>
+</g>
+<path d="M800 730 V770" class="line"/>
+<rect x="72" y="770" width="1456" height="150" rx="18" class="panel"/>
+<text x="104" y="810" class="head">GOVERNANCE, INVESTMENT &amp; CONTINUOUS IMPROVEMENT</text>
+<g transform="translate(100 835)">
+ <rect width="660" height="60" rx="12" class="card"/><text x="22" y="26" class="body">Architecture/security review · lifecycle risk · CAPEX/OPEX · approvals</text><text x="22" y="48" class="small">INF-18 · decision traceability and portfolio control</text>
+ <rect x="690" width="690" height="60" rx="12" class="card"/><text x="712" y="26" class="body">Test evidence · operational readiness · service feedback · improvement backlog</text><text x="712" y="48" class="small">Cross-cutting engineering quality gates and CI assurance</text>
+</g>
+<text x="800" y="965" text-anchor="middle" class="small">Illustrative reference architecture · synthetic examples · no live enterprise integrations implied</text>
+</svg>
