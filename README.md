@@ -240,97 +240,59 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
-## Technology Stack
+## Technology Stack & Engineering Capabilities
 
-### AI, Machine Learning & Data Science
+The stack below reflects the technologies and standards represented across my engineering work. The presence of a technology in this overview is not, by itself, a claim of production deployment or independent certification.
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow">
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
-  <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face">
-  <img src="https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white" alt="MLflow">
-</p>
+<p align="center"><img src="assets/showcase/technology-capability-map.svg" alt="Technology capability map covering AI and machine learning, agentic AI engineering, backend applications, data interoperability, cloud infrastructure, security governance and architecture, and shared engineering principles" width="100%"/></p>
 
-`LLMs` `RAG` `GraphRAG` `PEFT` `LoRA` `MLOps` `Model Evaluation`
+| Capability domain | Technologies, methods and standards |
+|---|---|
+| **AI, Machine Learning & Data Science** | Python · PyTorch · TensorFlow · Scikit-learn · Hugging Face · MLflow · LLMs · RAG · GraphRAG · PEFT · LoRA · MLOps · Model evaluation |
+| **Agentic AI & AI Engineering** | Agent harnesses · Multi-agent systems · Tool orchestration · LLM evaluation · Prompt engineering · AI safety · Model routing · AI observability · OpenTelemetry |
+| **Backend & Application Engineering** | Python · FastAPI · REST APIs · SQL · SQLite · Kotlin · Android · API integration |
+| **Data Platforms & Interoperability** | PostgreSQL · Qdrant · pgvector · Neo4j · FHIR R4 · HL7 · DHIS2 · eCHIS · Health data engineering |
+| **Cloud, DevOps & Infrastructure** | Docker · Kubernetes · Git · GitHub Actions · Linux · Cloud architecture · CI/CD · Infrastructure automation |
+| **Security, Governance & Architecture** | AI governance · Responsible AI · Zero Trust · Cybersecurity · Enterprise architecture · Technology risk · IT governance · DevSecOps |
 
-### Agentic AI & AI Engineering
-
-`Agent Harnesses` `Multi-Agent Systems` `Tool Orchestration` `LLM Evaluation` `Prompt Engineering` `AI Safety` `Model Routing` `AI Observability` `OpenTelemetry`
-
-### Backend & Application Engineering
-
-<p>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
-</p>
-
-`Python` `FastAPI` `REST APIs` `SQL` `SQLite` `Kotlin` `Android` `API Integration`
-
-### Data Platforms & Interoperability
-
-<p>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white" alt="Qdrant">
-  <img src="https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j">
-</p>
-
-`PostgreSQL` `Qdrant` `pgvector` `Neo4j` `FHIR R4` `HL7` `DHIS2` `eCHIS` `Health Data Engineering`
-
-### Cloud, DevOps & Infrastructure
-
-<p>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes">
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
-</p>
-
-`Docker` `Kubernetes` `Git` `GitHub Actions` `Linux` `Cloud Architecture` `CI/CD` `Infrastructure Automation`
-
-### Security, Governance & Architecture
-
-`AI Governance` `Responsible AI` `Zero Trust` `Cybersecurity` `Enterprise Architecture` `Technology Risk` `IT Governance` `DevSecOps`
 
 ---
 
 ## Engineering Principles
 
-My approach to technology leadership and engineering is guided by a few practical principles:
+These principles guide architecture decisions, delivery controls and the way I assess engineering evidence:
 
-- **Evidence-led engineering:** Make capabilities inspectable through implementations, tests, architecture decisions and documented validation.
-- **Security by design:** Address privacy, security and governance throughout the technology lifecycle.
-- **Interoperability first:** Use open standards, well-defined APIs and sustainable integration patterns.
-- **Human-centred AI:** Preserve appropriate human oversight, accountability and escalation paths.
-- **Operational excellence:** Design for reliability, observability, maintainability and measurable outcomes.
-- **Responsible innovation:** Be clear about the difference between a prototype, a tested demonstration, a validated system and a production service.
+- **Evidence-led engineering:** Make capabilities inspectable through working implementations, reproducible tests, architecture decisions and documented validation.
+- **Security and privacy by design:** Integrate threat modelling, data protection, access control and governance throughout the lifecycle—not as a final-stage checklist.
+- **Interoperability first:** Prefer open standards, well-defined APIs, portable data models and sustainable integration patterns.
+- **Human-centred AI:** Keep people accountable for consequential decisions, with appropriate oversight, escalation and override paths.
+- **Operational excellence:** Engineer for reliability, observability, maintainability, recoverability and measurable service outcomes.
+- **Responsible innovation:** Distinguish clearly between concepts, prototypes, tested demonstrations, independently validated systems and production services.
 
 ## Current Areas of Focus
 
-- Enterprise AI strategy and AI-native operating models.
-- Agentic AI engineering and autonomous enterprise workflows.
-- Digital health transformation and AI-enabled healthcare platforms.
-- Amharic and Afaan Oromoo language technology.
-- AI governance, risk management and model assurance.
-- Cloud-native infrastructure and secure enterprise platforms.
-- Technology strategy, architecture and operational governance.
+- **Enterprise AI:** AI strategy, AI-native operating models, agentic systems and governed enterprise workflows.
+- **Applied AI engineering:** LLM applications, retrieval systems, model evaluation, MLOps and AI observability.
+- **Digital health:** Interoperable health platforms, offline-capable workflows and AI-enabled healthcare transformation.
+- **Local-language technology:** Amharic and Afaan Oromoo language technology, including speech and clinical-language applications.
+- **Trustworthy technology:** AI governance, model assurance, cybersecurity, technology risk and privacy engineering.
+- **Enterprise platforms:** Cloud-native infrastructure, secure digital services, enterprise architecture and operational governance.
 
 ## Connect & Collaborate
 
-I welcome conversations and opportunities involving:
+I welcome focused discussions and partnerships across:
 
-- CTO, Chief Technology and AI Officer (CTAIO), and technology advisory engagements.
-- Enterprise AI strategy, architecture and implementation.
-- Digital transformation and enterprise architecture.
-- Digital health innovation and applied AI engineering.
-- AI governance, technology risk and cybersecurity.
-- Strategic technology partnerships and applied research.
+- **Executive leadership and advisory:** CTO, Chief Technology and AI Officer (CTAIO), fractional leadership and technology advisory engagements.
+- **Enterprise AI:** Strategy, architecture, agentic workflow design, implementation and assurance.
+- **Digital transformation:** Enterprise architecture, technology operating models and modernization programmes.
+- **Digital health and applied research:** Interoperable platforms, responsible health AI and local-language technology.
+- **Trust and resilience:** AI governance, technology risk, cybersecurity and secure enterprise platforms.
+- **Partnerships:** Strategic technology alliances, applied research and engineering collaboration.
 
-<p>
-  <a href="mailto:derejarra@gmail.com"><img src="https://img.shields.io/badge/Email-Contact%20me-0A66C2?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Dereje"></a>
-  <a href="https://github.com/DJM2050"><img src="https://img.shields.io/badge/GitHub-Follow%20my%20work-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
+<p align="center">
+  <a href="mailto:derejarra@gmail.com"><img src="https://img.shields.io/badge/EMAIL-Start%20a%20conversation-0A66C2?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Dereje Jara"></a>
+  <a href="https://github.com/DJM2050"><img src="https://img.shields.io/badge/GITHUB-Explore%20my%20work-181717?style=for-the-badge&logo=github&logoColor=white" alt="Explore Dereje's GitHub profile"></a>
+  <a href="https://github.com/DJM2050?tab=repositories"><img src="https://img.shields.io/badge/REPOSITORIES-View%20engineering%20portfolios-142B46?style=for-the-badge&logo=github&logoColor=white" alt="View engineering repositories"></a>
 </p>
 
 - **GitHub:** [@DJM2050](https://github.com/DJM2050)
