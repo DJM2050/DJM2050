@@ -25,7 +25,7 @@ The portfolio is organized around architecture, implementation labs, automation,
 | ID | Project | Expected deliverable | Initial validation approach |
 |---|---|---|---|
 | INF-01 | Enterprise Infrastructure Architecture Workbench | Runnable Python model validator, synthetic architecture example, unit tests and CI workflow | Six unit-test scenarios authored; GitHub Actions execution pending |
-| INF-02 | Data Centre Capacity & Resilience Planner | Compute, storage, rack/power and growth model | Unit tests against documented sample scenarios |
+| INF-02 | Data Centre Capacity & Resilience Planner | Runnable Python capacity evaluator for vCPU, memory, storage and power, with thresholds, headroom and JSON report | Six unit-test scenarios authored; hosted CI execution pending |
 | INF-03 | Virtualization Capacity Simulator | Host, cluster, VM allocation and headroom simulation | Constraint and capacity tests |
 | INF-04 | Backup & Disaster Recovery Assurance Lab | RPO/RTO plans, backup inventory and recovery evidence model | Restore simulation and evidence completeness tests |
 | INF-05 | Hybrid Cloud Landing Zone Blueprint | Identity, network, logging, policy and account/subscription design | Policy-as-code and configuration checks |
@@ -43,7 +43,7 @@ The portfolio is organized around architecture, implementation labs, automation,
 | INF-17 | Site Readiness & Technology Handover Workbench | Site readiness checklist, BOQ/asset mapping and handover evidence | Workflow and reconciliation tests |
 | INF-18 | Infrastructure Governance & Investment Tracker | Standards, lifecycle risk, CAPEX/OPEX and decision traceability | Data-quality and approval-path tests |
 
-## Implementation status\n\n### INF-01 — Enterprise Infrastructure Architecture Workbench\n\nA first runnable reference prototype has been added under `projects/INF-01-enterprise-infrastructure-architecture-workbench/`. It validates component metadata, unique IDs, dependency references, self-dependencies, cycles and isolated components; it also emits JSON reports. The example model is synthetic. Unit tests and a dedicated GitHub Actions workflow are committed, but their hosted CI execution has not yet been observed.\n\n## Recommended implementation sequence
+## Implementation status\n\n### INF-02 — Data Centre Capacity & Resilience Planner\n\nA runnable Python prototype evaluates aggregate vCPU, memory, storage and power demand against configured capacity and warning/maximum thresholds. It emits resource headroom and PASS/WARNING/FAIL outcomes. The example is synthetic and does not model facility-level electrical/cooling engineering or vendor-specific hypervisor behaviour. Six unit-test scenarios and CI coverage are committed; hosted CI execution is pending.\n\n### INF-01 — Enterprise Infrastructure Architecture Workbench\n\nA first runnable reference prototype has been added under `projects/INF-01-enterprise-infrastructure-architecture-workbench/`. It validates component metadata, unique IDs, dependency references, self-dependencies, cycles and isolated components; it also emits JSON reports. The example model is synthetic. Unit tests and a dedicated GitHub Actions workflow are committed, but their hosted CI execution has not yet been observed.\n\n## Recommended implementation sequence
 
 ### Phase 1 — Foundation and demonstrable labs
 - INF-01 architecture workbench
