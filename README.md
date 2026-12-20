@@ -54,6 +54,33 @@ A distinct security engineering domain covering enterprise defence architecture,
   <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20Engineering%20Portfolio-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI engineering portfolio"></a>
 </p>
 
+## Enterprise Infrastructure, Cloud & Network Engineering
+
+A dedicated portfolio domain for the architecture, modernization, automation and governance of enterprise technology foundations. It connects data-centre and hybrid-cloud design with enterprise networking, software-defined infrastructure, platform engineering and IT service management.
+
+<p align="center"><img src="assets/showcase/enterprise-infrastructure-reference-architecture.svg" alt="Enterprise infrastructure reference architecture connecting users and sites, enterprise network and SDN, data-centre and hybrid-cloud platforms, applications and shared security, observability, resilience and IT service management controls" width="100%"/></p>
+
+**Engineering workstreams**
+
+| Workstream | Planned engineering evidence |
+|---|---|
+| **Data centres & core infrastructure** | Tier III-aligned reference designs, compute/storage capacity models, virtualization patterns, backup, disaster recovery and resilience assessments. |
+| **Cloud & hybrid platforms** | AWS, Azure and OCI architecture patterns, landing-zone controls, workload placement, cloud governance and FinOps models. |
+| **Enterprise networking & SDN** | LAN/WAN architecture, routing and switching labs, SD-WAN/SDN control-plane simulations, network automation and configuration compliance. |
+| **Infrastructure automation & observability** | Ansible automation, infrastructure-as-code examples, telemetry pipelines, service health dashboards and anomaly detection. |
+| **Software & enterprise integration** | API gateways, identity integration, middleware, platform services, databases and workflow automation. |
+| **IT services & operations** | ITSM workflows, CMDB relationship models, incident/problem/change processes, SLA reporting, capacity and availability management. |
+| **Security & continuity** | Zero Trust reference patterns, privileged access, segmentation, backup assurance, recovery exercises and evidence-based control checks. |
+
+**Delivery standard:** Each project will identify its architecture assumptions, prerequisites, runnable lab or simulation, automated tests, security controls, operational runbook, limitations and validation status. Architecture patterns and simulations will be labelled as such; they will not be presented as proof of production deployments or vendor-certified implementations.
+
+<p>
+  <a href="docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md"><img src="https://img.shields.io/badge/EXPLORE-Infrastructure%20Portfolio%20Blueprint-142B46?style=for-the-badge&logo=github&logoColor=white" alt="Explore infrastructure portfolio blueprint"></a>
+  <a href="assets/showcase/enterprise-infrastructure-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Enterprise%20Infrastructure%20Architecture-0B6E99?style=for-the-badge" alt="View enterprise infrastructure architecture"></a>
+</p>
+
+---
+
 ## Technology Governance & Enterprise Architecture
 
 Technology strategy, enterprise architecture, portfolio governance and risk assurance connect business priorities to technology investment, design decisions, delivery controls and measurable outcomes. This showcase focuses on decision rights, architecture standards, investment traceability, AI and cyber risk, and delivery assurance.
