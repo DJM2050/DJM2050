@@ -1,0 +1,13 @@
+{
+  "items": [
+    {"id":"svc-payments","name":"Payments Service","type":"service","owner":"Digital Channels"},
+    {"id":"app-api","name":"Payments API","type":"application","owner":"Applications"},
+    {"id":"db-payments","name":"Payments Database","type":"database","owner":"Data Platform"},
+    {"id":"vm-01","name":"Application VM","type":"compute","owner":"Infrastructure"}
+  ],
+  "dependencies": [
+    {"from":"svc-payments","to":"app-api"},
+    {"from":"app-api","to":"db-payments"},
+    {"from":"app-api","to":"vm-01"}
+  ]
+}
