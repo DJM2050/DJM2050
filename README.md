@@ -60,6 +60,8 @@ A dedicated portfolio domain for the architecture, modernization, automation and
 
 <p align="center"><img src="assets/showcase/enterprise-infrastructure-reference-architecture.svg" alt="Enterprise infrastructure reference architecture connecting users and sites, enterprise network and SDN, data-centre and hybrid-cloud platforms, applications and shared security, observability, resilience and IT service management controls" width="100%"/></p>
 
+<p align="center"><img src="assets/showcase/enterprise-infrastructure-engineering-lifecycle.svg" alt="Enterprise infrastructure engineering lifecycle mapping all 18 projects across business service context, infrastructure and cloud foundations, networking, software, IT operations, observability, assurance and governance" width="100%"/></p>
+
 **Engineering workstreams**
 
 | Workstream | Planned engineering evidence |
