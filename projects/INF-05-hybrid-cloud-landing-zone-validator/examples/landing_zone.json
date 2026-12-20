@@ -1,0 +1,20 @@
+{
+  "provider": "reference-hybrid",
+  "account_name": "shared-services-prod",
+  "environment": "production",
+  "owner": "Cloud Platform Team",
+  "region": "region-a",
+  "central_identity": true,
+  "mfa_required": true,
+  "audit_logging": true,
+  "network_segmentation": true,
+  "encryption_at_rest": true,
+  "backup_policy": true,
+  "budget_owner": true,
+  "mandatory_tags": [
+    "owner",
+    "environment",
+    "cost-centre",
+    "data-classification"
+  ]
+}
