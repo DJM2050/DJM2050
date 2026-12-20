@@ -14,7 +14,8 @@ class PlacementTests(unittest.TestCase):
         result = place_workloads(self.data())
         self.assertEqual(result["status"], "WARNING")
         self.assertEqual(len(result["placements"]), 1)
-        self.assertEqual(result["unplaced"], ["b"])
+        self.assertEqual(result["placements"][0]["workload"], "b")
+        self.assertEqual(result["unplaced"], ["a"])
 
     def test_all_workloads_fit(self):
         data = self.data()
