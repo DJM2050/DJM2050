@@ -307,7 +307,7 @@ Simulates deterministic VM placement across host CPU and memory capacity, report
 
 A runnable Python capacity-planning prototype evaluating vCPU, memory, storage and power demand against resource thresholds. Reports utilization, headroom and PASS/WARNING/FAIL outcomes using an explicitly synthetic scenario.
 
-[Explore INF-02 source, tests and example](projects/INF-02-data-centre-capacity-resilience-planner/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md)
+[Explore INF-02 source, tests and example](projects/INF-02-data-centre-capacity-resilience-planner/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md) · [INF-01–INF-12 project implementations](#infrastructure-projects-inf-01--inf-12)
 
 ### INF-01 · Enterprise Infrastructure Architecture Workbench
 
@@ -315,6 +315,28 @@ A runnable Python reference prototype for modelling enterprise infrastructure co
 
 [Explore INF-01 source, tests and example](projects/INF-01-enterprise-infrastructure-architecture-workbench/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md)
 
+## Infrastructure Projects (INF-01–INF-12)
+
+The infrastructure engineering workbench is being implemented as a set of independently runnable, testable reference projects. Each uses synthetic or declared inputs and states its integration boundaries.
+
+| Project | Engineering focus | Implementation |
+|---|---|---|
+| [INF-01](projects/INF-01-enterprise-infrastructure-architecture-workbench/) | Enterprise infrastructure architecture model and dependency validation | Runnable prototype |
+| [INF-02](projects/INF-02-data-centre-capacity-resilience-planner/) | Data-centre compute, memory, storage and power capacity assessment | Runnable prototype |
+| [INF-03](projects/INF-03-virtualization-capacity-simulator/) | VM placement and host capacity simulation | Runnable prototype |
+| [INF-04](projects/INF-04-backup-disaster-recovery-assurance/) | Backup metadata, RPO/RTO and restore-evidence assurance | Runnable prototype |
+| [INF-05](projects/INF-05-hybrid-cloud-landing-zone-validator/) | Hybrid-cloud landing-zone control metadata validation | Runnable prototype |
+| [INF-06](projects/INF-06-cloud-workload-placement-finops-analyzer/) | Workload placement scoring and FinOps analysis | Runnable prototype |
+| [INF-07](projects/INF-07-network-design-ipam-workbench/) | IPv4 network inventory and subnet-overlap validation | Runnable prototype |
+| [INF-08](projects/INF-08-sdn-network-intent-validator/) | Vendor-neutral SDN segmentation and communication-intent validation | Runnable prototype |
+| [INF-09](projects/INF-09-network-configuration-automation-validator/) | Network automation pre-flight, inventory and approval validation | Runnable prototype |
+| [INF-10](projects/INF-10-network-telemetry-observability-pipeline/) | Threshold-based telemetry normalization and alerting | Runnable prototype |
+| [INF-11](projects/INF-11-infrastructure-asset-cmdb-relationship-graph/) | CMDB CI relationships, graph integrity and cycle detection | Runnable prototype |
+| [INF-12](projects/INF-12-itsm-workflow-reference-platform/) | Incident/change/request lifecycle and audit-event reference model | Runnable prototype |
+
+**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-09–INF-12 have been added to the shared CI workflow; their hosted run must complete before they are described as CI-verified. None of these projects claims live device, cloud, CMDB or ITSM integration.
+
+---
 ## Technology Stack & Engineering Capabilities
 
 The stack below reflects the technologies and standards represented across my engineering work. The presence of a technology in this overview is not, by itself, a claim of production deployment or independent certification.
