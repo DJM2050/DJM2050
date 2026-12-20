@@ -1,28 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="390" viewBox="0 0 1400 390" role="img" aria-labelledby="title desc">
-<title id="title">Technology leadership and applied AI portfolio</title>
-<desc id="desc">A dark navy technology architecture visual connecting strategy, enterprise architecture, applied AI engineering, and domain-specific portfolios.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+<title id="title">Dereje Mitiku Jara — BARI Technologies portfolio showcase</title>
+<desc id="desc">Personal technology leadership portfolio presented with the BARI Technologies brand. Showcases enterprise architecture and technology governance, AI and agentic engineering, digital health AI, telecom AI and machine learning, cybersecurity architecture, and AI-native software engineering.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d35"/><stop offset="1" stop-color="#173c59"/></linearGradient>
-  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#37c6d0"/><stop offset="1" stop-color="#6e9eff"/></linearGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8bb6d0" stroke-opacity=".10" stroke-width="1"/></pattern>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071326"/><stop offset=".58" stop-color="#102B49"/><stop offset="1" stop-color="#071326"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C2D6"/><stop offset="1" stop-color="#398BFF"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#00C2D6" stop-opacity=".24"/><stop offset="1" stop-color="#00C2D6" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#A9B8C8" stroke-opacity=".075" stroke-width="1"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
 </defs>
-<rect width="1400" height="390" rx="24" fill="url(#bg)"/><rect width="1400" height="390" rx="24" fill="url(#grid)"/>
-<circle cx="1190" cy="65" r="170" fill="#2e9ca9" opacity=".10"/><circle cx="1190" cy="65" r="110" fill="none" stroke="#56cbd0" stroke-opacity=".25"/>
-<g font-family="Segoe UI,Arial,sans-serif" fill="#f4f8fc">
- <text x="74" y="93" font-size="19" letter-spacing="4" fill="#72d6dc" font-weight="700">TECHNOLOGY LEADERSHIP • ARCHITECTURE • ENGINEERING</text>
- <text x="72" y="164" font-size="49" font-weight="700">Strategy into</text><text x="72" y="222" font-size="49" font-weight="700">engineered outcomes.</text>
- <text x="76" y="266" font-size="20" fill="#c5d7e5">Enterprise architecture · Applied AI/ML · Digital transformation</text>
- <text x="76" y="296" font-size="20" fill="#c5d7e5">Governance · Telecom intelligence · Digital health</text>
+<rect width="1600" height="560" rx="26" fill="url(#bg)"/>
+<rect width="1600" height="560" rx="26" fill="url(#grid)"/>
+<circle cx="1330" cy="115" r="300" fill="url(#halo)"/>
+<circle cx="1320" cy="110" r="176" fill="none" stroke="#00C2D6" stroke-opacity=".13" stroke-width="1.5"/>
+<circle cx="1320" cy="110" r="126" fill="none" stroke="#398BFF" stroke-opacity=".16" stroke-width="1.5"/>
+<g fill="none" stroke="url(#accent)" stroke-width="2" stroke-opacity=".42">
+ <path d="M1120 40L1230 95 1370 45 1510 120 1440 255 1290 290 1160 220Z"/>
+ <path d="M1230 95L1290 290M1370 45L1440 255M1160 220L1510 120"/>
+ <path d="M1120 350L1240 300 1360 370 1490 320 1560 390"/>
 </g>
-<g stroke="url(#glow)" stroke-width="3" fill="none" stroke-linecap="round">
- <path d="M850 110H1000V170H1115"/><path d="M850 195H1020V195H1115"/><path d="M850 280H1000V220H1115"/>
- <path d="M1115 170V220"/><path d="M1115 195H1240"/>
+<g fill="#00C2D6">
+ <circle cx="1120" cy="40" r="5"/><circle cx="1230" cy="95" r="6"/><circle cx="1370" cy="45" r="5"/><circle cx="1510" cy="120" r="6"/><circle cx="1440" cy="255" r="5"/><circle cx="1290" cy="290" r="6"/><circle cx="1160" cy="220" r="5"/><circle cx="1490" cy="320" r="5"/>
 </g>
-<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
- <rect x="720" y="84" width="130" height="52" rx="12" fill="#213d59" stroke="#58cbd3"/><text x="785" y="116" fill="#fff" font-size="16" font-weight="600">STRATEGY</text>
- <rect x="720" y="169" width="130" height="52" rx="12" fill="#213d59" stroke="#58cbd3"/><text x="785" y="201" fill="#fff" font-size="16" font-weight="600">ARCHITECTURE</text>
- <rect x="720" y="254" width="130" height="52" rx="12" fill="#213d59" stroke="#58cbd3"/><text x="785" y="286" fill="#fff" font-size="16" font-weight="600">ENGINEERING</text>
- <rect x="1115" y="143" width="180" height="104" rx="16" fill="#1e5366" stroke="#7be0dc" stroke-width="2"/><text x="1205" y="184" fill="#fff" font-size="17" font-weight="700">MEASURABLE</text><text x="1205" y="210" fill="#fff" font-size="17" font-weight="700">VALUE</text>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+ <text x="82" y="70" fill="#00C2D6" font-size="17" font-weight="700" letter-spacing="4">TECHNOLOGY LEADERSHIP  /  APPLIED ENGINEERING</text>
+ <text x="78" y="143" fill="#F4F7FA" font-size="54" font-weight="750" letter-spacing=".2">DEREJE MITIKU JARA</text>
+ <text x="82" y="184" fill="#A9B8C8" font-size="22" font-weight="500">Technology Executive · AI &amp; Digital Transformation · Enterprise Architecture</text>
+ <text x="82" y="220" fill="#A9B8C8" font-size="19">Strategy · Governance · AI/ML Engineering · Telecom · Digital Health · Cybersecurity</text>
 </g>
-<text x="76" y="356" fill="#8fb0c7" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="1.5">DEREJE MITIKU JARA  |  DJM2050</text>
+<g transform="translate(82 255)">
+ <rect width="1436" height="2" rx="1" fill="url(#accent)" opacity=".8"/>
+ <text x="0" y="39" fill="#00C2D6" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">PROJECT PORTFOLIO SHOWCASE</text>
+ <text x="1436" y="39" text-anchor="end" fill="#A9B8C8" font-family="Inter,Arial,sans-serif" font-size="14" letter-spacing="1.5">BARI TECHNOLOGIES  ·  MASTER BRAND</text>
+</g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+ <g transform="translate(82 318)">
+  <rect width="456" height="76" rx="13" fill="#142B46" stroke="#00C2D6" stroke-opacity=".65"/>
+  <rect x="0" y="0" width="5" height="76" rx="2" fill="#00C2D6"/>
+  <text x="22" y="30" fill="#F4F7FA" font-size="18" font-weight="700">AI / ML &amp; Agentic Engineering</text>
+  <text x="22" y="55" fill="#A9B8C8" font-size="14">LLMs · RAG · Agents · Evaluation · MLOps</text>
+ </g>
+ <g transform="translate(572 318)">
+  <rect width="456" height="76" rx="13" fill="#142B46" stroke="#398BFF" stroke-opacity=".7"/>
+  <rect x="0" y="0" width="5" height="76" rx="2" fill="#398BFF"/>
+  <text x="22" y="30" fill="#F4F7FA" font-size="18" font-weight="700">Digital Health AI Engineering</text>
+  <text x="22" y="55" fill="#A9B8C8" font-size="14">Clinical AI · Interoperability · Offline-first systems</text>
+ </g>
+ <g transform="translate(1062 318)">
+  <rect width="456" height="76" rx="13" fill="#142B46" stroke="#00C2D6" stroke-opacity=".65"/>
+  <rect x="0" y="0" width="5" height="76" rx="2" fill="#00C2D6"/>
+  <text x="22" y="30" fill="#F4F7FA" font-size="18" font-weight="700">Telecom AI / ML Engineering</text>
+  <text x="22" y="55" fill="#A9B8C8" font-size="14">Network intelligence · OSS · Operations analytics</text>
+ </g>
+ <g transform="translate(82 410)">
+  <rect width="456" height="76" rx="13" fill="#142B46" stroke="#A9B8C8" stroke-opacity=".55"/>
+  <rect x="0" y="0" width="5" height="76" rx="2" fill="#A9B8C8"/>
+  <text x="22" y="30" fill="#F4F7FA" font-size="18" font-weight="700">Cybersecurity Architecture</text>
+  <text x="22" y="55" fill="#A9B8C8" font-size="14">Zero Trust · AI security · Resilience engineering</text>
+ </g>
+ <g transform="translate(572 410)">
+  <rect width="456" height="76" rx="13" fill="#142B46" stroke="#398BFF" stroke-opacity=".7"/>
+  <rect x="0" y="0" width="5" height="76" rx="2" fill="#398BFF"/>
+  <text x="22" y="30" fill="#F4F7FA" font-size="18" font-weight="700">AI-Native Software Engineering</text>
+  <text x="22" y="55" fill="#A9B8C8" font-size="14">Governed SDLC · Agent workflows · Release assurance</text>
+ </g>
+ <g transform="translate(1062 410)">
+  <rect width="456" height="76" rx="13" fill="#142B46" stroke="#00C2D6" stroke-opacity=".65"/>
+  <rect x="0" y="0" width="5" height="76" rx="2" fill="#00C2D6"/>
+  <text x="22" y="30" fill="#F4F7FA" font-size="18" font-weight="700">Strategy, Governance &amp; EA</text>
+  <text x="22" y="55" fill="#A9B8C8" font-size="14">Technology strategy · Architecture · Transformation</text>
+ </g>
+</g>
+<path d="M82 515H1518" stroke="#00C2D6" stroke-opacity=".42"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+ <text x="82" y="541" fill="#F4F7FA" font-size="17" font-weight="700" letter-spacing="2">BARI TECHNOLOGIES</text>
+ <text x="1518" y="541" text-anchor="end" fill="#A9B8C8" font-size="14" letter-spacing="2">GLOBAL  /  AFRICA  /  ETHIOPIA</text>
+</g>
 </svg>
