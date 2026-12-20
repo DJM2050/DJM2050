@@ -337,8 +337,10 @@ The infrastructure engineering workbench is being implemented as a set of indepe
 | [INF-14](projects/INF-14-enterprise-api-identity-integration-lab/) | API catalogue validation and declared OAuth2 scope-policy evaluation | Runnable prototype |
 | [INF-15](projects/INF-15-secure-configuration-drift-detection/) | Secure configuration baseline comparison and drift reporting | Runnable prototype |
 | [INF-16](projects/INF-16-infrastructure-operations-intelligence/) | Deterministic event grouping and severity correlation | Runnable prototype |
+| [INF-17](projects/INF-17-site-readiness-technology-handover-workbench/) | Site readiness gates and BOQ-to-installed asset reconciliation | Runnable prototype |
+| [INF-18](projects/INF-18-infrastructure-governance-investment-tracker/) | CAPEX/OPEX proposal governance, approval gates and review traceability | Runnable prototype |
 
-**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-09–INF-16 have runnable tests and sample assessments configured in the shared CI workflow; hosted runs must complete before these batches are described as CI-verified. None of these projects claims live device, cloud, CMDB or ITSM integration.
+**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-01–INF-18 have runnable test suites and sample assessments configured in the shared CI workflow. The latest hosted CI status is recorded in the repository workflow history. None of these projects claims live device, cloud, CMDB or ITSM integration.
 
 ---
 ## Technology Stack & Engineering Capabilities
