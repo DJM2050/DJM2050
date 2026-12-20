@@ -7,6 +7,8 @@ on:
       - "projects/INF-02-data-centre-capacity-resilience-planner/**"
       - "projects/INF-03-virtualization-capacity-simulator/**"
       - "projects/INF-04-backup-disaster-recovery-assurance/**"
+      - "projects/INF-07-network-design-ipam-workbench/**"
+      - "projects/INF-05-hybrid-cloud-landing-zone-validator/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
@@ -34,6 +36,10 @@ jobs:
         run: python -m unittest discover -s projects/INF-02-data-centre-capacity-resilience-planner/tests -v
       - name: Test INF-03 virtualization simulator
         run: python -m unittest discover -s projects/INF-03-virtualization-capacity-simulator/tests -v
+      - name: Test INF-05 hybrid cloud landing zone
+        run: python -m unittest discover -s projects/INF-05-hybrid-cloud-landing-zone-validator/tests -v
+      - name: Test INF-07 network IPAM
+        run: python -m unittest discover -s projects/INF-07-network-design-ipam-workbench/tests -v
       - name: Test INF-04 disaster recovery assurance
         run: python -m unittest discover -s projects/INF-04-backup-disaster-recovery-assurance/tests -v
       - name: Validate INF-01 architecture example
@@ -42,5 +48,9 @@ jobs:
         run: python projects/INF-02-data-centre-capacity-resilience-planner/src/capacity_planner.py projects/INF-02-data-centre-capacity-resilience-planner/examples/site_capacity.json
       - name: Simulate INF-03 VM placement
         run: python projects/INF-03-virtualization-capacity-simulator/src/placement.py projects/INF-03-virtualization-capacity-simulator/examples/cluster.json
+      - name: Validate INF-05 landing zone
+        run: python projects/INF-05-hybrid-cloud-landing-zone-validator/src/landing_zone.py projects/INF-05-hybrid-cloud-landing-zone-validator/examples/landing_zone.json
+      - name: Validate INF-07 IPAM inventory
+        run: python projects/INF-07-network-design-ipam-workbench/src/ipam.py projects/INF-07-network-design-ipam-workbench/examples/site_networks.json
       - name: Assess INF-04 recovery plan
         run: python projects/INF-04-backup-disaster-recovery-assurance/src/dr_assurance.py projects/INF-04-backup-disaster-recovery-assurance/examples/recovery_plan.json
