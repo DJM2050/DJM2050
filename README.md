@@ -264,82 +264,12 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
-### INF-08 · SDN Network Intent Validator
+## Infrastructure Project Documentation
 
-Validates segmentation intent, endpoint-to-segment references, declared policies and required communication flows. No controller integration or live network enforcement.
-
-[Explore INF-08 source and tests](projects/INF-08-sdn-network-intent-validator/)
-
-### INF-06 · Cloud Workload Placement & FinOps Analyzer
-
-Ranks declared cloud placement options against budget, region, capability and latency constraints. Uses illustrative pricing and latency inputs, not live provider data.
-
-[Explore INF-06 source and tests](projects/INF-06-cloud-workload-placement-finops-analyzer/)
-
-### INF-07 · Network Design & IP Address Management Workbench
-
-Offline IPv4 CIDR inventory validation, duplicate allocation checks, subnet overlap detection and usable-address reporting. Synthetic examples; no live network discovery or device configuration.
-
-[Explore INF-07 source and tests](projects/INF-07-network-design-ipam-workbench/)
-
-### INF-05 · Hybrid Cloud Landing Zone Validator
-
-Vendor-neutral checks for declared cloud identity, MFA, audit logging, segmentation, encryption, backup, cost ownership and tagging controls. No cloud tenant APIs or enforcement integrations.
-
-[Explore INF-05 source and tests](projects/INF-05-hybrid-cloud-landing-zone-validator/)
-
-### INF-04 · Backup & Disaster Recovery Assurance Lab
-
-Assesses declared backup age, restore-time estimates and recorded restore-test evidence against workload RPO/RTO objectives. Synthetic metadata only; no real backup systems or restore operations are connected.
-
-[Explore INF-04 source and tests](projects/INF-04-backup-disaster-recovery-assurance/)
-
-### INF-03 · Virtualization Capacity Simulator
-
-Simulates deterministic VM placement across host CPU and memory capacity, reports residual resources and identifies workloads that cannot be placed. Synthetic reference model; no live hypervisor integration.
-
-[Explore INF-03 source and tests](projects/INF-03-virtualization-capacity-simulator/)
-
-### INF-02 · Data Centre Capacity & Resilience Planner
-
-A runnable Python capacity-planning prototype evaluating vCPU, memory, storage and power demand against resource thresholds. Reports utilization, headroom and PASS/WARNING/FAIL outcomes using an explicitly synthetic scenario.
-
-[Explore INF-02 source, tests and example](projects/INF-02-data-centre-capacity-resilience-planner/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md) · [INF-01–INF-12 project implementations](#infrastructure-projects-inf-01--inf-12)
-
-### INF-01 · Enterprise Infrastructure Architecture Workbench
-
-A runnable Python reference prototype for modelling enterprise infrastructure components and validating dependencies, ownership metadata, architecture layers and disconnected components. Includes a synthetic architecture model, unit tests and a dedicated GitHub Actions workflow. Hosted CI execution is pending.
-
-[Explore INF-01 source, tests and example](projects/INF-01-enterprise-infrastructure-architecture-workbench/) · [Implementation blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md)
-
-## Infrastructure Projects (INF-01–INF-12)
-
-The infrastructure engineering workbench is being implemented as a set of independently runnable, testable reference projects. Each uses synthetic or declared inputs and states its integration boundaries.
-
-| Project | Engineering focus | Implementation |
-|---|---|---|
-| [INF-01](projects/INF-01-enterprise-infrastructure-architecture-workbench/) | Enterprise infrastructure architecture model and dependency validation | Runnable prototype |
-| [INF-02](projects/INF-02-data-centre-capacity-resilience-planner/) | Data-centre compute, memory, storage and power capacity assessment | Runnable prototype |
-| [INF-03](projects/INF-03-virtualization-capacity-simulator/) | VM placement and host capacity simulation | Runnable prototype |
-| [INF-04](projects/INF-04-backup-disaster-recovery-assurance/) | Backup metadata, RPO/RTO and restore-evidence assurance | Runnable prototype |
-| [INF-05](projects/INF-05-hybrid-cloud-landing-zone-validator/) | Hybrid-cloud landing-zone control metadata validation | Runnable prototype |
-| [INF-06](projects/INF-06-cloud-workload-placement-finops-analyzer/) | Workload placement scoring and FinOps analysis | Runnable prototype |
-| [INF-07](projects/INF-07-network-design-ipam-workbench/) | IPv4 network inventory and subnet-overlap validation | Runnable prototype |
-| [INF-08](projects/INF-08-sdn-network-intent-validator/) | Vendor-neutral SDN segmentation and communication-intent validation | Runnable prototype |
-| [INF-09](projects/INF-09-network-configuration-automation-validator/) | Network automation pre-flight, inventory and approval validation | Runnable prototype |
-| [INF-10](projects/INF-10-network-telemetry-observability-pipeline/) | Threshold-based telemetry normalization and alerting | Runnable prototype |
-| [INF-11](projects/INF-11-infrastructure-asset-cmdb-relationship-graph/) | CMDB CI relationships, graph integrity and cycle detection | Runnable prototype |
-| [INF-12](projects/INF-12-itsm-workflow-reference-platform/) | Incident/change/request lifecycle and audit-event reference model | Runnable prototype |
-| [INF-13](projects/INF-13-sla-availability-capacity-analytics/) | SLA attainment, availability and capacity headroom analytics | Runnable prototype |
-| [INF-14](projects/INF-14-enterprise-api-identity-integration-lab/) | API catalogue validation and declared OAuth2 scope-policy evaluation | Runnable prototype |
-| [INF-15](projects/INF-15-secure-configuration-drift-detection/) | Secure configuration baseline comparison and drift reporting | Runnable prototype |
-| [INF-16](projects/INF-16-infrastructure-operations-intelligence/) | Deterministic event grouping and severity correlation | Runnable prototype |
-| [INF-17](projects/INF-17-site-readiness-technology-handover-workbench/) | Site readiness gates and BOQ-to-installed asset reconciliation | Runnable prototype |
-| [INF-18](projects/INF-18-infrastructure-governance-investment-tracker/) | CAPEX/OPEX proposal governance, approval gates and review traceability | Runnable prototype |
-
-**Validation boundary:** INF-01–INF-08 have completed a hosted CI run. INF-01–INF-18 have runnable test suites and sample assessments configured in the shared CI workflow. The latest hosted GitHub Actions run completed successfully: all 18 infrastructure test suites and all 18 sample assessments passed. None of these projects claims live device, cloud, CMDB or ITSM integration.
+The detailed INF-01–INF-18 project index, implementation notes, architecture and validation evidence are maintained in the [Enterprise Infrastructure Portfolio Blueprint](docs/ENTERPRISE_INFRASTRUCTURE_PORTFOLIO_BLUEPRINT.md).
 
 ---
+
 ## Technology Stack & Engineering Capabilities
 
 The stack below reflects the technologies and standards represented across my engineering work. The presence of a technology in this overview is not, by itself, a claim of production deployment or independent certification.
