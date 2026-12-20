@@ -5,11 +5,15 @@ on:
     paths:
       - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**"
       - "projects/INF-02-data-centre-capacity-resilience-planner/**"
+      - "projects/INF-03-virtualization-capacity-simulator/**"
+      - "projects/INF-04-backup-disaster-recovery-assurance/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
       - "projects/INF-01-enterprise-infrastructure-architecture-workbench/**"
       - "projects/INF-02-data-centre-capacity-resilience-planner/**"
+      - "projects/INF-03-virtualization-capacity-simulator/**"
+      - "projects/INF-04-backup-disaster-recovery-assurance/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   workflow_dispatch:
 
@@ -28,7 +32,15 @@ jobs:
         run: python -m unittest discover -s projects/INF-01-enterprise-infrastructure-architecture-workbench/tests -v
       - name: Test INF-02 capacity planner
         run: python -m unittest discover -s projects/INF-02-data-centre-capacity-resilience-planner/tests -v
-      - name: Validate INF-01 example architecture
+      - name: Test INF-03 virtualization simulator
+        run: python -m unittest discover -s projects/INF-03-virtualization-capacity-simulator/tests -v
+      - name: Test INF-04 disaster recovery assurance
+        run: python -m unittest discover -s projects/INF-04-backup-disaster-recovery-assurance/tests -v
+      - name: Validate INF-01 architecture example
         run: python projects/INF-01-enterprise-infrastructure-architecture-workbench/src/architecture_workbench.py validate projects/INF-01-enterprise-infrastructure-architecture-workbench/examples/enterprise_architecture.json
-      - name: Evaluate INF-02 sample capacity
+      - name: Evaluate INF-02 data centre capacity
         run: python projects/INF-02-data-centre-capacity-resilience-planner/src/capacity_planner.py projects/INF-02-data-centre-capacity-resilience-planner/examples/site_capacity.json
+      - name: Simulate INF-03 VM placement
+        run: python projects/INF-03-virtualization-capacity-simulator/src/placement.py projects/INF-03-virtualization-capacity-simulator/examples/cluster.json
+      - name: Assess INF-04 recovery plan
+        run: python projects/INF-04-backup-disaster-recovery-assurance/src/dr_assurance.py projects/INF-04-backup-disaster-recovery-assurance/examples/recovery_plan.json
