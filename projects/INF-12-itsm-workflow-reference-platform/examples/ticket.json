@@ -1,0 +1,13 @@
+{
+  "id":"INC-SAMPLE-204",
+  "summary":"Intermittent branch connectivity",
+  "priority":"P2",
+  "state":"New",
+  "sla_targets_hours":{"response":1,"resolution":8},
+  "transitions":[
+    {"to":"Assigned","role":"agent"},
+    {"to":"In Progress","role":"agent"},
+    {"to":"Resolved","role":"agent"},
+    {"to":"Closed","role":"manager"}
+  ]
+}
