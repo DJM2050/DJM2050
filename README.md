@@ -267,6 +267,18 @@ A focused notebook portfolio for applied data science, alongside a separate ente
 
 ---
 
+### INF-04 · Backup & Disaster Recovery Assurance Lab
+
+Assesses declared backup age, restore-time estimates and recorded restore-test evidence against workload RPO/RTO objectives. Synthetic metadata only; no real backup systems or restore operations are connected.
+
+[Explore INF-04 source and tests](projects/INF-04-backup-disaster-recovery-assurance/)
+
+### INF-03 · Virtualization Capacity Simulator
+
+Simulates deterministic VM placement across host CPU and memory capacity, reports residual resources and identifies workloads that cannot be placed. Synthetic reference model; no live hypervisor integration.
+
+[Explore INF-03 source and tests](projects/INF-03-virtualization-capacity-simulator/)
+
 ### INF-02 · Data Centre Capacity & Resilience Planner
 
 A runnable Python capacity-planning prototype evaluating vCPU, memory, storage and power demand against resource thresholds. Reports utilization, headroom and PASS/WARNING/FAIL outcomes using an explicitly synthetic scenario.
