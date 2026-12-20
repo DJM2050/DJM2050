@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "Synthetic regional data-centre capacity scenario",
+    "version": "1.0"
+  },
+  "capacity": {
+    "vcpu": 1200,
+    "memory_gib": 4096,
+    "storage_gib": 120000,
+    "power_kw": 180
+  },
+  "demand": {
+    "vcpu": 780,
+    "memory_gib": 2700,
+    "storage_gib": 84000,
+    "power_kw": 132
+  },
+  "thresholds": {
+    "warning_pct": 80,
+    "maximum_pct": 100
+  }
+}
