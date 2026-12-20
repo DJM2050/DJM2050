@@ -1,0 +1,116 @@
+# Enterprise Infrastructure, Cloud & Network Engineering Portfolio
+
+**Portfolio owner:** Dereje Mitiku Jara  
+**Corporate engineering identity:** BARI Technologies  
+**Status:** Portfolio blueprint and architecture reference; project implementations are to be built and validated incrementally.
+
+## Purpose
+
+This portfolio demonstrates the design and engineering of the enterprise technology foundations required to operate secure, resilient and scalable digital services. It complements the separate AI/ML, digital health, telecom AI/ML, cybersecurity and AI-native engineering portfolios.
+
+The portfolio is organized around architecture, implementation labs, automation, validation and operational evidence—not technology-name inventories.
+
+## Domain architecture
+
+1. **Data centres and enterprise infrastructure** — compute, storage, virtualization, capacity, high availability, backup, disaster recovery and facility/service dependencies.
+2. **Cloud and hybrid infrastructure** — AWS, Microsoft Azure, Oracle Cloud Infrastructure (OCI), private cloud, landing-zone patterns, workload placement, governance and FinOps.
+3. **Enterprise networking and SDN** — LAN/WAN, routing, switching, segmentation, SD-WAN, software-defined networking concepts, network automation and telemetry.
+4. **Infrastructure automation and observability** — Ansible, Terraform examples, configuration compliance, monitoring, event correlation, service health and operational analytics.
+5. **Software platforms and integration** — Linux and platform services, APIs, identity integration, databases, middleware, application deployment patterns and workflow automation.
+6. **IT services and service management** — incident, problem, change, request, configuration, asset, availability, capacity, SLA and vendor management.
+7. **Security, resilience and governance** — Zero Trust patterns, privileged access, secure configuration, backup assurance, recovery exercises, risk controls and evidence traceability.
+
+## Proposed project catalogue
+
+| ID | Project | Expected deliverable | Initial validation approach |
+|---|---|---|---|
+| INF-01 | Enterprise Infrastructure Architecture Workbench | Logical/physical architecture diagrams and decision records | Diagram linting and architecture review checklist |
+| INF-02 | Data Centre Capacity & Resilience Planner | Compute, storage, rack/power and growth model | Unit tests against documented sample scenarios |
+| INF-03 | Virtualization Capacity Simulator | Host, cluster, VM allocation and headroom simulation | Constraint and capacity tests |
+| INF-04 | Backup & Disaster Recovery Assurance Lab | RPO/RTO plans, backup inventory and recovery evidence model | Restore simulation and evidence completeness tests |
+| INF-05 | Hybrid Cloud Landing Zone Blueprint | Identity, network, logging, policy and account/subscription design | Policy-as-code and configuration checks |
+| INF-06 | Cloud Workload Placement & FinOps Analyzer | Cost, risk, latency and dependency-aware placement model | Deterministic synthetic workload scenarios |
+| INF-07 | Network Design & IP Address Management Workbench | VLAN, subnet, routing and IP allocation model | Address overlap and route consistency tests |
+| INF-08 | SDN Control-Plane Learning Lab | Controller, policy and virtual topology simulation | Policy enforcement tests in an isolated lab |
+| INF-09 | Network Configuration Automation | Ansible-based inventory, templates and compliance checks | Containerized/mock-device tests before device use |
+| INF-10 | Network Telemetry & Observability Pipeline | Metrics collection, normalization and dashboards | Synthetic telemetry replay and schema tests |
+| INF-11 | Infrastructure Asset & CMDB Graph | Assets, services, dependencies and ownership relationships | Referential integrity and graph traversal tests |
+| INF-12 | ITSM Workflow Reference Platform | Incident, problem, change and service-request lifecycle | State-transition, authorization and audit tests |
+| INF-13 | SLA, Availability & Capacity Analytics | Service performance and operational reporting | Reproducible sample datasets and calculation tests |
+| INF-14 | Enterprise API & Identity Integration Lab | API gateway, OIDC patterns, service-to-service identity | Contract and authorization tests |
+| INF-15 | Secure Configuration & Drift Detection | Baselines, policy checks and drift reports | Negative tests and controlled configuration fixtures |
+| INF-16 | Infrastructure Operations Intelligence | Cross-domain event correlation and operational summaries | Replay-based detection and traceability tests |
+| INF-17 | Site Readiness & Technology Handover Workbench | Site readiness checklist, BOQ/asset mapping and handover evidence | Workflow and reconciliation tests |
+| INF-18 | Infrastructure Governance & Investment Tracker | Standards, lifecycle risk, CAPEX/OPEX and decision traceability | Data-quality and approval-path tests |
+
+## Recommended implementation sequence
+
+### Phase 1 — Foundation and demonstrable labs
+- INF-01 architecture workbench
+- INF-02 data-centre capacity and resilience planner
+- INF-07 network design and IPAM workbench
+- INF-09 network configuration automation lab
+- INF-11 infrastructure asset and CMDB graph
+
+### Phase 2 — Cloud, operations and service management
+- INF-05 hybrid cloud landing zone blueprint
+- INF-06 workload placement and FinOps analyzer
+- INF-10 network telemetry and observability
+- INF-12 ITSM workflow reference platform
+- INF-13 SLA and availability analytics
+
+### Phase 3 — Advanced engineering and governance
+- INF-03 virtualization capacity simulator
+- INF-04 backup and disaster recovery assurance
+- INF-08 SDN control-plane learning lab
+- INF-14 API and identity integration
+- INF-15 secure configuration and drift detection
+- INF-16 operations intelligence
+- INF-17 site readiness and handover
+- INF-18 infrastructure governance and investment tracking
+
+## Technology approach
+
+| Area | Candidate technologies |
+|---|---|
+| Systems and platforms | Linux, Windows Server concepts, Docker, Kubernetes |
+| Cloud | AWS, Microsoft Azure, OCI; use provider-specific labs only where credentials and environments are available |
+| Automation | Ansible, Terraform, Python, Bash, PowerShell |
+| Networking | Linux networking, FRRouting, containerized network labs, Open vSwitch and Mininet for SDN learning |
+| Observability | Prometheus, Grafana, OpenTelemetry, structured logs |
+| ITSM and CMDB | Python/FastAPI, PostgreSQL, graph data models, workflow/state machines |
+| Security | OIDC concepts, policy-as-code, secrets handling, configuration baselines |
+| Quality | pytest, linting, static analysis, CI workflows, reproducible fixtures |
+
+Technology selection is project-specific. Tools will not be listed as implemented until there is code, a reproducible lab or a documented architecture artifact demonstrating their use.
+
+## Engineering quality gates
+
+Every project should include, where applicable:
+
+- A clear problem statement, scope, assumptions and non-goals.
+- Architecture diagram, data-flow diagram and key design decisions.
+- Reproducible setup instructions and dependency pinning.
+- Runnable implementation, lab or simulation.
+- Unit, integration and negative-path tests.
+- Security and privacy considerations, including secrets and access boundaries.
+- Operational runbook, failure modes, rollback and recovery guidance.
+- CI validation and a project status report.
+- Evidence classification: **concept**, **architecture reference**, **prototype**, **automated-test verified**, **lab validated**, **independently reviewed** or **production deployed**.
+
+## Evidence and professional integrity
+
+The portfolio is independent engineering work unless a project explicitly states otherwise. Employer environments, customer data, confidential configurations, credentials and internal diagrams must not be copied into public repositories.
+
+The user's professional experience includes enterprise IT and network operations, university infrastructure and data-centre initiatives, large-scale end-user computing and Microsoft 365 enablement, and regional telecom operations. These are professional experience claims and should be evidenced separately from newly developed GitHub labs.
+
+Do not claim:
+- Production cloud migrations or live SDN deployments without documented evidence.
+- Vendor certification from using a vendor's platform or studying its architecture.
+- Carrier-grade performance from synthetic network simulations.
+- Tier III certification for a facility based only on a reference design.
+- ITIL certification unless formally awarded.
+
+## Success criteria
+
+The portfolio is considered materially complete when each published project has a clear README, architecture artifacts, reproducible execution path, automated tests, CI status, security notes, operational guidance and an honest validation statement. A project count alone is not a completion metric.
