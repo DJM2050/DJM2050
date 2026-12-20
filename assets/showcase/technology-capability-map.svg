@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Technology capability map</title>
+<desc id="desc">Seven technology capability domains spanning AI and machine learning, agentic AI engineering, backend applications, data interoperability, cloud infrastructure, security governance and architecture, connected by shared engineering principles.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1426"/><stop offset="1" stop-color="#142B46"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C2D6"/><stop offset="1" stop-color="#398BFF"/></linearGradient>
+  <style>
+    .h{font:700 36px Inter,Arial,sans-serif;fill:#F4F7FA}.sub{font:400 17px Inter,Arial,sans-serif;fill:#A9B8C8}
+    .ct{font:700 19px Inter,Arial,sans-serif;fill:#F4F7FA}.tx{font:400 15px Inter,Arial,sans-serif;fill:#C7D3DF}
+    .tag{font:600 13px Inter,Arial,sans-serif;fill:#0B1426}.small{font:600 14px Inter,Arial,sans-serif;fill:#D9E5EF}
+  </style>
+</defs>
+<rect width="1600" height="1120" rx="28" fill="url(#bg)"/>
+<text x="72" y="82" class="h">Technology Capability Map</text>
+<text x="72" y="116" class="sub">Applied engineering domains · platforms · standards · governance</text>
+<rect x="72" y="145" width="1456" height="4" rx="2" fill="url(#cyan)"/>
+<g>
+  <rect x="72" y="184" width="700" height="190" rx="18" fill="#142B46" stroke="#2D5677"/>
+  <rect x="92" y="204" width="42" height="6" rx="3" fill="#00C2D6"/>
+  <text x="92" y="246" class="ct">01 · AI, Machine Learning &amp; Data Science</text>
+  <text x="92" y="281" class="tx">Python · PyTorch · TensorFlow · Scikit-learn · Hugging Face · MLflow</text>
+  <text x="92" y="312" class="tx">LLMs · RAG · GraphRAG · PEFT · LoRA · MLOps · Model evaluation</text>
+  <rect x="92" y="333" width="112" height="24" rx="12" fill="#00C2D6"/><text x="148" y="350" text-anchor="middle" class="tag">AI / ML</text>
+</g>
+<g>
+  <rect x="828" y="184" width="700" height="190" rx="18" fill="#142B46" stroke="#2D5677"/>
+  <rect x="848" y="204" width="42" height="6" rx="3" fill="#398BFF"/>
+  <text x="848" y="246" class="ct">02 · Agentic AI &amp; AI Engineering</text>
+  <text x="848" y="281" class="tx">Agent harnesses · Multi-agent systems · Tool orchestration</text>
+  <text x="848" y="312" class="tx">LLM evaluation · Prompt engineering · AI safety · Model routing</text>
+  <text x="848" y="343" class="tx">AI observability · OpenTelemetry</text>
+</g>
+<g>
+  <rect x="72" y="400" width="700" height="190" rx="18" fill="#142B46" stroke="#2D5677"/>
+  <rect x="92" y="420" width="42" height="6" rx="3" fill="#398BFF"/>
+  <text x="92" y="462" class="ct">03 · Backend &amp; Application Engineering</text>
+  <text x="92" y="497" class="tx">Python · FastAPI · REST APIs · SQL · SQLite</text>
+  <text x="92" y="528" class="tx">Kotlin · Android · API integration</text>
+  <text x="92" y="559" class="tx">Service interfaces · Mobile application patterns</text>
+</g>
+<g>
+  <rect x="828" y="400" width="700" height="190" rx="18" fill="#142B46" stroke="#2D5677"/>
+  <rect x="848" y="420" width="42" height="6" rx="3" fill="#00C2D6"/>
+  <text x="848" y="462" class="ct">04 · Data Platforms &amp; Interoperability</text>
+  <text x="848" y="497" class="tx">PostgreSQL · Qdrant · pgvector · Neo4j</text>
+  <text x="848" y="528" class="tx">FHIR R4 · HL7 · DHIS2 · eCHIS</text>
+  <text x="848" y="559" class="tx">Health data engineering · API-based exchange</text>
+</g>
+<g>
+  <rect x="72" y="616" width="700" height="190" rx="18" fill="#142B46" stroke="#2D5677"/>
+  <rect x="92" y="636" width="42" height="6" rx="3" fill="#00C2D6"/>
+  <text x="92" y="678" class="ct">05 · Cloud, DevOps &amp; Infrastructure</text>
+  <text x="92" y="713" class="tx">Docker · Kubernetes · Git · GitHub Actions · Linux</text>
+  <text x="92" y="744" class="tx">Cloud architecture · CI/CD · Infrastructure automation</text>
+  <text x="92" y="775" class="tx">Build, test, delivery and operational workflows</text>
+</g>
+<g>
+  <rect x="828" y="616" width="700" height="190" rx="18" fill="#142B46" stroke="#2D5677"/>
+  <rect x="848" y="636" width="42" height="6" rx="3" fill="#398BFF"/>
+  <text x="848" y="678" class="ct">06 · Security, Governance &amp; Architecture</text>
+  <text x="848" y="713" class="tx">AI governance · Responsible AI · Zero Trust · Cybersecurity</text>
+  <text x="848" y="744" class="tx">Enterprise architecture · Technology risk · IT governance</text>
+  <text x="848" y="775" class="tx">DevSecOps · Assurance · Decision rights</text>
+</g>
+<g>
+  <rect x="72" y="832" width="1456" height="104" rx="18" fill="#0F2036" stroke="#3A6889"/>
+  <text x="96" y="872" class="ct">07 · Engineering Principles</text>
+  <text x="96" y="907" class="tx">Evidence-led · Secure by design · Interoperability first · Human-centred AI · Operational excellence · Responsible innovation</text>
+</g>
+<text x="72" y="988" class="small">SHARED DELIVERY DISCIPLINE</text>
+<g>
+  <rect x="72" y="1008" width="220" height="48" rx="12" fill="#D9E5EF"/><text x="182" y="1038" text-anchor="middle" class="tag">Architecture</text>
+  <rect x="312" y="1008" width="220" height="48" rx="12" fill="#D9E5EF"/><text x="422" y="1038" text-anchor="middle" class="tag">Implementation</text>
+  <rect x="552" y="1008" width="220" height="48" rx="12" fill="#D9E5EF"/><text x="662" y="1038" text-anchor="middle" class="tag">Verification</text>
+  <rect x="792" y="1008" width="220" height="48" rx="12" fill="#D9E5EF"/><text x="902" y="1038" text-anchor="middle" class="tag">Governance</text>
+  <rect x="1032" y="1008" width="220" height="48" rx="12" fill="#D9E5EF"/><text x="1142" y="1038" text-anchor="middle" class="tag">Operations</text>
+  <rect x="1272" y="1008" width="256" height="48" rx="12" fill="url(#cyan)"/><text x="1400" y="1038" text-anchor="middle" class="tag">Measured outcomes</text>
+</g>
+</svg>
