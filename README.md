@@ -42,6 +42,9 @@ I am also the founder and CTAIO of **BARI Technologies**, an AI-native technolog
 
 BARI's solution portfolio spans AI and agentic systems, telecom engineering, cybersecurity, digital health, enterprise architecture and intelligent infrastructure. The corporate identity and portfolio standards are documented in the [BARI brand guidelines](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/BRAND_GUIDELINES.md).
 
+**Agentic AI ecosystem:** BARI maintains a curated engineering catalogue covering LangGraph, CrewAI, Mastra, Vercel AI SDK, Inngest AgentKit, coding agents, n8n, Flowise, enterprise agent platforms, MCP and A2A. Each candidate is mapped to portfolio projects with adoption posture and security/QA gates. [Explore the Agentic AI Toolchain Ecosystem](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/AGENTIC_AI_TOOLCHAIN_ECOSYSTEM.md).
+
+
 ## Cybersecurity Engineering
 
 A distinct security engineering domain covering enterprise defence architecture, Zero Trust, identity, endpoint and cloud security, detection engineering, AI security, incident response governance and cyber resilience. The current published scope is a reference architecture and capability roadmap—not a claim of a deployed SOC/XDR service.
