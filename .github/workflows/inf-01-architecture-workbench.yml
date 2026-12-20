@@ -5,6 +5,7 @@ on:
     paths:
       - "projects/INF-0*/**"
       - "projects/INF-1*/**"
+      - "labs/enterprise-infrastructure-operations-lab/**"
       - ".github/workflows/inf-01-architecture-workbench.yml"
   pull_request:
     paths:
@@ -68,3 +69,7 @@ jobs:
         run: python projects/INF-17-site-readiness-technology-handover-workbench/src/handover.py projects/INF-17-site-readiness-technology-handover-workbench/examples/site_handover.json
       - name: Assess INF-18 investment governance
         run: python projects/INF-18-infrastructure-governance-investment-tracker/src/governance.py projects/INF-18-infrastructure-governance-investment-tracker/examples/investments.json
+      - name: Test integrated infrastructure operations lab
+        run: python -m unittest discover -s labs/enterprise-infrastructure-operations-lab/tests -v
+      - name: Execute integrated infrastructure operations scenario
+        run: python labs/enterprise-infrastructure-operations-lab/src/operations_lab.py
