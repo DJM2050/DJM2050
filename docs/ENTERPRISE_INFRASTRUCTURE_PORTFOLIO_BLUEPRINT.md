@@ -2,7 +2,7 @@
 
 **Portfolio owner:** Dereje Mitiku Jara  
 **Corporate engineering identity:** BARI Technologies  
-**Status:** Eighteen runnable reference prototypes published; hosted CI verification for INF-17–INF-18 pending at the time of this update.
+**Status:** Eighteen runnable reference prototypes published; all 18 test suites and all 18 example assessments completed successfully in hosted GitHub Actions.
 
 ## Purpose and domain model
 
@@ -44,7 +44,7 @@ This portfolio demonstrates architecture and engineering methods for secure, res
 ## CI and quality status
 
 - INF-01–INF-08: the shared GitHub Actions workflow completed successfully, including all eight unit-test suites and example evaluations.
-- INF-09–INF-18: each project includes six unit-test scenarios. The shared workflow discovers all INF-* test suites and executes example commands for INF-01–INF-18. The INF-01–INF-16 run completed successfully; the final INF-17/INF-18 run is pending confirmation.
+- INF-09–INF-18: each project includes six unit-test scenarios. The shared workflow discovers all INF-* test suites and executes example commands for INF-01–INF-18. The latest hosted run completed successfully: every suite and every example assessment passed.
 - The workflow uses Python 3.12 and standard-library test discovery.
 - A successful test run establishes only the behaviour covered by those tests and fixtures; it does not establish production readiness or external conformance.
 
