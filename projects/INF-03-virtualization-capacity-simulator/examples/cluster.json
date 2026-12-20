@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "name": "Synthetic two-host virtualization cluster"
+  },
+  "hosts": [
+    {
+      "id": "hv-01",
+      "vcpu": 64,
+      "memory_gib": 512
+    },
+    {
+      "id": "hv-02",
+      "vcpu": 48,
+      "memory_gib": 384
+    }
+  ],
+  "workloads": [
+    {
+      "id": "erp-db",
+      "vcpu": 24,
+      "memory_gib": 128
+    },
+    {
+      "id": "analytics",
+      "vcpu": 20,
+      "memory_gib": 160
+    },
+    {
+      "id": "api-01",
+      "vcpu": 8,
+      "memory_gib": 32
+    },
+    {
+      "id": "monitoring",
+      "vcpu": 4,
+      "memory_gib": 16
+    },
+    {
+      "id": "dev-test",
+      "vcpu": 12,
+      "memory_gib": 64
+    }
+  ]
+}
