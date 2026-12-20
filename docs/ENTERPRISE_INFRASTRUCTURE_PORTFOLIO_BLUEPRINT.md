@@ -2,7 +2,7 @@
 
 **Portfolio owner:** Dereje Mitiku Jara  
 **Corporate engineering identity:** BARI Technologies  
-**Status:** Eighteen runnable reference prototypes published; all 18 test suites and all 18 example assessments completed successfully in hosted GitHub Actions.
+**Status:** Eighteen runnable reference prototypes published; the integrated operations lab is also published. The 18 project suites and example assessments previously passed hosted CI; the integrated lab is now included in the shared workflow and awaits its hosted run confirmation.
 
 ## Purpose and domain model
 
@@ -32,10 +32,10 @@ This portfolio demonstrates architecture and engineering methods for secure, res
 | INF-10 | [Network Telemetry & Observability Pipeline](../projects/INF-10-network-telemetry-observability-pipeline/) | JSON telemetry normalization and threshold-based alert evaluation using synthetic measurements; no SNMP/gNMI/NetFlow or live observability integration. |
 | INF-11 | [Infrastructure Asset & CMDB Relationship Graph](../projects/INF-11-infrastructure-asset-cmdb-relationship-graph/) | CI ownership/dependency graph validation, dangling-reference checks and cycle detection; no live CMDB or discovery integration. |
 | INF-12 | [ITSM Workflow Reference Platform](../projects/INF-12-itsm-workflow-reference-platform/) | Incident/change/request state-machine reference with role checks and audit events; no persistent service desk, identity or wall-clock SLA integration. |
-| INF-13 | SLA, Availability & Capacity Analytics | Planned: reproducible service performance reporting and calculation tests. |
-| INF-14 | Enterprise API & Identity Integration Lab | Planned: API gateway and OIDC/service identity reference patterns. |
-| INF-15 | Secure Configuration & Drift Detection | Planned: baseline controls, policy checks and drift reporting. |
-| INF-16 | Infrastructure Operations Intelligence | Planned: cross-domain event correlation and operational summaries. |
+| INF-13 | SLA, Availability & Capacity Analytics | Implemented reference analytics for availability, SLA attainment and capacity headroom using synthetic declared records; no live monitoring or contract integration. |
+| INF-14 | Enterprise API & Identity Integration Lab | Implemented API catalogue validation and declared OAuth2 scope-policy evaluation; no live identity provider, cryptographic token validation or gateway integration. |
+| INF-15 | Secure Configuration & Drift Detection | Implemented offline baseline comparison for missing, changed and unbaselined settings; no host scanning or remediation. |
+| INF-16 | Infrastructure Operations Intelligence | Implemented deterministic batch event grouping by service and correlation key; no live event bus or causal root-cause inference. |
 | INF-17 | Site Readiness & Technology Handover Workbench | Planned: site readiness, BOQ/asset mapping and handover evidence. |
 | INF-17 | Site Readiness & Technology Handover Workbench | Planned: site readiness, BOQ/asset mapping and handover evidence. |
 | INF-17 | [Site Readiness & Technology Handover Workbench](../projects/INF-17-site-readiness-technology-handover-workbench/) | Readiness gates and BOQ-to-installed-asset reconciliation using synthetic records; no ERP/procurement or field-system integration. |
@@ -47,6 +47,21 @@ This portfolio demonstrates architecture and engineering methods for secure, res
 - INF-09–INF-18: each project includes six unit-test scenarios. The shared workflow discovers all INF-* test suites and executes example commands for INF-01–INF-18. The latest hosted run completed successfully: every suite and every example assessment passed.
 - The workflow uses Python 3.12 and standard-library test discovery.
 - A successful test run establishes only the behaviour covered by those tests and fixtures; it does not establish production readiness or external conformance.
+
+
+## Integrated operations lab
+
+The [Enterprise Infrastructure Operations Lab](../labs/enterprise-infrastructure-operations-lab/) connects five existing project capabilities in one reproducible local scenario:
+
+- INF-11 CMDB identifiers and dependency context.
+- INF-10 synthetic telemetry threshold assessment.
+- INF-16 deterministic event correlation.
+- INF-12 role-checked incident lifecycle.
+- INF-18 CAPEX/OPEX review and approval gates.
+
+The lab checks that event services and telemetry devices resolve to CMDB items, then emits a single JSON evidence report. Its example intentionally ends in **REVIEW_REQUIRED**: a degraded telemetry signal and pending investment reviews remain visible even though the synthetic incident can reach Resolved. This demonstrates that ticket resolution does not imply root-cause confirmation or financial authorization.
+
+Run the lab using the instructions in its README. It is a local Python reference implementation with synthetic data; it does not connect to external infrastructure, monitoring, service desk, identity, cloud or financial systems. The CI workflow runs its integration tests and example scenario.
 
 ## Technology approach
 
