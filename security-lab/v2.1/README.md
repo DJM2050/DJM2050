@@ -44,7 +44,8 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
 - `security-lab/v2.1/integration/case_bridge.py`: offline TheHive-compatible case draft mapper with SQLite idempotency and event-ID collision detection.
-- `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through the local case-draft pipeline.
+- `security-lab/v2.1/integration/correlate_events.py`: deterministic source-IP/time-window correlation with preserved source event IDs.
+- `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through correlation and case generation.
 - `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
 - `security-lab/v2.1/tests/`: deterministic adapter, case-bridge, deduplication and workflow-contract tests.
 - `security-lab/v2.1/README.md`: architecture, deployment boundary and acceptance plan.
@@ -63,9 +64,11 @@ python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fi
 python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/wazuh-event.json
 python security-lab/v2.1/integration/case_bridge.py /tmp/wazuh-event.json
 python security-lab/v2.1/integration/run_demo.py --output-dir /tmp/bari-v21-demo
+# Expected first run: 3 source events, 2 correlation groups, 2 case drafts.
+# Expected second run: 0 new drafts; both existing groups are skipped.
 ```
 
-Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo creates three case drafts on first execution; subsequent executions skip all three as duplicates.
+Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo correlates the Zeek and Suricata records sharing a source IP inside the 300-second window, keeps the Wazuh event as a singleton, and creates two case drafts. Replaying the same fixture set skips both groups.
 
 ## 5. Lab topology and network boundaries
 
@@ -86,7 +89,7 @@ Do not attach a Security Onion sniffing interface to a production network for th
 2. **Wazuh lab source:** deploy Wazuh using the official version-matched deployment instructions; export a sanitized test alert.
 3. **Security Onion source:** deploy the supported Security Onion VM and generate benign traffic in the isolated test segment; export a sanitized Zeek/Suricata event.
 4. **Adapter conformance:** map both source types without losing event IDs, timestamps, source identity or provenance.
-5. **TheHive case mapping (offline draft implemented):** generate TheHive-compatible case payloads, observables and provenance; SQLite deduplication prevents duplicate drafts and detects event-ID collisions. Live API submission remains gated.
+5. **Correlation and TheHive case mapping (offline prototype implemented):** correlate events by shared source IP and time window; preserve every event ID; create one TheHive-compatible case draft per group. SQLite idempotency prevents duplicate drafts and rejects changed-content collisions. Live API submission remains gated.
 6. **Shuffle workflow contract (implemented):** validate case state, require analyst approval, deny by default and persist audit evidence. The contract is not yet deployed into a Shuffle instance.
 7. **Evidence and assurance:** record connector version, source fixture hash, mapping version, case ID, analyst decision and workflow outcome. Replay the same fixtures to prove idempotency.
 
@@ -108,7 +111,7 @@ Do not attach a Security Onion sniffing interface to a production network for th
 - [x] Synthetic Zeek connection and Suricata EVE alert normalizers with unit tests.
 - [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.
 - [x] Demonstrate same-source event idempotency, collision rejection and provenance preservation in local case-draft generation.
-- [ ] Demonstrate cross-source correlation/deduplication with a documented correlation key.
+- [x] Correlate synthetic Zeek and Suricata records by shared source IP and bounded time window; preserve source evidence in a single case draft.
 - [x] Generate TheHive-compatible case payloads and observable drafts offline.
 - [ ] Create a TheHive case in a disposable lab using a least-privilege API identity.
 - [x] Define and test a Shuffle approval-gate workflow contract with default-deny response actions.
