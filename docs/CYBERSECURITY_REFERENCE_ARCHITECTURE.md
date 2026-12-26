@@ -84,12 +84,12 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 2. **v2.1 first slice:** test the Wazuh, Zeek and Suricata event normalizers against synthetic fixtures and preserve source IDs, timestamps and provenance.
 3. Deploy Wazuh in an isolated lab and replay a sanitized real alert through the adapter.
 4. Deploy Security Onion as a separate VM; add Zeek/Suricata fixture normalization and prove source provenance.
-5. Offline TheHive-compatible case mapping and idempotency are implemented; add a live API connector only after exact TheHive release and least-privilege identity are validated.
-6. The approval-gate workflow contract is implemented and CI-tested; import it into a disposable Shuffle instance, verify the platform-specific approval behavior and audit persistence.
+5. Cross-source correlation and grouped TheHive-compatible case drafts are implemented offline; every original source event ID is retained and SQLite rejects replay conflicts. Add a live API connector only after exact TheHive release and least-privilege identity are validated.
+6. The approval-gate workflow contract is implemented and CI-tested; import it into a disposable Shuffle instance, map its analyst approval to the platform's User Input step, and verify approval timeout and audit persistence.
 7. Integrate SEC-01/04/06/08 and SEC-02/09 to the canonical event/evidence model.
 8. Feed SEC-05 validation outputs into SEC-10 assurance reports with explicit dataset lineage.
 9. Conduct architecture, privacy, threat-model, recovery and operational readiness reviews before any production connector.
 
 ## Engineering maturity statement
 
-The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 local offline pipeline: three synthetic source adapters, TheHive-compatible case drafts, durable idempotency, a default-deny Shuffle workflow contract, deployment runbook and threat model. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
+The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 local offline pipeline: three synthetic source adapters, TheHive-compatible case drafts, durable idempotency, source-IP/time-window correlation, grouped case generation, a default-deny Shuffle workflow contract, deployment runbook and threat model. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
