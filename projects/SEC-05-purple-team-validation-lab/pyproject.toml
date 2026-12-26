@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Synthetic-only purple-team scenario and detection assertion lab"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9"]
+
 [project.scripts]
 sec05-purple-lab = "sec05_purple_lab.cli:main"
 
