@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" role="img" aria-labelledby="title desc">
+<title id="title">SEC-06 Cloud and Kubernetes Threat Detection architecture</title>
+<desc id="desc">Local cloud and Kubernetes audit events are validated, normalized and evaluated by deterministic security rules before producing human-reviewed findings.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081626"/><stop offset="1" stop-color="#17314f"/></linearGradient><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62dbe6"/></marker><style>.h{font:700 30px Arial;fill:#f4f8fc}.s{font:16px Arial;fill:#b6c8d9}.b{fill:#1a3957;stroke:#4b91a6;stroke-width:2;rx:18}.t{font:700 18px Arial;fill:#fff}.d{font:14px Arial;fill:#c6d6e5}.e{stroke:#62dbe6;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1400" height="680" rx="26" fill="url(#bg)"/>
+<text x="64" y="72" class="h">SEC-06 · CLOUD &amp; KUBERNETES THREAT DETECTION</text>
+<text x="64" y="106" class="s">Normalize cloud control-plane and Kubernetes audit evidence into explainable defensive findings.</text>
+<rect x="64" y="150" width="1272" height="420" rx="22" fill="#10243a" stroke="#31516c"/>
+<rect x="100" y="230" width="240" height="120" class="b"/><text x="220" y="274" text-anchor="middle" class="t">Audit sources</text><text x="220" y="304" text-anchor="middle" class="d">Cloud · Kubernetes</text>
+<rect x="410" y="230" width="240" height="120" class="b"/><text x="530" y="274" text-anchor="middle" class="t">Event contract</text><text x="530" y="304" text-anchor="middle" class="d">Schema · time · IDs</text>
+<rect x="720" y="230" width="240" height="120" class="b"/><text x="840" y="274" text-anchor="middle" class="t">Detection rules</text><text x="840" y="304" text-anchor="middle" class="d">RBAC · network · storage</text>
+<rect x="1030" y="230" width="260" height="120" class="b"/><text x="1160" y="274" text-anchor="middle" class="t">Analyst report</text><text x="1160" y="304" text-anchor="middle" class="d">Evidence · recommendations</text>
+<path d="M340 290H410M650 290H720M960 290H1030" class="e"/>
+<rect x="250" y="420" width="900" height="82" rx="16" fill="#0c6c88" stroke="#62dbe6" stroke-width="2"/>
+<text x="700" y="455" text-anchor="middle" class="t">Offline analysis boundary</text><text x="700" y="480" text-anchor="middle" class="d">No cloud API · no cluster credentials · no configuration changes · no automated response</text>
+<text x="64" y="625" class="s">Prototype scope: normalized local JSON fixtures; provider-native parsing and live integration are not implemented.</text>
+</svg>
