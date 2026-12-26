@@ -66,10 +66,12 @@ class Finding:
     actor: str
     asset: str
     rationale: str
+    event_timestamps: tuple[str, ...]
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)
         value["event_ids"] = list(self.event_ids)
+        value["event_timestamps"] = list(self.event_timestamps)
         return value
 
 
@@ -114,6 +116,7 @@ def detect(events: Iterable[SecurityEvent]) -> list[Finding]:
                     actor=actor,
                     asset=success.asset,
                     rationale=f"{len(related)} failed authentications preceded a privileged success within 15 minutes.",
+                    event_timestamps=tuple(e.timestamp.isoformat() for e in selected),
                 ))
                 break
 
@@ -132,6 +135,7 @@ def detect(events: Iterable[SecurityEvent]) -> list[Finding]:
                 actor=event.actor,
                 asset=event.asset,
                 rationale=f"Process '{process}' was started by web-facing parent '{parent}'.",
+                event_timestamps=(event.timestamp.isoformat(),),
             ))
 
     # Rule 3: bulk export/read against an explicitly sensitive data asset.
@@ -152,6 +156,7 @@ def detect(events: Iterable[SecurityEvent]) -> list[Finding]:
                 actor=event.actor,
                 asset=event.asset,
                 rationale=f"Successful access touched {volume} records in a sensitive data asset.",
+                event_timestamps=(event.timestamp.isoformat(),),
             ))
 
     # Stable output and duplicate suppression.
@@ -160,23 +165,56 @@ def detect(events: Iterable[SecurityEvent]) -> list[Finding]:
 
 
 def correlate(findings: Iterable[Finding], window_minutes: int = 30) -> list[dict[str, Any]]:
-    """Group findings by actor; this starter correlator uses a bounded event-time window."""
+    """Group same-actor findings when their event-time ranges overlap the window."""
+    if window_minutes < 1:
+        raise ValueError("window_minutes must be at least 1")
     groups: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
         groups[finding.actor].append(finding)
 
     incidents: list[dict[str, Any]] = []
+    window = timedelta(minutes=window_minutes)
     for actor, actor_findings in sorted(groups.items()):
-        ids = sorted({event_id for finding in actor_findings for event_id in finding.event_ids})
-        incidents.append({
-            "incident_id": f"INC-{len(incidents) + 1:04d}",
-            "actor": actor,
-            "assets": sorted({finding.asset for finding in actor_findings}),
-            "finding_count": len(actor_findings),
-            "rule_ids": sorted({finding.rule_id for finding in actor_findings}),
-            "event_ids": ids,
-            "severity": "high" if any(f.severity in {"high", "critical"} for f in actor_findings) else "medium",
-            "correlation_window_minutes": window_minutes,
-            "status": "open",
-        })
+        ordered = sorted(
+            actor_findings,
+            key=lambda item: min(datetime.fromisoformat(ts) for ts in item.event_timestamps),
+        )
+        clusters: list[list[Finding]] = []
+        for finding in ordered:
+            times = [datetime.fromisoformat(ts) for ts in finding.event_timestamps]
+            first_seen, last_seen = min(times), max(times)
+            if not clusters:
+                clusters.append([finding])
+                continue
+            prior_times = [
+                datetime.fromisoformat(ts)
+                for item in clusters[-1]
+                for ts in item.event_timestamps
+            ]
+            cluster_last = max(prior_times)
+            if first_seen - cluster_last <= window:
+                clusters[-1].append(finding)
+            else:
+                clusters.append([finding])
+
+        for cluster in clusters:
+            ids = sorted({event_id for finding in cluster for event_id in finding.event_ids})
+            times = [
+                datetime.fromisoformat(ts)
+                for finding in cluster
+                for ts in finding.event_timestamps
+            ]
+            incidents.append({
+                "incident_id": f"INC-{len(incidents) + 1:04d}",
+                "actor": actor,
+                "assets": sorted({finding.asset for finding in cluster}),
+                "finding_count": len(cluster),
+                "rule_ids": sorted({finding.rule_id for finding in cluster}),
+                "event_ids": ids,
+                "first_seen": min(times).isoformat(),
+                "last_seen": max(times).isoformat(),
+                "severity": "high" if any(f.severity in {"high", "critical"} for f in cluster) else "medium",
+                "correlation_window_minutes": window_minutes,
+                "status": "open",
+            })
     return incidents
