@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" role="img" aria-labelledby="title desc">
+<title id="title">SEC-08 Network Detection and Response architecture</title>
+<desc id="desc">Local Zeek and Suricata JSON events flow through format adapters, validation, normalization and batch correlation to an analyst evidence report.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081626"/><stop offset="1" stop-color="#17314f"/></linearGradient><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62dbe6"/></marker><style>.h{font:700 30px Arial;fill:#f4f8fc}.s{font:16px Arial;fill:#b6c8d9}.b{fill:#1a3957;stroke:#4b91a6;stroke-width:2;rx:18}.t{font:700 18px Arial;fill:#fff}.d{font:14px Arial;fill:#c6d6e5}.e{stroke:#62dbe6;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1400" height="680" rx="26" fill="url(#bg)"/>
+<text x="64" y="72" class="h">SEC-08 · NETWORK DETECTION &amp; RESPONSE</text>
+<text x="64" y="106" class="s">Zeek + Suricata event normalization · batch correlation · traceable findings</text>
+<rect x="64" y="150" width="1272" height="420" rx="22" fill="#10243a" stroke="#31516c"/>
+<rect x="100" y="230" width="220" height="120" class="b"/><text x="210" y="274" text-anchor="middle" class="t">Telemetry</text><text x="210" y="304" text-anchor="middle" class="d">Zeek · Suricata JSON</text>
+<rect x="390" y="230" width="220" height="120" class="b"/><text x="500" y="274" text-anchor="middle" class="t">Format adapters</text><text x="500" y="304" text-anchor="middle" class="d">Schema normalization</text>
+<rect x="680" y="230" width="220" height="120" class="b"/><text x="790" y="274" text-anchor="middle" class="t">Correlation</text><text x="790" y="304" text-anchor="middle" class="d">IDS severity · fan-out</text>
+<rect x="970" y="230" width="320" height="120" class="b"/><text x="1130" y="274" text-anchor="middle" class="t">Evidence report</text><text x="1130" y="304" text-anchor="middle" class="d">Source events · severity · rationale</text>
+<path d="M320 290H390M610 290H680M900 290H970" class="e"/>
+<rect x="250" y="420" width="900" height="82" rx="16" fill="#0c6c88" stroke="#62dbe6" stroke-width="2"/><text x="700" y="455" text-anchor="middle" class="t">Offline-only trust boundary</text><text x="700" y="480" text-anchor="middle" class="d">No packet capture · no network I/O · no automatic response</text>
+<text x="64" y="625" class="s">Prototype scope: normalized batch replay. Not a deployed NDR sensor or streaming analytics system.</text>
+</svg>
