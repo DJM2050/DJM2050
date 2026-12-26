@@ -58,7 +58,7 @@ class TheHiveClientTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.client.promote_alert_to_case("~alert-1", self.case)
 
-    @patch("thehive_api_client.urlopen")
+    @patch.object(module, "urlopen")
     def test_approved_promotion_records_analyst_and_reason(self, mocked):
         response = MagicMock()
         response.read.return_value = b'{"_id":"~case-1"}'
