@@ -78,7 +78,7 @@ def observable_list(entities: list[dict[str, Any]]) -> list[dict[str, Any]]:
         key = (observable_type, str(value))
         if key not in found:
             found.add(key)
-            result.append({"dataType": observable_type, "data": str(value), "tlp": 2})
+            result.append({"dataType": observable_type, "data": str(value), "tlp": 2, "pap": 2})
     return result
 
 
@@ -210,6 +210,24 @@ def build_group_case(group: dict[str, Any]) -> dict[str, Any]:
         f"[{highest['severity'].upper()}] Correlated activity across "
         f"{len(events)} source event(s): {', '.join(products)}"
     )
+    alert = {
+        "type": "bari-correlated-detection",
+        "source": "BARI SOC Integration Lab",
+        "sourceRef": group_id,
+        "title": title[:250],
+        "description": (
+            f"Correlation group: {group_id}\\n"
+            f"Correlation key: {group.get('correlation_key', 'unknown')}\\n"
+            f"Source event IDs: {', '.join(event_ids)}\\n\\n"
+            + "\\n".join(descriptions)
+            + "\\n\\nAnalyst review is required before case promotion or response."
+        ),
+        "severity": SEVERITY[highest["severity"]],
+        "tlp": 2,
+        "pap": 2,
+        "tags": sorted(set(tags)),
+        "observables": observable_list(entities),
+    }
     case = {
         "title": title[:250],
         "description": (
@@ -232,6 +250,7 @@ def build_group_case(group: dict[str, Any]) -> dict[str, Any]:
         "case_key": case_key,
         "correlation_group_id": group_id,
         "source_event_ids": event_ids,
+        "thehive_alert_payload": alert,
         "thehive_case_payload": case,
         "observables": observable_list(entities),
         "approval_required": True,
