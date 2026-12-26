@@ -35,6 +35,8 @@ For a separate-VM lab using Security Onion Standalone plus Wazuh's 1–25 endpoi
 
 Sources: [Security Onion 3 hardware requirements](https://docs.securityonion.net/en/3/main/hardware/), [Security Onion 3 architecture](https://docs.securityonion.net/en/3/main/architecture/), [Wazuh 5.0 quickstart sizing](https://documentation.wazuh.com/current/quickstart.html), [TheHive 6 case API functions](https://docs.strangebee.com/thehive/user-guides/organization/configure-organization/manage-functions/functions-objects/), [TheHive 5.6 release notes and API v0 deprecation](https://docs.strangebee.com/thehive/release-notes/release-notes-5.6/), [Shuffle workflow and User Input documentation](https://github.com/Shuffle/shuffle-docs/blob/master/docs/workflows.md).
 
+The repository includes a read-only host check: run python security-lab/v2.1/integration/preflight.py --path /path/to/lab-storage on the Linux host before provisioning. It checks the combined Security Onion Standalone + Wazuh 1–25 endpoint component floor, excluding loopback from the NIC count. A pass is necessary only for that component floor; it does not certify TheHive/Shuffle capacity, virtualization performance, storage IOPS or production suitability.
+
 ## 4. Deployment prerequisites
 
 Before installing any platform, record:
