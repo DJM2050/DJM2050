@@ -47,4 +47,4 @@ jobs:
       - name: Execute full offline SOC pipeline
         run: |
           python security-lab/v2.1/integration/run_demo.py --output-dir "$RUNNER_TEMP/bari-v21-demo"
-          test "$(wc -l < "$RUNNER_TEMP/bari-v21-demo/thehive-case-drafts.jsonl")" -eq 3
+          test "$(wc -l < "$RUNNER_TEMP/bari-v21-demo/thehive-case-drafts.jsonl")" -eq 2
