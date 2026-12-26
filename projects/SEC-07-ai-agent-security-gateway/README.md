@@ -26,7 +26,7 @@ Requires Python 3.11+.
 ~~~bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e . pytest
 sec07-gateway --request data/sample-requests.json --output artifacts/decision.json
 pytest -q
 ~~~
