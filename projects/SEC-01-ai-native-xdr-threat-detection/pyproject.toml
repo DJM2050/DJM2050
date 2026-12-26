@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec01-ai-native-xdr"
+version = "0.1.0"
+description = "Evidence-first cross-domain security event detection and incident correlation reference implementation"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "DJM2050"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8"]
+
+[project.scripts]
+sec01-xdr = "sec01_xdr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
