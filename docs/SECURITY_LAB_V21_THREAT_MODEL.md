@@ -12,7 +12,7 @@ The lab ingests endpoint and network security records, normalizes them into a ve
 
 - Source telemetry and original event identifiers.
 - Canonical events and mapping logic.
-- Case drafts, observables and analyst decisions.
+- TheHive alert records, promoted cases, observables and analyst decisions.
 - Integration credentials and service identities.
 - Shuffle workflow definitions and app extensions.
 - Audit records, timestamps and evidence hashes.
@@ -24,8 +24,8 @@ The lab ingests endpoint and network security records, normalizes them into a ve
 |---|---|---|
 | Endpoint/network sensor → adapter | Logs, protocol metadata, signatures, malformed fields | Strict parsing, size limits, schema validation, provenance retention |
 | Adapter → case bridge | Canonical JSON and entity values | Contract validation, stable IDs, collision detection, idempotent state |
-| Case bridge → TheHive | Case title, description, tags and observables | Least-privilege identity, escaping, TLS, payload validation and no broad permissions |
-| TheHive → Shuffle | Case state and metadata | Signed/authenticated event source, accepted-state allowlist, replay protection |
+| Case bridge → TheHive | Alert/case title, description, tags, observables and source references | Least-privilege identity, escaping, TLS, API v1 payload validation and no broad permissions |
+| TheHive → Shuffle | Analyst-promoted case state and metadata | Authenticated webhook, accepted-state allowlist, stable case/event references and replay protection |
 | Shuffle apps → external systems | App code, enrichment responses, secrets | App review, egress allowlist, isolated runner and scoped credentials |
 | Analyst → approval gate | Approval/rejection and reason | Authenticated named user, attributable timestamp and fail-closed timeout |
 | Lab → enterprise network | Sensor and management traffic | Physical/virtual segmentation, no production route and deny-by-default egress |
@@ -65,7 +65,7 @@ The lab ingests endpoint and network security records, normalizes them into a ve
 
 - Source sensors may be compromised or misconfigured.
 - A legitimate source event can still be a false positive or incomplete observation.
-- TheHive/Shuffle API and payload details vary by release; integration compatibility must be tested against exact versions.
+- TheHive/Shuffle API and payload details vary by release; alert ingestion, alert-to-case promotion, webhook authentication and User Input approval behavior must be tested against exact versions.
 - SQLite state is suitable for this local prototype, not a distributed multi-worker production deployment.
 - An approval record does not guarantee the underlying action is safe; execution needs a separate policy enforcement point.
 - This prototype does not provide immutable remote audit storage or cryptographic event signing.
