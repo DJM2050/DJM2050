@@ -55,6 +55,17 @@ class CaseBridgeTests(unittest.TestCase):
         with self.assertRaises(module.ContractError):
             module.build_case(event)
 
+    def test_rejects_same_id_with_changed_content(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            state = root / "state.sqlite3"
+            output = root / "cases.jsonl"
+            module.process([self.wazuh], state, output)
+            changed = json.loads(json.dumps(self.wazuh))
+            changed["attributes"]["description"] = "altered content under same source ID"
+            with self.assertRaises(module.ContractError):
+                module.process([changed], state, output)
+
 
 if __name__ == "__main__":
     unittest.main()
