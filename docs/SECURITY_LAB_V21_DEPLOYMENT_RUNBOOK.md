@@ -50,6 +50,8 @@ Before installing any platform, record:
 
 Do not copy generic resource estimates from this document into a production bill of materials. Use the current official sizing guidance for the exact selected releases. Security Onion must be installed as a supported dedicated VM/appliance with a correctly isolated sniffing interface.
 
+The repository includes an opt-in client at security-lab/v2.1/integration/thehive_api_client.py. It uses HTTPS with certificate validation and Bearer API-key authentication, creates alerts through API v1, and blocks alert-to-case promotion unless analyst_approved, analyst_id and approval_reason are explicitly supplied. CI tests mock HTTP calls; no live TheHive server has been contacted. Load THEHIVE_URL and THEHIVE_API_KEY from a secret manager at runtime and never place them in source files or workflow definitions.
+
 ## 5. Network segmentation
 
 Use separate virtual networks or VLANs:
