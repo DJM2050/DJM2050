@@ -43,7 +43,8 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/fixtures/suricata_eve_alert.json`: synthetic Suricata EVE alert.
 - `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
-- `security-lab/v2.1/integration/case_bridge.py`: offline TheHive-compatible case draft mapper with SQLite idempotency and event-ID collision detection.
+- `security-lab/v2.1/integration/correlate_events.py`: deterministic correlation by shared source IP and bounded time window.
+- `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped case mapper with SQLite idempotency and event-ID collision detection.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic source-IP/time-window correlation with preserved source event IDs.
 - `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through correlation and case generation.
 - `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
@@ -68,7 +69,7 @@ python security-lab/v2.1/integration/run_demo.py --output-dir /tmp/bari-v21-demo
 # Expected second run: 0 new drafts; both existing groups are skipped.
 ```
 
-Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo correlates the Zeek and Suricata records sharing a source IP inside the 300-second window, keeps the Wazuh event as a singleton, and creates two case drafts. Replaying the same fixture set skips both groups.
+Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo correlates the Zeek and Suricata records sharing a source IP inside the 300-second window, keeps the Wazuh event as a singleton, and creates two case drafts. Replaying the same fixture set skips both groups. Each grouped case preserves all source event IDs and uses the highest source severity.
 
 ## 5. Lab topology and network boundaries
 
@@ -90,7 +91,7 @@ Do not attach a Security Onion sniffing interface to a production network for th
 3. **Security Onion source:** deploy the supported Security Onion VM and generate benign traffic in the isolated test segment; export a sanitized Zeek/Suricata event.
 4. **Adapter conformance:** map both source types without losing event IDs, timestamps, source identity or provenance.
 5. **Correlation and TheHive case mapping (offline prototype implemented):** correlate events by shared source IP and time window; preserve every event ID; create one TheHive-compatible case draft per group. SQLite idempotency prevents duplicate drafts and rejects changed-content collisions. Live API submission remains gated.
-6. **Shuffle workflow contract (implemented):** validate case state, require analyst approval, deny by default and persist audit evidence. The contract is not yet deployed into a Shuffle instance.
+6. **Shuffle workflow contract (implemented):** validate case state, require analyst approval, deny by default and specify required audit fields. The contract is not yet deployed into a Shuffle instance; audit persistence must be verified in the actual platform.
 7. **Evidence and assurance:** record connector version, source fixture hash, mapping version, case ID, analyst decision and workflow outcome. Replay the same fixtures to prove idempotency.
 
 ## 7. Security and operational controls
