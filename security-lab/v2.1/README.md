@@ -33,7 +33,7 @@ flowchart LR
   S -. approved status only .-> AUD[Audit record]
 ```
 
-The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL alert/case payload drafts; it does not call TheHive. The intended live sequence is alert ingestion, analyst review, case promotion, then case-state-triggered Shuffle workflow. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live connector or response action is enabled.
+The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL alert/case payload drafts. The opt-in API client can submit an alert over HTTPS and promote it only when an analyst approval flag, identity and reason are explicitly supplied; its CI tests use mocked HTTP and do not contact a TheHive server. The intended live sequence is alert ingestion, analyst review, case promotion, then case-state-triggered Shuffle workflow. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live connector or response action is enabled.
 
 ## 3. Repository contents
 
@@ -44,12 +44,13 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic correlation by shared source IP and bounded time window.
-- `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped case mapper with SQLite idempotency and event-ID collision detection.
+- `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped alert/case payload mapper with SQLite idempotency and event-ID collision detection.
+- `security-lab/v2.1/integration/thehive_api_client.py`: opt-in TheHive Public API v1 client with HTTPS enforcement and explicit analyst approval for alert-to-case promotion.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic source-IP/time-window correlation with preserved source event IDs.
 - `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through correlation and case generation.
 - `security-lab/v2.1/integration/preflight.py`: read-only Linux host check against the documented Security Onion Standalone + Wazuh component floor.
 - `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
-- `security-lab/v2.1/tests/`: deterministic adapter, case-bridge, deduplication and workflow-contract tests.
+- `security-lab/v2.1/tests/`: deterministic adapter, correlation, case-bridge, API-client, preflight, deduplication and workflow-contract tests.
 - `security-lab/v2.1/README.md`: architecture, deployment boundary and acceptance plan.
 
 ## 4. Local validation
