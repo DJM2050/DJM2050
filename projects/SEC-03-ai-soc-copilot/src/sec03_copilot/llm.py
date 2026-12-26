@@ -107,7 +107,7 @@ def validate_draft(raw_text: str, known_evidence_ids: set[str]) -> dict[str, Any
     except json.JSONDecodeError as exc:
         raise LocalModelError("Model output must be one JSON object") from exc
     if not isinstance(draft, dict) or set(draft) != {"summary", "observations", "recommendations"}:
-        raise LocalModelError("Model output must contain only summary, observations and recommendations")
+        raise LocalModelError("Model output must contain exactly three top-level keys: summary, observations and recommendations")
 
     summary = draft["summary"]
     if not isinstance(summary, dict) or set(summary) != {"text", "evidence_ids"}:
