@@ -1,0 +1,60 @@
+{
+  "workflow_contract": "bari.shuffle.approval-gate/v1",
+  "workflow_name": "BARI - Analyst Approved Case Triage",
+  "maturity": "workflow specification; not an imported or executed Shuffle workflow",
+  "trigger": {
+    "type": "thehive_case_state",
+    "accepted_states": ["New", "InProgress"],
+    "required_tags": ["bari-v2.1"]
+  },
+  "steps": [
+    {
+      "id": "validate_case",
+      "type": "validation",
+      "description": "Validate case ID, source event reference, severity and provenance fields.",
+      "on_failure": "stop"
+    },
+    {
+      "id": "enrich_observables",
+      "type": "read_only_enrichment",
+      "description": "Optional allowlisted enrichment; preserve source and timestamp for every result.",
+      "network_access": "disabled_until_connector_review",
+      "on_failure": "continue_with_warning"
+    },
+    {
+      "id": "analyst_approval",
+      "type": "human_approval",
+      "required": true,
+      "approval_record_fields": ["analyst_id", "decision", "reason", "approved_at", "case_id", "workflow_version"],
+      "timeout_behavior": "deny"
+    },
+    {
+      "id": "response_action_boundary",
+      "type": "policy_gate",
+      "allowed_actions": [],
+      "denied_actions": ["endpoint_isolation", "process_termination", "account_disable", "firewall_change", "credential_rotation", "file_quarantine"],
+      "automatic_execution": false,
+      "description": "v2.1 permits no containment or modification actions. A future action requires a separately reviewed connector, scope and approval policy."
+    },
+    {
+      "id": "audit_result",
+      "type": "append_only_audit_record",
+      "required_fields": ["case_id", "source_event_ids", "workflow_version", "analyst_id", "decision", "step_results", "completed_at"],
+      "on_failure": "mark_workflow_failed"
+    }
+  ],
+  "security_controls": {
+    "least_privilege_service_identity": true,
+    "secret_storage_outside_workflow_definition": true,
+    "egress_allowlist_required": true,
+    "untrusted_app_extensions": true,
+    "analyst_approval_required_for_any_future_response": true,
+    "default_deny": true
+  },
+  "success_criteria": [
+    "Case provenance is preserved.",
+    "Duplicate source events do not create duplicate cases.",
+    "Approval decision is attributable and auditable.",
+    "No response action is executed by this v2.1 workflow contract."
+  ]
+}
