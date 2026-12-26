@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from sec07_gateway.policy import RequestError, authorize, scan_untrusted_content
+from sec07_gateway.policy import RequestError, authorize
+from sec07_gateway.cli import main
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,3 +57,18 @@ def test_unknown_principal_is_denied():
 def test_non_object_request_rejected():
     with pytest.raises(RequestError):
         authorize(["not", "an", "object"])
+
+
+def test_cli_accepts_sample_batch_and_keeps_execution_disabled(monkeypatch, capsys):
+    monkeypatch.setattr(
+        "sys.argv",
+        ["sec07-gateway", "--request", str(ROOT / "data" / "sample-requests.json")],
+    )
+    assert main() == 0
+    output = json.loads(capsys.readouterr().out)
+    assert len(output["evaluations"]) == 3
+    assert output["execution_enabled"] is False
+    assert output["tool_invoked"] is False
+    assert [item["decision"] for item in output["evaluations"]] == [
+        "allow_read_only", "deny_and_escalate", "requires_human_approval"
+    ]
