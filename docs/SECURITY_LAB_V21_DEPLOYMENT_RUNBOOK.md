@@ -50,7 +50,7 @@ Before installing any platform, record:
 
 Do not copy generic resource estimates from this document into a production bill of materials. Use the current official sizing guidance for the exact selected releases. Security Onion must be installed as a supported dedicated VM/appliance with a correctly isolated sniffing interface.
 
-The repository includes an opt-in client at security-lab/v2.1/integration/thehive_api_client.py. It uses HTTPS with certificate validation and Bearer API-key authentication, creates alerts through API v1, and blocks alert-to-case promotion unless analyst_approved, analyst_id and approval_reason are explicitly supplied. CI tests mock HTTP calls; no live TheHive server has been contacted. Load THEHIVE_URL and THEHIVE_API_KEY from a secret manager at runtime and never place them in source files or workflow definitions.
+The repository includes a local hash-chained audit ledger at security-lab/v2.1/integration/audit_ledger.py. It detects record edits and broken chains but cannot prevent a privileged administrator from rewriting the entire local file; production approval records must also be forwarded to a separately administered append-only/immutable audit destination. Verify a local ledger with python security-lab/v2.1/integration/audit_ledger.py verify --ledger /path/to/audit.jsonl.\n\nThe repository includes an opt-in client at security-lab/v2.1/integration/thehive_api_client.py. It uses HTTPS with certificate validation and Bearer API-key authentication, creates alerts through API v1, and blocks alert-to-case promotion unless analyst_approved, analyst_id and approval_reason are explicitly supplied. CI tests mock HTTP calls; no live TheHive server has been contacted. Load THEHIVE_URL and THEHIVE_API_KEY from a secret manager at runtime and never place them in source files or workflow definitions.
 
 ## 5. Network segmentation
 
@@ -106,7 +106,7 @@ A case is a hypothesis container, not proof of compromise. Analysts must review 
 | Availability | Service health checks and named alert owner |
 | Storage | Capacity threshold, retention policy and disk-full test |
 | Backups | Encrypted backup, restore test and recovery owner |
-| Audit | Analyst identity, case ID, decision, timestamp and workflow version |
+| Audit | Analyst identity, case ID, decision, timestamp and workflow version; local hash chain plus independent immutable remote retention |
 | Change control | Versioned config, reviewed changes, rollback procedure |
 | Detection quality | Replay dataset, expected detections, false-positive review |
 | Access review | Periodic identity and permission recertification |
