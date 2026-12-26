@@ -24,7 +24,6 @@ SEVERITY = {
     "high": 3,
     "critical": 4,
 }
-ALLOWED_OBSERVABLE_TYPES = {"ip", "domain", "fqdn", "url", "hash", "mail", "filename", "other"}
 
 
 class ContractError(ValueError):
@@ -54,7 +53,7 @@ def validate_event(event: Any) -> dict[str, Any]:
     return event
 
 
-def observable_list(entities: list[dict[str, Any]]) -> list[dict[str, str]]:
+def observable_list(entities: list[dict[str, Any]]) -> list[dict[str, Any]]:
     found: set[tuple[str, str]] = set()
     result: list[dict[str, str]] = []
     for entity in entities:
@@ -76,7 +75,7 @@ def observable_list(entities: list[dict[str, Any]]) -> list[dict[str, str]]:
         key = (observable_type, str(value))
         if key not in found:
             found.add(key)
-            result.append({"dataType": observable_type, "data": str(value), "tlp": "2"})
+            result.append({"dataType": observable_type, "data": str(value), "tlp": 2})
     return result
 
 
@@ -117,14 +116,7 @@ def build_case(event: dict[str, Any]) -> dict[str, Any]:
         "severity": SEVERITY[event["severity"]],
         "tlp": 2,
         "pap": 2,
-        "status": "New",
         "tags": sorted(set(tags)),
-        "flag": False,
-        "customFields": {
-            "bari_event_id": {"string": event_id},
-            "bari_source_product": {"string": str(source["product"])},
-            "bari_mapping_version": {"string": str(provenance.get("mapping_version", "unknown"))},
-        },
     }
     return {
         "case_key": case_id,
@@ -231,14 +223,7 @@ def build_group_case(group: dict[str, Any]) -> dict[str, Any]:
         "severity": SEVERITY[highest["severity"]],
         "tlp": 2,
         "pap": 2,
-        "status": "New",
         "tags": sorted(set(tags)),
-        "flag": False,
-        "customFields": {
-            "bari_correlation_group": {"string": group_id},
-            "bari_source_event_ids": {"string": ",".join(event_ids)},
-            "bari_source_products": {"string": ",".join(products)},
-        },
     }
     return {
         "case_key": case_key,
