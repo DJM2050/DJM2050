@@ -33,7 +33,7 @@ flowchart LR
   S -. approved status only .-> AUD[Audit record]
 ```
 
-The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL drafts; it does not call TheHive. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live connector or response action is enabled.
+The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL alert/case payload drafts; it does not call TheHive. The intended live sequence is alert ingestion, analyst review, case promotion, then case-state-triggered Shuffle workflow. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live connector or response action is enabled.
 
 ## 3. Repository contents
 
