@@ -216,11 +216,11 @@ def build_group_case(group: dict[str, Any]) -> dict[str, Any]:
         "sourceRef": group_id,
         "title": title[:250],
         "description": (
-            f"Correlation group: {group_id}\\n"
-            f"Correlation key: {group.get('correlation_key', 'unknown')}\\n"
-            f"Source event IDs: {', '.join(event_ids)}\\n\\n"
-            + "\\n".join(descriptions)
-            + "\\n\\nAnalyst review is required before case promotion or response."
+            f"Correlation group: {group_id}\n"
+            f"Correlation key: {group.get('correlation_key', 'unknown')}\n"
+            f"Source event IDs: {', '.join(event_ids)}\n\n"
+            + "\n".join(descriptions)
+            + "\n\nAnalyst review is required before case promotion or response."
         ),
         "severity": SEVERITY[highest["severity"]],
         "tlp": 2,
