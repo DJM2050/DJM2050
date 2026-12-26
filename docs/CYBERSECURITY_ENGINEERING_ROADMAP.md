@@ -1,0 +1,52 @@
+# Cybersecurity Engineering Portfolio — Project Index and Roadmap
+
+This index tracks original engineering work in the personal portfolio repository. It distinguishes implemented reference prototypes from planned integrations and external upstream tools.
+
+## Delivery status
+
+| ID | Project | Current status | Core evidence |
+|---|---|---|---|
+| SEC-01 | AI-Native XDR & Threat Detection | Prototype | Synthetic event normalization, deterministic detections, time-window correlation and hash-chained evidence ledger |
+| SEC-02 | Entity Graph & Attack-Path Analytics | Prototype | Entity graph, evidence-linked edges, bounded path discovery and explainable heuristic prioritization |
+| SEC-03 | AI SOC Copilot | v0.1 prototype | Validated incident intake, evidence-grounded deterministic triage and recommend-only response policy |
+| SEC-04 | Detection Engineering Workbench | v0.1 prototype | Constrained Sigma-style YAML validation, boolean condition parsing and synthetic event replay |
+| SEC-05 | Purple-Team Validation Lab | Planned | Controlled, synthetic-only scenario generation and detection coverage assertions |
+| SEC-06 | Cloud & Kubernetes Threat Detection | Planned | Cloud audit and Kubernetes telemetry normalization, policy checks and detection tests |
+| SEC-07 | AI Agent Security Gateway | Planned | Tool allowlists, schema validation, risk tiers, approvals and prompt-injection evaluation |
+| SEC-08 | Network Detection & Response | Planned | Offline Zeek/Suricata event normalization and explainable correlation |
+| SEC-09 | Threat Intelligence Fusion | Planned | Provenance-aware indicator ingestion, expiry, confidence and analyst review |
+| SEC-10 | Purple-Team Metrics & Assurance | Planned | Detection coverage, test outcomes, ATT&CK mapping and remediation metrics |
+
+## Project links
+
+- [SEC-01 — AI-Native XDR & Threat Detection](../projects/SEC-01-ai-native-xdr-threat-detection/)
+- [SEC-02 — Entity Graph & Attack-Path Analytics](../projects/SEC-02-entity-graph-attack-path-analytics/)
+- [SEC-03 — AI SOC Copilot](../projects/SEC-03-ai-soc-copilot/)
+- [SEC-04 — Detection Engineering Workbench](../projects/SEC-04-detection-engineering-workbench/)
+- [SEC-05 — Purple-Team Validation Lab](../projects/SEC-05-purple-team-validation-lab/)
+- [SEC-06 — Cloud & Kubernetes Threat Detection](../projects/SEC-06-cloud-kubernetes-threat-detection/)
+- [SEC-07 — AI Agent Security Gateway](../projects/SEC-07-ai-agent-security-gateway/)
+- [SEC-08 — Network Detection & Response](../projects/SEC-08-network-detection-response/)
+- [SEC-09 — Threat Intelligence Fusion](../projects/SEC-09-threat-intelligence-fusion/)
+- [SEC-10 — Purple-Team Metrics & Assurance](../projects/SEC-10-purple-team-metrics-assurance/)
+
+## Maturity and evidence rules
+
+1. **Planned** means a design intent only; it is not an implemented capability.
+2. **Prototype** means code and documentation exist, with scope and known limitations stated.
+3. **CI-validated** means the latest relevant repository workflow completed successfully; this is not production assurance.
+4. **Lab-validated** requires a documented, isolated and authorized runtime test with reproducible evidence.
+5. **Production deployment** is claimed only with operational ownership, supported integrations, security review, monitoring, recovery procedures and user acceptance evidence.
+
+## Portfolio-wide safety architecture
+
+- Red-team concepts are implemented as synthetic event generation or tabletop validation by default.
+- Any future executable adversary emulation must be isolated, disposable, explicitly authorized and separately approved.
+- Event content, model output and imported intelligence are untrusted data.
+- No AI model may grant itself tool permission or authorize high-impact response.
+- High-impact response remains a human-approved workflow outside the detection or model boundary.
+- Production telemetry, credentials and personal data are not committed to public sample repositories.
+
+## External ecosystem boundary
+
+CALDERA, Atomic Red Team, Stratus Red Team, Wazuh, Zeek, Suricata, Sigma, OpenCTI, MISP, Falco and other upstream systems are catalogued as external projects. Their appearance in the ecosystem catalogue does not mean they are owned, deployed, integrated or certified by this portfolio.
