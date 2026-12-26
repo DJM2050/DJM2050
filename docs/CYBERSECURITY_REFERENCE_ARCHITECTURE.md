@@ -2,7 +2,7 @@
 
 ## Purpose and implementation boundary
 
-This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite and the v2.1 open-source SOC lab baseline. The projects are independently runnable reference prototypes. The v2.1 increment adds a canonical event schema and offline Wazuh, Zeek and Suricata normalizers; it does not establish a deployed platform.
+This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite and the v2.1 open-source SOC lab baseline. The projects are independently runnable reference prototypes. The v2.1 increment adds a canonical event schema, offline Wazuh/Zeek/Suricata normalizers, a deterministic TheHive-compatible case-draft bridge with SQLite idempotency, a default-deny Shuffle workflow contract and a CI-tested local replay pipeline. It does not establish a deployed platform.
 
 The design is local-first, evidence-centric and human-governed. No model or detection component receives authority to perform a high-impact response.
 
@@ -40,7 +40,7 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 | tool-policy-decision/v1 | request_id, principal, tool_id, risk_tier, decision, policy_version, approval_required | SEC-07 |
 | security-validation/v1 | scenario_id, test_id, technique_id, expected, observed, evidence_refs, result | SEC-05 to SEC-10 |
 
-The event schema is versioned at `schemas/security-event-v1.schema.json`. The current Wazuh, Zeek and Suricata adapters map synthetic fixtures only; no live HTTP client, event bus or schema registry is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
+The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wazuh, Zeek and Suricata adapters map synthetic fixtures; the case bridge writes local TheHive payload drafts and detects duplicate/colliding event IDs; the Shuffle contract requires human approval and enables no actions. No live HTTP client, event bus, schema registry or imported Shuffle workflow is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
 
 ## 4. Trust boundaries and control plane
 
@@ -70,7 +70,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The cu
 | Capability | Current evidence | Not yet implemented |
 |---|---|---|
 | Project execution | Ten project folders with local code, sample data, tests and CI; v2.1 adapter tests added | One orchestrated multi-service deployment |
-| Data exchange | Canonical event schema and synthetic Wazuh/Zeek/Suricata normalizers | Live Wazuh/Security Onion ingestion, message bus and schema registry |
+| Data exchange | Canonical event schema, three source normalizers, local TheHive case bridge and tested Shuffle workflow contract | Live Wazuh/Security Onion ingestion, message bus and schema registry |
 | SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
 | SOAR and case management | Architecture and runbook defined | TheHive API mapping, Shuffle playbooks and analyst approval integration |
 | Agent security | Policy decisions with no tool invocation | Production gateway, verified identity, signed approvals and audit persistence |
@@ -84,12 +84,12 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The cu
 2. **v2.1 first slice:** test the Wazuh, Zeek and Suricata event normalizers against synthetic fixtures and preserve source IDs, timestamps and provenance.
 3. Deploy Wazuh in an isolated lab and replay a sanitized real alert through the adapter.
 4. Deploy Security Onion as a separate VM; add Zeek/Suricata fixture normalization and prove source provenance.
-5. Add idempotent TheHive case mapping with least-privilege API credentials.
-6. Add a Shuffle workflow triggered only by approved case states; test human approval and audit outcomes.
+5. Offline TheHive-compatible case mapping and idempotency are implemented; add a live API connector only after exact TheHive release and least-privilege identity are validated.
+6. The approval-gate workflow contract is implemented and CI-tested; import it into a disposable Shuffle instance, verify the platform-specific approval behavior and audit persistence.
 7. Integrate SEC-01/04/06/08 and SEC-02/09 to the canonical event/evidence model.
 8. Feed SEC-05 validation outputs into SEC-10 assurance reports with explicit dataset lineage.
 9. Conduct architecture, privacy, threat-model, recovery and operational readiness reviews before any production connector.
 
 ## Engineering maturity statement
 
-The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 synthetic event-adapter increment. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
+The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 local offline pipeline: three synthetic source adapters, TheHive-compatible case drafts, durable idempotency, a default-deny Shuffle workflow contract, deployment runbook and threat model. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
