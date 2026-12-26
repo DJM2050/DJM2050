@@ -17,15 +17,15 @@ A distinct security engineering domain covering enterprise defence architecture,
   <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20Engineering%20Portfolio-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI engineering portfolio"></a>
 </p>
 
-**Personal engineering projects:** [SEC-01 — AI-Native XDR & Threat Detection](projects/SEC-01-ai-native-xdr-threat-detection/) — event normalization, deterministic behavioral detections, time-window incident correlation and evidence integrity; and [SEC-02 — Entity Graph & Attack-Path Analytics](projects/SEC-02-entity-graph-attack-path-analytics/) — directed entity relationships, bounded path discovery and explainable risk prioritization. Both use synthetic data and automated CI validation. The broader cybersecurity roadmap is maintained separately from the telecom and general AI/ML portfolios.
+**Cybersecurity engineering projects:** SEC-01 XDR threat detection, SEC-02 entity-graph attack-path analytics, SEC-03 AI SOC Copilot, SEC-04 detection engineering, SEC-05 synthetic purple-team validation, SEC-06 cloud/Kubernetes threat detection, SEC-07 AI-agent security gateway, SEC-08 network detection, SEC-09 threat-intelligence fusion and SEC-10 security assurance metrics. The suite uses synthetic/local evidence, per-project tests and CI; live integrations and production deployment are not claimed. [Explore the SEC-01—SEC-10 project index and roadmap](docs/CYBERSECURITY_ENGINEERING_ROADMAP.md).
 
 
 **Red / Blue / Purple Team ecosystem:** A curated catalogue of leading open-source security projects—CALDERA, Atomic Red Team, Stratus Red Team, Wazuh, Zeek, Suricata, Sigma, OpenCTI, MISP, Falco, Velociraptor and more—mapped to the SEC-01–SEC-10 engineering roadmap. Upstream tools are referenced, not presented as BARI-owned products. [Explore the Red/Blue/Purple Team Ecosystem](docs/RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md).
 
 
-**SEC-03 — AI SOC Copilot:** A local-first, evidence-grounded analyst-assist prototype with validated incident intake, transparent heuristic triage, cited evidence and human-approved recommendations. No LLM or live SIEM integration is claimed; response execution is disabled.
+**SEC-03 — AI SOC Copilot:** A local-first, evidence-grounded analyst-assist prototype with validated incident intake, transparent heuristic triage, citation-validated optional local-model drafts and human-approved recommendations. Hosted inference, live SIEM integration and response execution are not included.
 
-[Explore SEC-03](projects/SEC-03-ai-soc-copilot/).
+[Explore SEC-03](projects/SEC-03-ai-soc-copilot/) · [Explore SEC-04—SEC-10 and the full project roadmap](docs/CYBERSECURITY_ENGINEERING_ROADMAP.md).
 
 ## Enterprise Infrastructure, Cloud & Network Engineering
 
@@ -67,3 +67,8 @@ Technology strategy, enterprise architecture, portfolio governance and risk assu
       Technology strategy, enterprise architecture, governance, digital transformation, operating models and technology roadmaps.
     </td>
     <td width="50%" valign="top">
+      <h3>AI, Cybersecurity &amp; Digital Engineering</h3>
+      AI/ML and agentic systems, cybersecurity engineering, digital health, telecommunications technology, enterprise infrastructure and governed technology transformation.
+    </td>
+  </tr>
+</table>
