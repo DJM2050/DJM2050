@@ -96,7 +96,7 @@ def correlate(events: list[dict[str, Any]], window_seconds: int = 300) -> list[d
     for indices in buckets.values():
         members = [ordered[index] for index in indices]
         event_ids = sorted(event["event_id"] for event in members)
-        shared_ips = sorted(set.intersection(*(source_ips[index] for index in indices))) if len(indices) > 1 else []
+        shared_ips = sorted(\n            ip for ip in set().union(*(source_ips[index] for index in indices))\n            if sum(1 for index in indices if ip in source_ips[index]) > 1\n        )
         digest = hashlib.sha256("|".join(event_ids).encode("utf-8")).hexdigest()[:16]
         groups.append({
             "correlation_group_id": "corr-" + digest,
