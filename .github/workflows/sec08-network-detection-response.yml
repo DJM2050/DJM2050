@@ -1,0 +1,37 @@
+name: SEC-08 Network Detection and Response CI
+
+on:
+  push:
+    paths:
+      - "projects/SEC-08-network-detection-response/**"
+      - ".github/workflows/sec08-network-detection-response.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-08-network-detection-response/**"
+      - ".github/workflows/sec08-network-detection-response.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/SEC-08-network-detection-response
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/SEC-08-network-detection-response/pyproject.toml
+      - name: Install package and test runner
+        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Run sample analysis
+        run: sec08-ndr --input data/events.json --output artifacts/ndr-report.json
+      - name: Assert expected offline detections
+        run: python -c "import json; r=json.load(open('artifacts/ndr-report.json')); assert r['detection_count']==2 and not r['policy']['response_actions_executed'] and not r['policy']['packet_capture']; print(r['detection_count'])"
