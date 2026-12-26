@@ -49,3 +49,12 @@ A later version may add a provider-neutral LLM interface for local inference fir
 - **Input:** one JSON incident object containing `incident_id`, `title`, `description` and a non-empty `evidence` array.
 - **Output:** one JSON report containing priority, heuristic score/disclaimer, evidence references, entity/source inventories, recommendations and response policy.
 - **Exit behavior:** invalid input raises a validation error; valid input emits a report. There is no automatic retry or external side effect.
+
+
+## SEC-03.2 local model adapter
+
+An optional Ollama-compatible adapter accepts a locally hosted model through HTTP on localhost or a loopback IP only. It uses a bounded timeout and response size, sends the incident as explicitly untrusted data, and requests a strict JSON draft. A provider protocol keeps model transport separate from the validation layer.
+
+The output validator requires a summary, observations and recommendations with evidence ID arrays. Every reference must resolve to the validated intake set. Unknown citations, additional top-level fields and malformed content are rejected. The returned draft hard-codes human approval and non-execution flags. Citation validation guarantees reference integrity; it does not prove that the cited evidence semantically supports the model's wording.
+
+The local endpoint is optional and not exercised by CI. No hosted endpoint, external model credential, tool adapter or response executor is implemented.
