@@ -45,6 +45,21 @@ class CorrelationTests(unittest.TestCase):
             [item["correlation_group_id"] for item in right],
         )
 
+
+    def test_transitive_chain_cannot_exceed_total_window(self):
+        import copy
+        first = copy.deepcopy(self.zeek)
+        middle = copy.deepcopy(self.zeek)
+        last = copy.deepcopy(self.zeek)
+        first["event_id"] = "net-a"
+        middle["event_id"] = "net-b"
+        last["event_id"] = "net-c"
+        first["observed_at"] = "2026-12-26T12:00:00Z"
+        middle["observed_at"] = "2026-12-26T12:04:00Z"
+        last["observed_at"] = "2026-12-26T12:08:00Z"
+        groups = module.correlate([first, middle, last], 300)
+        self.assertEqual(sorted(len(group["events"]) for group in groups), [1, 2])
+
     def test_rejects_naive_timestamp(self):
         event = dict(self.endpoint)
         event["observed_at"] = "2026-12-26T12:00:00"
