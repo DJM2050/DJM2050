@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec03-ai-soc-copilot"
+version = "0.1.0"
+description = "Local-first, evidence-grounded SOC investigation assistant reference implementation"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "DJM2050"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8"]
+
+[project.scripts]
+sec03-copilot = "sec03_copilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
