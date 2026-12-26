@@ -66,6 +66,9 @@ def observable_list(entities: list[dict[str, Any]]) -> list[dict[str, Any]]:
         elif kind in {"domain", "fqdn"} and (entity.get("name") or value):
             observable_type = "fqdn"
             value = entity.get("name") or value
+        elif kind == "host" and (entity.get("name") or entity.get("id")):
+            observable_type = "other"
+            value = entity.get("name") or entity.get("id")
         elif kind == "url" and value:
             observable_type = "url"
         elif kind == "hash" and value:
