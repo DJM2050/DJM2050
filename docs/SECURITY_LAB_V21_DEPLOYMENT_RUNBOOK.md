@@ -6,7 +6,36 @@ This runbook moves the v2.1 local integration prototype toward a controlled, dis
 
 **Current evidence boundary:** synthetic Wazuh, Zeek and Suricata records normalize into `security-event/v1`; the local case bridge generates TheHive-compatible case drafts and uses SQLite for idempotency; the Shuffle approval gate is a workflow contract. No service is deployed by this repository, no remote API is called, and no response action is enabled.
 
-## 2. Deployment prerequisites
+## 2. Version and compatibility baseline
+
+Documentation checked on 2026-12-26 points to these current documentation tracks:
+
+| Platform | Documentation track | Deployment gate |
+|---|---|---|
+| Wazuh | 5.0 installation and quickstart docs | Confirm exact 5.0 patch and API/event export compatibility |
+| Security Onion | 3.x documentation | Confirm ISO release, checksum, x86-64 host and dedicated capture NIC |
+| TheHive | 6.x documentation | Use Public API v1; API v0 is deprecated in TheHive 5.4+ |
+| Shuffle | Current workflow documentation | Confirm self-hosted edition/version, User Input behavior and app permissions |
+
+This is a documentation baseline, not a validated compatibility matrix. Do not pin or install these versions as a presumed compatible bundle. Record exact patch versions, image digests and API behavior after compatibility testing. The TheHive case API reference documents POST /api/v1/case; its observable API is POST /api/v1/case/{caseId}/observable. Shuffle documents a User Input node that pauses execution for human approval/denial. Map the JSON workflow contract to the actual node types and verify timeout semantics in the selected release.
+
+## 3. Resource sizing gate
+
+Official minimums are a floor, not a recommended all-in-one host specification:
+
+| Component / mode | Documented minimum or sizing point | Notes |
+|---|---|---|
+| Security Onion 3 Standalone | 4 CPU cores, 24 GB RAM, 200 GB storage, 2 NICs | x86-64 only; minimum for standalone evaluation/POC |
+| Security Onion 3 Eval | 4 CPU cores, 8 GB RAM, 200 GB storage, 2 NICs | Temporary evaluation mode; not production and feature-limited |
+| Wazuh 5.0 all-in-one, 1–25 endpoints | 4 vCPU, 8 GB RAM, 120 GB storage | Quickstart sizing, 90-day findings assumption |
+| Wazuh 5.0 all-in-one, 26–50 endpoints | 8 vCPU, 16 GB RAM, 160 GB storage | Quickstart sizing |
+| Wazuh 5.0 all-in-one, 51–100 endpoints | 8 vCPU, 16 GB RAM, 230 GB storage | Quickstart sizing |
+
+For a separate-VM lab using Security Onion Standalone plus Wazuh's 1–25 endpoint all-in-one profile, the documented component minimums already total **32 GB RAM and 320 GB storage**, before the hypervisor, TheHive, Shuffle, operating-system overhead, event growth and retention headroom. TheHive and Shuffle require additional capacity. Do not plan this stack on a low-memory laptop or single small VM. A Security Onion Eval configuration lowers its own memory floor but is temporary and is not a production architecture.
+
+Sources: [Security Onion 3 hardware requirements](https://docs.securityonion.net/en/3/main/hardware/), [Security Onion 3 architecture](https://docs.securityonion.net/en/3/main/architecture/), [Wazuh 5.0 quickstart sizing](https://documentation.wazuh.com/current/quickstart.html), [TheHive 6 case API functions](https://docs.strangebee.com/thehive/user-guides/organization/configure-organization/manage-functions/functions-objects/), [TheHive 5.6 release notes and API v0 deprecation](https://docs.strangebee.com/thehive/release-notes/release-notes-5.6/), [Shuffle workflow and User Input documentation](https://github.com/Shuffle/shuffle-docs/blob/master/docs/workflows.md).
+
+## 4. Deployment prerequisites
 
 Before installing any platform, record:
 
@@ -19,7 +48,7 @@ Before installing any platform, record:
 
 Do not copy generic resource estimates from this document into a production bill of materials. Use the current official sizing guidance for the exact selected releases. Security Onion must be installed as a supported dedicated VM/appliance with a correctly isolated sniffing interface.
 
-## 3. Network segmentation
+## 5. Network segmentation
 
 Use separate virtual networks or VLANs:
 
@@ -33,7 +62,7 @@ Use separate virtual networks or VLANs:
 
 The capture interface must not be used as a management interface. Do not bridge the lab to production. Use synthetic targets and benign traffic only.
 
-## 4. Deployment order
+## 6. Deployment order
 
 1. **Foundation:** build isolated virtual networks, NTP, DNS, backup target and administrator access.
 2. **Wazuh:** install the chosen supported release using its official instructions; enroll disposable test agents; verify agent identity and event timestamps.
@@ -45,7 +74,7 @@ The capture interface must not be used as a management interface. Do not bridge 
 
 Do not use floating `latest` container tags. Record exact versions and image digests in a separate reviewed deployment bill of materials before installation.
 
-## 5. Data flow and ownership
+## 7. Data flow and ownership
 
 - Wazuh owns endpoint alerts and host-level source context.
 - Security Onion owns network sensor telemetry and hunting context.
@@ -56,7 +85,7 @@ Do not use floating `latest` container tags. Record exact versions and image dig
 
 A case is a hypothesis container, not proof of compromise. Analysts must review original evidence and context before escalation or action.
 
-## 6. Secrets and identities
+## 8. Secrets and identities
 
 - Create separate non-human identities for each integration.
 - Grant the minimum API scopes required; prefer case creation and read-only access initially.
@@ -65,7 +94,7 @@ A case is a hypothesis container, not proof of compromise. Analysts must review 
 - Use TLS with certificate validation; do not disable verification to make a connector work.
 - Restrict egress to documented endpoints and monitor DNS/network activity from workflow runners.
 
-## 7. Operational controls
+## 9. Operational controls
 
 | Control | Minimum evidence |
 |---|---|
@@ -79,7 +108,7 @@ A case is a hypothesis container, not proof of compromise. Analysts must review 
 | Access review | Periodic identity and permission recertification |
 | Incident response | Runbooks, escalation contacts and documented authority |
 
-## 8. Go/no-go acceptance gates
+## 10. Go/no-go acceptance gates
 
 A lab integration is not accepted until all applicable checks pass:
 
@@ -96,15 +125,15 @@ A lab integration is not accepted until all applicable checks pass:
 - [ ] Backup and restore are tested.
 - [ ] Threat model, privacy review and operating ownership are signed off.
 
-## 9. Rollback and containment
+## 11. Rollback and containment
 
 For a lab fault, stop workflow execution first, revoke the integration service identity, preserve logs and configuration, and isolate the affected lab VM/network. Do not delete evidence before incident review. Restore from a known-good snapshot only after confirming that credentials and trust material are safe. Production rollback requires a separately approved operational plan.
 
-## 10. Authoritative project references
+## 12. Authoritative project references
 
 - [Wazuh documentation](https://documentation.wazuh.com/current/index.html)
-- [Security Onion documentation](https://docs.securityonion.net/en/2.4/)
-- [TheHive documentation](https://docs.strangebee.com/thehive/)
+- [Security Onion 3 documentation](https://docs.securityonion.net/en/3/main/)
+- [TheHive 6 documentation](https://docs.strangebee.com/thehive/)
 - [Shuffle documentation](https://shuffler.io/docs)
 - [v2.1 local integration prototype](../security-lab/v2.1/README.md)
 
