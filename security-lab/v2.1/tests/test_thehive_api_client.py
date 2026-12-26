@@ -42,7 +42,7 @@ class TheHiveClientTests(unittest.TestCase):
         )
         self.assertTrue(local.base_url.startswith("http://127.0.0.1"))
 
-    @patch("thehive_api_client.urlopen")
+    @patch.object(module, "urlopen")
     def test_create_alert_uses_api_v1_and_bearer_auth(self, mocked):
         response = MagicMock()
         response.read.return_value = b'{"_id":"~alert-1"}'
