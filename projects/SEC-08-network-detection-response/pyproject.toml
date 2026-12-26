@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec08-network-detection-response"
+version = "0.1.0"
+description = "Offline Zeek and Suricata event normalization and correlation"
+requires-python = ">=3.11"
+
+[project.scripts]
+sec08-ndr = "sec08_ndr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
