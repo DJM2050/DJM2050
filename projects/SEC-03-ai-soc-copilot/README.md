@@ -19,7 +19,7 @@ A local-first, evidence-grounded SOC investigation assistant prototype. It valid
 
 ## Architecture
 
-See [architecture and data flow](docs/ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md).
+![SEC-03 solution architecture](docs/architecture.svg)\n\nSee [high-level and low-level architecture](docs/ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md).
 
 `Incident JSON → Validation → Evidence normalization → Deterministic triage → Cited report + recommendations → Human analyst`
 
