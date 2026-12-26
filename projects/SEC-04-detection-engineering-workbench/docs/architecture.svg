@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+<title id="title">SEC-04 Detection Engineering Workbench architecture</title>
+<desc id="desc">A safe offline pipeline from Sigma-style rule authoring and synthetic event data through validation, condition parsing, deterministic replay and analyst review.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#091526"/><stop offset="1" stop-color="#142b46"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#21c6d7"/><stop offset="1" stop-color="#69e0ed"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020816" flood-opacity=".35"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#57d6e5"/></marker>
+  <style>
+    .head{font:700 30px Arial,sans-serif;fill:#f4f8fc}.sub{font:16px Arial,sans-serif;fill:#aebed0}
+    .box{fill:#1b3553;stroke:#3c7893;stroke-width:2;rx:18;filter:url(#shadow)}
+    .label{font:700 18px Arial,sans-serif;fill:#f5fbff}.small{font:14px Arial,sans-serif;fill:#bfd0df}
+    .edge{fill:none;stroke:#57d6e5;stroke-width:3;marker-end:url(#arrow)}
+    .pill{fill:#0b6e99;stroke:#52d7e4;stroke-width:1.5;rx:12}
+  </style>
+</defs>
+<rect width="1440" height="720" rx="28" fill="url(#bg)"/>
+<text x="72" y="76" class="head">SEC-04 · DETECTION ENGINEERING WORKBENCH</text>
+<text x="72" y="110" class="sub">Validate rule logic. Replay controlled telemetry. Preserve evidence. Keep execution outside the engine.</text>
+<rect x="72" y="154" width="1296" height="450" rx="24" fill="#10243b" stroke="#294763"/>
+<rect x="110" y="208" width="260" height="116" class="box"/>
+<text x="240" y="250" text-anchor="middle" class="label">Rule authoring</text><text x="240" y="279" text-anchor="middle" class="small">YAML · metadata · selectors</text>
+<rect x="110" y="420" width="260" height="116" class="box"/>
+<text x="240" y="462" text-anchor="middle" class="label">Event input</text><text x="240" y="491" text-anchor="middle" class="small">Synthetic / authorized JSON</text>
+<rect x="470" y="208" width="260" height="116" class="box"/>
+<text x="600" y="250" text-anchor="middle" class="label">Safe validation</text><text x="600" y="279" text-anchor="middle" class="small">Schema · UUID · operators</text>
+<rect x="470" y="420" width="260" height="116" class="box"/>
+<text x="600" y="462" text-anchor="middle" class="label">Field normalization</text><text x="600" y="491" text-anchor="middle" class="small">Case-insensitive lookup</text>
+<rect x="830" y="315" width="250" height="126" class="box"/>
+<text x="955" y="360" text-anchor="middle" class="label">Deterministic replay</text><text x="955" y="389" text-anchor="middle" class="small">Bounded boolean grammar</text><text x="955" y="411" text-anchor="middle" class="small">No eval · no network · no regex</text>
+<rect x="1170" y="315" width="160" height="126" class="box"/>
+<text x="1250" y="360" text-anchor="middle" class="label">Evidence</text><text x="1250" y="389" text-anchor="middle" class="small">Event IDs</text><text x="1250" y="411" text-anchor="middle" class="small">Rule metadata</text>
+<path d="M370 266 H470" class="edge"/><path d="M370 478 H470" class="edge"/><path d="M730 266 C785 266 785 345 830 345" class="edge"/><path d="M730 478 C785 478 785 410 830 410" class="edge"/><path d="M1080 378 H1170" class="edge"/>
+<rect x="475" y="554" width="595" height="35" class="pill"/>
+<text x="772" y="578" text-anchor="middle" class="small">CI tests · human review · offline-only policy</text>
+<text x="72" y="656" class="sub">Prototype scope: constrained Sigma-style subset, not a complete Sigma backend or production SIEM integration.</text>
+</svg>
