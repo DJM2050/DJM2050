@@ -28,9 +28,9 @@ jobs:
           cache: pip
           cache-dependency-path: projects/SEC-03-ai-soc-copilot/pyproject.toml
       - name: Install package
-        run: python -m pip install --upgrade pip && python -m pip install -e .
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
       - name: Run tests
-        run: python -m unittest discover -s tests -v
+        run: pytest -q
       - name: Run sample investigation
         run: python -m sec03_copilot.cli --input data/sample-incident.json --output artifacts/sample-report.json
       - name: Assert response is non-executable
