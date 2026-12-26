@@ -1,0 +1,10 @@
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SOC lab state and synthetic replay outputs
+.security-lab/state/
+.security-lab/out/
+.security-lab/v2.1-demo/
