@@ -15,10 +15,10 @@ from typing import Any
 
 SEVERITY_MAP = (
     (0, "informational"),
-    (4, "low"),
-    (7, "medium"),
-    (11, "high"),
-    (15, "critical"),
+    (1, "low"),
+    (4, "medium"),
+    (8, "high"),
+    (12, "critical"),
 )
 
 
