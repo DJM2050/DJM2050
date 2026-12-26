@@ -31,7 +31,7 @@ sec07-gateway --request data/sample-requests.json --output artifacts/decision.js
 pytest -q
 ~~~
 
-Note: the sample file contains an array of requests. The CLI accepts one request object; select one object into a standalone JSON file before running it.
+The CLI accepts either one request object or an array. The sample batch can be run directly; each decision remains non-executable.
 
 ## Architecture and security
 
