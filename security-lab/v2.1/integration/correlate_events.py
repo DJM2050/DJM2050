@@ -55,6 +55,8 @@ def correlate(events: list[dict[str, Any]], window_seconds: int = 300) -> list[d
         _epoch(event.get("observed_at"))
 
     parents = list(range(len(ordered)))
+    group_min = list(timestamps := [_epoch(event["observed_at"]) for event in ordered])
+    group_max = list(timestamps)
 
     def find(index: int) -> int:
         while parents[index] != index:
@@ -64,10 +66,18 @@ def correlate(events: list[dict[str, Any]], window_seconds: int = 300) -> list[d
 
     def union(left: int, right: int) -> None:
         root_left, root_right = find(left), find(right)
-        if root_left != root_right:
-            parents[max(root_left, root_right)] = min(root_left, root_right)
+        if root_left == root_right:
+            return
+        combined_min = min(group_min[root_left], group_min[root_right])
+        combined_max = max(group_max[root_left], group_max[root_right])
+        # Prevent transitive chains from stretching a group beyond the window.
+        if combined_max - combined_min <= window_seconds:
+            new_root = min(root_left, root_right)
+            old_root = max(root_left, root_right)
+            parents[old_root] = new_root
+            group_min[new_root] = combined_min
+            group_max[new_root] = combined_max
 
-    timestamps = [_epoch(event["observed_at"]) for event in ordered]
     source_ips = [_source_ips(event) for event in ordered]
     for left in range(len(ordered)):
         if not source_ips[left]:
