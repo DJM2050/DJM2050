@@ -47,6 +47,7 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped case mapper with SQLite idempotency and event-ID collision detection.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic source-IP/time-window correlation with preserved source event IDs.
 - `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through correlation and case generation.
+- `security-lab/v2.1/integration/preflight.py`: read-only Linux host check against the documented Security Onion Standalone + Wazuh component floor.
 - `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
 - `security-lab/v2.1/tests/`: deterministic adapter, case-bridge, deduplication and workflow-contract tests.
 - `security-lab/v2.1/README.md`: architecture, deployment boundary and acceptance plan.
@@ -65,11 +66,12 @@ python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fi
 python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/wazuh-event.json
 python security-lab/v2.1/integration/case_bridge.py /tmp/wazuh-event.json
 python security-lab/v2.1/integration/run_demo.py --output-dir /tmp/bari-v21-demo
+python security-lab/v2.1/integration/preflight.py --path /path/to/lab-storage
 # Expected first run: 3 source events, 2 correlation groups, 2 case drafts.
 # Expected second run: 0 new drafts; both existing groups are skipped.
 ```
 
-Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo correlates the Zeek and Suricata records sharing a source IP inside the 300-second window, keeps the Wazuh event as a singleton, and creates two case drafts. Replaying the same fixture set skips both groups. Each grouped case preserves all source event IDs and uses the highest source severity.
+The host preflight checks x86-64, logical CPUs, memory, free storage and non-loopback NIC count. Its component floor excludes TheHive, Shuffle, host overhead and capacity headroom; passing does not prove deployment readiness. Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo correlates the Zeek and Suricata records sharing a source IP inside the 300-second window, keeps the Wazuh event as a singleton, and creates two case drafts. Replaying the same fixture set skips both groups. Each grouped case preserves all source event IDs and uses the highest source severity.
 
 ## 5. Lab topology and network boundaries
 
