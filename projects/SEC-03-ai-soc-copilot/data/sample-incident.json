@@ -1,0 +1,37 @@
+{
+  "incident_id": "INC-SYN-2026-0042",
+  "title": "Unusual privileged sign-in and network activity",
+  "description": "Synthetic investigation scenario for analyst-assist workflow testing.",
+  "evidence": [
+    {
+      "evidence_id": "EV-1001",
+      "timestamp": "2026-12-26T08:10:00Z",
+      "source": "identity-lab",
+      "event_type": "authentication",
+      "severity": "medium",
+      "summary": "Multiple failed sign-ins observed for a privileged test identity.",
+      "entity": "svc-reporting-lab",
+      "outcome": "failure"
+    },
+    {
+      "evidence_id": "EV-1002",
+      "timestamp": "2026-12-26T08:14:00Z",
+      "source": "identity-lab",
+      "event_type": "authentication",
+      "severity": "high",
+      "summary": "Successful privileged sign-in followed the failed sign-in sequence.",
+      "entity": "svc-reporting-lab",
+      "outcome": "success"
+    },
+    {
+      "evidence_id": "EV-1003",
+      "timestamp": "2026-12-26T08:16:00Z",
+      "source": "network-lab",
+      "event_type": "network",
+      "severity": "high",
+      "summary": "Unexpected outbound connection associated with the same test identity.",
+      "entity": "analytics-host-02",
+      "outcome": "unknown"
+    }
+  ]
+}
