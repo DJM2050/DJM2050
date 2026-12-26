@@ -2,9 +2,11 @@
 
 ## Purpose and implementation boundary
 
-This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite. The projects are independently runnable reference prototypes. Their current local JSON interfaces are not yet connected into one deployed platform; the interfaces below are the integration contracts to standardize in a later integration increment.
+This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite and the v2.1 open-source SOC lab baseline. The projects are independently runnable reference prototypes. The v2.1 increment adds a canonical event schema and an offline Wazuh-shaped alert normalizer; it does not establish a deployed platform.
 
 The design is local-first, evidence-centric and human-governed. No model or detection component receives authority to perform a high-impact response.
+
+**v2.1 baseline:** Wazuh (endpoint/SIEM) + Security Onion (network visibility VM) + TheHive (case management) + Shuffle (SOAR). See [v2.1 lab runbook](../security-lab/v2.1/README.md).
 
 ![Cybersecurity platform reference architecture](CYBERSECURITY_REFERENCE_ARCHITECTURE.svg)
 
@@ -19,25 +21,26 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 
 ## 2. Logical end-to-end flow
 
-1. **Telemetry intake:** source adapters produce normalized security events. SEC-01, SEC-06 and SEC-08 currently accept project-specific local JSON contracts.
-2. **Detection evaluation:** SEC-04 validates detection-rule definitions and replays records. SEC-01 and SEC-06/08 provide their own deterministic detection outputs.
-3. **Context enrichment:** SEC-02 can relate evidence-bearing entities; SEC-09 matches observables against local, time-bounded indicators while preserving source provenance.
-4. **Case assembly:** a future case adapter will combine findings and references into a stable case envelope. SEC-03 currently ingests its own incident/evidence format and produces a deterministic assessment plus optional local-model draft.
-5. **Governed tool decision:** SEC-07 evaluates proposed tools and argument payloads. It is decision-only and does not invoke those tools.
-6. **Validation and assurance:** SEC-05 validates synthetic scenarios against declared detections; SEC-10 calculates metrics from submitted evaluation and finding-lifecycle records.
+1. **Endpoint telemetry:** Wazuh agents send endpoint events to the Wazuh manager; alert records enter the canonical event adapter.
+2. **Network telemetry:** Security Onion runs as a dedicated supported VM/appliance and collects approved lab traffic through its isolated sensor interface; Zeek/Suricata records are normalized by source-specific adapters.
+3. **Detection and correlation:** SEC-01/04/06/08 evaluate normalized records; SEC-02/09 add entity and intelligence context with provenance.
+4. **Case assembly:** policy-qualified findings map to TheHive cases with stable source-event references and deduplication keys.
+5. **Orchestration:** Shuffle consumes approved case events and runs scoped playbooks. TheHive remains the system of record for analyst decisions.
+6. **Human approval:** containment, account changes, firewall changes and other high-impact operations require explicit analyst approval and a separate auditable action boundary.
+7. **Assurance:** SEC-05/10 evaluate replayed scenarios and lifecycle evidence; synthetic results are never represented as production effectiveness.
 
-## 3. Canonical integration contracts (target)
+## 3. Canonical integration contracts
 
 | Contract | Required fields | Producing / consuming projects |
 |---|---|---|
-| security-event/v1 | event_id, observed_at, source, event_type, severity, entities, attributes, provenance | Producers: SEC-01/06/08; consumers: SEC-04/05 and future adapters |
+| security-event/v1 | event_id, observed_at, source, event_type, severity, entities, attributes, provenance | Wazuh/Network adapters; consumers: SEC-04/05 and future adapters |
 | security-detection/v1 | detection_id, rule_id, observed_at, severity, evidence_refs, technique_ids, rationale | Producers: SEC-01/04/06/08; consumers: SEC-02/03/10 |
 | security-intel-match/v1 | observable, indicator_refs, sources, confidence, valid_until | SEC-09 to future case and graph adapters |
-| security-case/v1 | case_id, status, priority, entity_refs, detection_refs, evidence_refs, analyst_decisions | Future integration envelope; SEC-03 remains a stand-alone incident processor today |
+| security-case/v1 | case_id, status, priority, entity_refs, detection_refs, evidence_refs, analyst_decisions | TheHive mapping target; SEC-03 remains a stand-alone incident processor today |
 | tool-policy-decision/v1 | request_id, principal, tool_id, risk_tier, decision, policy_version, approval_required | SEC-07 |
 | security-validation/v1 | scenario_id, test_id, technique_id, expected, observed, evidence_refs, result | SEC-05 to SEC-10 |
 
-These are logical contracts, not claims that a shared event bus, schema registry or cross-project API already exists. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
+The event schema is versioned at `schemas/security-event-v1.schema.json`. The current Wazuh adapter maps a synthetic fixture only; no live HTTP client, event bus or schema registry is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
 
 ## 4. Trust boundaries and control plane
 
@@ -45,6 +48,7 @@ These are logical contracts, not claims that a shared event bus, schema registry
 - **Detection boundary:** deterministic rules emit indicators and references, not confirmed compromise verdicts.
 - **Model boundary:** SEC-03 local model output is untrusted; strict schema and citation-reference checks run after generation. Citation integrity does not prove semantic truth.
 - **Tool boundary:** SEC-07 applies default-deny allowlists and schemas. High-impact operations remain denied and escalated; the gateway has no executor.
+- **SOAR boundary:** Shuffle apps and analyzers are treated as untrusted extensions. Use dedicated service identities, least privilege, restricted egress and explicit approval states.
 - **Human decision boundary:** authorized analysts validate context and approve any high-impact action in a separate operational system.
 - **Assurance boundary:** SEC-05/10 report only supplied test/evaluation evidence; synthetic metrics do not establish production security effectiveness.
 
@@ -65,9 +69,10 @@ These are logical contracts, not claims that a shared event bus, schema registry
 
 | Capability | Current evidence | Not yet implemented |
 |---|---|---|
-| Project execution | Ten project folders with local code, sample data, tests, documentation and CI | One orchestrated multi-service deployment |
-| Data exchange | Project-specific JSON input/output contracts | Canonical cross-project event bus and schema registry |
-| SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh, cloud, Kubernetes, Zeek or Suricata connectors |
+| Project execution | Ten project folders with local code, sample data, tests and CI; v2.1 adapter tests added | One orchestrated multi-service deployment |
+| Data exchange | Canonical event schema and synthetic Wazuh normalizer | Live Wazuh/Network ingestion, message bus and schema registry |
+| SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
+| SOAR and case management | Architecture and runbook defined | TheHive API mapping, Shuffle playbooks and analyst approval integration |
 | Agent security | Policy decisions with no tool invocation | Production gateway, verified identity, signed approvals and audit persistence |
 | Local model | Optional loopback-only SEC-03 adapter | Tested local model/runtime deployment and model-quality benchmark |
 | Red/purple team | Synthetic scenarios and detection assertions | Executable adversary emulation in a separately authorized isolated lab |
@@ -76,14 +81,15 @@ These are logical contracts, not claims that a shared event bus, schema registry
 ## 7. Integration sequence
 
 1. Freeze and version the canonical event, detection, case and validation schemas.
-2. Build an adapter conformance suite; require round-trip provenance and event-ID preservation.
-3. Integrate SEC-01/04/06/08 to a local event/detection interface without adding response privileges.
-4. Connect SEC-02/09 enrichment to the shared evidence-reference model.
-5. Add a case adapter for SEC-03; retain analyst approval and citation checks.
-6. Keep SEC-07 as a separate policy decision point; do not put credentials or action execution inside the model.
-7. Feed SEC-05 validation outputs into SEC-10 assurance reports with explicit dataset lineage.
-8. Conduct architecture, privacy, threat-model and operational readiness reviews before any live connector or production deployment.
+2. **v2.1 first slice:** test the Wazuh-shaped event normalizer against synthetic fixtures and preserve source IDs, timestamps and provenance.
+3. Deploy Wazuh in an isolated lab and replay a sanitized real alert through the adapter.
+4. Deploy Security Onion as a separate VM; add Zeek/Suricata fixture normalization and prove source provenance.
+5. Add idempotent TheHive case mapping with least-privilege API credentials.
+6. Add a Shuffle workflow triggered only by approved case states; test human approval and audit outcomes.
+7. Integrate SEC-01/04/06/08 and SEC-02/09 to the canonical event/evidence model.
+8. Feed SEC-05 validation outputs into SEC-10 assurance reports with explicit dataset lineage.
+9. Conduct architecture, privacy, threat-model, recovery and operational readiness reviews before any production connector.
 
 ## Engineering maturity statement
 
-The repository provides a **CI-validated cybersecurity engineering prototype suite**. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require the live integrations, operating evidence and assurance gates described above.
+The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 synthetic event-adapter increment. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
