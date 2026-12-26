@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {"node_id":"external:198.51.100.24","node_type":"external","label":"Synthetic external source"},
+    {"node_id":"identity:svc-web-portal","node_type":"identity","label":"Web portal service identity","privileged":true},
+    {"node_id":"host:web-02","node_type":"host","label":"Web application host"},
+    {"node_id":"application:subscriber-api","node_type":"application","label":"Subscriber API"},
+    {"node_id":"data:subscriber-db","node_type":"data","label":"Synthetic subscriber database","sensitive":true}
+  ],
+  "edges": [
+    {"source":"external:198.51.100.24","target":"identity:svc-web-portal","relation":"authentication_observed","evidence_id":"evt-004"},
+    {"source":"identity:svc-web-portal","target":"host:web-02","relation":"process_execution_context","evidence_id":"evt-005"},
+    {"source":"host:web-02","target":"application:subscriber-api","relation":"service_communication","evidence_id":"evt-007"},
+    {"source":"application:subscriber-api","target":"data:subscriber-db","relation":"database_access","evidence_id":"evt-006"}
+  ]
+}
