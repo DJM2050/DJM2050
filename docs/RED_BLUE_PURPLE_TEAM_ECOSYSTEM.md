@@ -21,12 +21,16 @@ This catalogue maps established open-source security projects to the BARI cybers
 | Infection Monkey | [guardicore/monkey](https://github.com/guardicore/monkey) | Breach-and-attack simulation for assessing segmentation and lateral-movement exposure in a lab. |
 | Metasploit Framework | [rapid7/metasploit-framework](https://github.com/rapid7/metasploit-framework) | Security assessment framework; use only against intentionally vulnerable lab targets or explicitly authorized systems. |
 | Nuclei | [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) | Template-driven vulnerability verification for approved assets and test environments. |
+| ARTEX (community forks) | [failsafe-security/artex](https://github.com/failsafe-security/artex) · [MinTALI/artex](https://github.com/MinTALI/artex) | Autonomous multi-agent penetration-testing research. Treat forks as untrusted third-party code; verify provenance, license, source and build artifacts before any evaluation. Use only in a disposable, explicitly authorized lab. The original upstream was withdrawn/closed-source after reported misuse; this is not a default deployment recommendation. |
 
 ### Blue team — SIEM, endpoint, network and runtime defense
 
 | Project | Upstream repository | Portfolio relevance |
 |---|---|---|
 | Wazuh | [wazuh/wazuh](https://github.com/wazuh/wazuh) | Endpoint telemetry, security analytics, file-integrity monitoring and SIEM/XDR-oriented workflows. |
+| osquery | [osquery/osquery](https://github.com/osquery/osquery) | SQL-based endpoint telemetry and fleet investigation building block; not a complete EDR by itself. |
+| Fleet | [fleetdm/fleet](https://github.com/fleetdm/fleet) | Endpoint management and osquery fleet orchestration for inventory, query and detection workflows. |
+| Snort 3 | [snort3/snort3](https://github.com/snort3/snort3) | Network intrusion detection and prevention engine; complements Suricata and Zeek in controlled network labs. |
 | Zeek | [zeek/zeek](https://github.com/zeek/zeek) | Network security monitoring and structured protocol metadata for hunting and correlation. |
 | Suricata | [OISF/suricata](https://github.com/OISF/suricata) | Network IDS/IPS and network security monitoring events. |
 | Security Onion | [Security-Onion-Solutions/securityonion](https://github.com/Security-Onion-Solutions/securityonion) | Integrated security monitoring and threat-hunting platform for a dedicated lab. |
@@ -44,6 +48,8 @@ This catalogue maps established open-source security projects to the BARI cybers
 | OpenCTI | [OpenCTI-Platform/opencti](https://github.com/OpenCTI-Platform/opencti) | Structure threat intelligence and relationships for analysis and enrichment. |
 | MISP | [MISP/MISP](https://github.com/MISP/MISP) | Share and correlate threat indicators and intelligence objects. |
 | TheHive | [TheHive-Project/TheHive](https://github.com/TheHive-Project/TheHive) | Incident case management and collaborative investigation workflows. |
+| Shuffle | [Shuffle/Shuffle](https://github.com/Shuffle/Shuffle) | SOAR workflow orchestration and integration automation; playbooks must use scoped credentials and approval gates. |
+| Cortex | [TheHive-Project/Cortex](https://github.com/TheHive-Project/Cortex) | Observable analyzers and responders for analyst workflows; configure analyzers as untrusted plugins and restrict network/secret access. |
 | DFIR-IRIS | [dfir-iris/iris-web](https://github.com/dfir-iris/iris-web) | Incident response case tracking and evidence-centered collaboration. |
 
 ### Application, cloud and software supply-chain security
@@ -62,12 +68,12 @@ This catalogue maps established open-source security projects to the BARI cybers
 |---|---|---|
 | SEC-01 — AI-Native XDR & Threat Detection | Wazuh, Zeek, Suricata, Sigma | Extend normalized telemetry and explainable detections using synthetic or approved lab data. |
 | SEC-02 — Entity Graph & Attack-Path Analytics | OpenCTI, MISP, ATT&CK | Enrich entity relationships and attack-path context with provenance-aware intelligence. |
-| SEC-03 — AI SOC Copilot | Wazuh, TheHive, DFIR-IRIS, OpenCTI | Evidence-cited triage and investigation assistance; recommendations only, with human approval for response. |
+| SEC-03 — AI SOC Copilot | Wazuh, TheHive, Cortex, Shuffle, DFIR-IRIS, OpenCTI | Evidence-cited triage and investigation assistance; recommendations only, with human approval for response. |
 | SEC-04 — Detection Engineering Workbench | Sigma, pySigma, ATT&CK Navigator, Atomic Red Team | Author, test, map and measure detection coverage with reproducible test evidence. |
-| SEC-05 — Purple-Team Validation Lab | CALDERA, Atomic Red Team, Stratus Red Team | Run controlled simulations and compare expected versus observed defensive telemetry. |
+| SEC-05 — Purple-Team Validation Lab | CALDERA, Atomic Red Team, Stratus Red Team, ARTEX (research-only) | Run controlled simulations and compare expected versus observed defensive telemetry; ARTEX evaluation requires separate source/provenance review and isolated lab approval. |
 | SEC-06 — Cloud & Kubernetes Threat Detection | Falco, Trivy, Stratus Red Team | Correlate runtime signals, configuration findings and controlled cloud test results. |
 | SEC-07 — AI Agent Security Gateway | Semgrep plus purpose-built LLM/agent security evaluations | Enforce tool allowlists, scoped credentials, prompt-injection defenses, policy checks and auditable approvals. |
-| SEC-08 — Network Detection & Response | Zeek, Suricata, Security Onion | Build network-event ingestion, enrichment, correlation and investigation workflows. |
+| SEC-08 — Network Detection & Response | Zeek, Suricata, Snort 3, Security Onion | Build network-event ingestion, enrichment, correlation and investigation workflows. |
 | SEC-09 — Threat Intelligence Fusion | OpenCTI, MISP, YARA | Normalize indicators, preserve source confidence and connect intelligence to detections. |
 | SEC-10 — Purple-Team Metrics & Assurance | ATT&CK Navigator, Sigma, Atomic Red Team | Report tested technique coverage, telemetry gaps, false positives and remediation status. |
 
