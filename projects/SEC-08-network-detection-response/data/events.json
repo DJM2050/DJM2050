@@ -1,0 +1,23 @@
+[
+  {
+    "event_id":"SYN-ZEEK-001","source_format":"zeek_conn","timestamp":"2026-12-26T12:00:00Z",
+    "id.orig_h":"198.51.100.20","id.resp_h":"203.0.113.10","id.resp_p":443,"proto":"tcp","conn_state":"S0","orig_bytes":0,"resp_bytes":0
+  },
+  {
+    "event_id":"SYN-ZEEK-002","source_format":"zeek_conn","timestamp":"2026-12-26T12:00:03Z",
+    "id.orig_h":"198.51.100.20","id.resp_h":"203.0.113.11","id.resp_p":80,"proto":"tcp","conn_state":"S0","orig_bytes":0,"resp_bytes":0
+  },
+  {
+    "event_id":"SYN-ZEEK-003","source_format":"zeek_conn","timestamp":"2026-12-26T12:00:06Z",
+    "id.orig_h":"198.51.100.20","id.resp_h":"203.0.113.12","id.resp_p":22,"proto":"tcp","conn_state":"S0","orig_bytes":0,"resp_bytes":0
+  },
+  {
+    "event_id":"SYN-SURI-001","source_format":"suricata_eve","timestamp":"2026-12-26T12:00:09Z",
+    "src_ip":"198.51.100.20","dest_ip":"203.0.113.13","dest_port":443,"proto":"TCP",
+    "alert":{"signature":"ET SCAN Synthetic Lab Alert","severity":1,"category":"Potential Scan"}
+  },
+  {
+    "event_id":"SYN-ZEEK-004","source_format":"zeek_conn","timestamp":"2026-12-26T12:01:00Z",
+    "id.orig_h":"192.0.2.44","id.resp_h":"203.0.113.40","id.resp_p":443,"proto":"tcp","conn_state":"SF","orig_bytes":1200,"resp_bytes":4500
+  }
+]
