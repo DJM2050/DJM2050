@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-26T12:00:00.000000Z",
+  "flow_id": 900000001,
+  "event_type": "alert",
+  "src_ip": "192.0.2.21",
+  "src_port": 51514,
+  "dest_ip": "198.51.100.80",
+  "dest_port": 443,
+  "proto": "TCP",
+  "alert": {
+    "action": "allowed",
+    "gid": 1,
+    "signature_id": 9001001,
+    "rev": 1,
+    "signature": "Synthetic lab test signature",
+    "category": "Potentially Bad Traffic",
+    "severity": 1
+  }
+}
