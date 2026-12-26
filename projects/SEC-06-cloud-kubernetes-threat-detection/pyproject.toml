@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec06-cloud-kubernetes-threat-detection"
+version = "0.1.0"
+description = "Offline cloud and Kubernetes audit-event detection prototype"
+requires-python = ">=3.11"
+
+[project.scripts]
+sec06-cloud-scan = "sec06_cloud_scan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
