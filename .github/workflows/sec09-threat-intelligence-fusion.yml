@@ -1,0 +1,37 @@
+name: SEC-09 Threat Intelligence Fusion CI
+
+on:
+  push:
+    paths:
+      - "projects/SEC-09-threat-intelligence-fusion/**"
+      - ".github/workflows/sec09-threat-intelligence-fusion.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-09-threat-intelligence-fusion/**"
+      - ".github/workflows/sec09-threat-intelligence-fusion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/SEC-09-threat-intelligence-fusion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/SEC-09-threat-intelligence-fusion/pyproject.toml
+      - name: Install package and test runner
+        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Run sample fusion
+        run: sec09-ti-fusion --input data/intelligence.json --output artifacts/enrichment.json
+      - name: Assert active lifecycle and disabled blocking
+        run: python -c "import json; r=json.load(open('artifacts/enrichment.json')); assert r['active_indicator_count']==3 and r['match_count']==3 and not r['policy']['automated_blocking']; print(r['match_count'])"
