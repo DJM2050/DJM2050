@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" role="img" aria-labelledby="title desc">
+<title id="title">SEC-09 Threat Intelligence Fusion architecture</title>
+<desc id="desc">Local indicators are validated, normalized, filtered by expiry and revocation, grouped with provenance and matched to observables for analyst review.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081626"/><stop offset="1" stop-color="#17314f"/></linearGradient><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62dbe6"/></marker><style>.h{font:700 30px Arial;fill:#f4f8fc}.s{font:16px Arial;fill:#b6c8d9}.b{fill:#1a3957;stroke:#4b91a6;stroke-width:2;rx:18}.t{font:700 18px Arial;fill:#fff}.d{font:14px Arial;fill:#c6d6e5}.e{stroke:#62dbe6;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1400" height="680" rx="26" fill="url(#bg)"/>
+<text x="64" y="72" class="h">SEC-09 · THREAT INTELLIGENCE FUSION</text>
+<text x="64" y="106" class="s">Source provenance · canonical values · expiry and revocation · explainable enrichment</text>
+<rect x="64" y="150" width="1272" height="420" rx="22" fill="#10243a" stroke="#31516c"/>
+<rect x="100" y="230" width="220" height="120" class="b"/><text x="210" y="274" text-anchor="middle" class="t">Local indicators</text><text x="210" y="304" text-anchor="middle" class="d">Feed metadata</text>
+<rect x="390" y="230" width="220" height="120" class="b"/><text x="500" y="274" text-anchor="middle" class="t">Validation</text><text x="500" y="304" text-anchor="middle" class="d">Type · time · confidence</text>
+<rect x="680" y="230" width="220" height="120" class="b"/><text x="790" y="274" text-anchor="middle" class="t">Fusion</text><text x="790" y="304" text-anchor="middle" class="d">Expiry · revoke · dedupe</text>
+<rect x="970" y="230" width="320" height="120" class="b"/><text x="1130" y="274" text-anchor="middle" class="t">Enrichment report</text><text x="1130" y="304" text-anchor="middle" class="d">Observable match · provenance</text>
+<path d="M320 290H390M610 290H680M900 290H970" class="e"/>
+<rect x="300" y="420" width="800" height="82" rx="16" fill="#0c6c88" stroke="#62dbe6" stroke-width="2"/><text x="700" y="455" text-anchor="middle" class="t">Local-only trust boundary</text><text x="700" y="480" text-anchor="middle" class="d">No TAXII pull · no live feeds · no blocklist updates · no automated response</text>
+<text x="64" y="625" class="s">Prototype scope: JSON indicators and exact observable matching. Not a production threat-intelligence platform.</text>
+</svg>
