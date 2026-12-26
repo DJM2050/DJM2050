@@ -27,6 +27,10 @@ class DemoPipelineTests(unittest.TestCase):
             self.assertFalse(first["remote_services_contacted"])
             self.assertFalse(first["response_actions_executed"])
             self.assertEqual(len(Path(first["case_drafts"]).read_text().splitlines()), 2)
+            for event_file in first["event_files"]:
+                self.assertIsInstance(__import__("json").loads(Path(event_file).read_text()), dict)
+            groups = __import__("json").loads(Path(first["correlation_groups_file"]).read_text())
+            self.assertEqual(sorted(len(group["events"]) for group in groups), [1, 2])
 
 
 if __name__ == "__main__":
