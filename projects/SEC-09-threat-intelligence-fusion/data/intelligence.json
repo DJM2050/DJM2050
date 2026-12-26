@@ -1,0 +1,16 @@
+{
+  "as_of":"2026-12-26T13:00:00Z",
+  "indicators":[
+    {"indicator_id":"TI-SYN-001","type":"ipv4","value":"198.51.100.88","source":"BARI-Lab-Feed-A","confidence":95,"created":"2026-12-20T00:00:00Z","expires":"2027-01-20T00:00:00Z","labels":["lab-simulation","review"]},
+    {"indicator_id":"TI-SYN-002","type":"domain","value":"EXAMPLE-THREAT.example","source":"BARI-Lab-Feed-B","confidence":82,"created":"2026-12-21T00:00:00Z","expires":"2027-01-10T00:00:00Z","labels":["lab-simulation"]},
+    {"indicator_id":"TI-SYN-003","type":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","source":"BARI-Lab-Feed-A","confidence":40,"created":"2026-12-20T00:00:00Z","expires":"2027-01-02T00:00:00Z","labels":["low-confidence"]},
+    {"indicator_id":"TI-SYN-004","type":"ipv4","value":"203.0.113.77","source":"Expired-Feed","confidence":99,"created":"2026-11-01T00:00:00Z","expires":"2026-12-01T00:00:00Z","labels":["expired"]},
+    {"indicator_id":"TI-SYN-005","type":"domain","value":"revoked.example","source":"Revoked-Feed","confidence":100,"created":"2026-12-01T00:00:00Z","expires":"2027-02-01T00:00:00Z","revoked":true,"labels":["revoked"]}
+  ],
+  "observables":[
+    {"observable_id":"OBS-001","type":"ip","value":"198.51.100.88"},
+    {"observable_id":"OBS-002","type":"domain","value":"example-threat.example"},
+    {"observable_id":"OBS-003","type":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"observable_id":"OBS-004","type":"ipv4","value":"192.0.2.20"}
+  ]
+}
