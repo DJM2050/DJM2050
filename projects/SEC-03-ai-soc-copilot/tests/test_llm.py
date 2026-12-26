@@ -7,6 +7,7 @@ from sec03_copilot.engine import assess, load_incident
 from sec03_copilot.llm import (
     LocalModelError,
     LocalOllamaProvider,
+    _DenyRedirect,
     generate_draft,
     validate_draft,
 )
@@ -70,6 +71,11 @@ def test_model_cannot_add_tool_execution_fields():
 def test_local_endpoint_is_required():
     with pytest.raises(LocalModelError, match="localhost"):
         LocalOllamaProvider("test-model", "https://example.com/api/generate")
+
+
+def test_local_model_adapter_rejects_redirects():
+    handler = _DenyRedirect()
+    assert handler.redirect_request(None, None, 302, 'Found', {}, 'https://example.com') is None
 
 
 def test_only_expected_local_api_path_is_allowed():
