@@ -14,7 +14,7 @@ class CopilotTests(unittest.TestCase):
 
     def test_assessment_is_evidence_grounded(self):
         report = assess(load_incident(self.payload))
-        self.assertEqual(report["priority"], "critical" if False else "high")
+        self.assertEqual(report["priority"], "high")
         self.assertEqual(
             {item["evidence_id"] for item in report["evidence"]},
             {"EV-1001", "EV-1002", "EV-1003"},
