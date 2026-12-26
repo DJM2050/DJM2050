@@ -4,7 +4,7 @@
 
 A local-first, evidence-grounded SOC investigation assistant prototype. It validates incident evidence, produces traceable triage reports and recommends analyst follow-up without executing response actions.
 
-**Status:** v0.1 prototype. Synthetic JSON only. No LLM inference, live SIEM/EDR connector or automated response is implemented.
+**Status:** v0.1 prototype. CI workflow: `.github/workflows/sec03-ai-soc-copilot.yml`. Synthetic JSON only. No LLM inference, live SIEM/EDR connector or automated response is implemented.
 
 ## Capabilities
 
