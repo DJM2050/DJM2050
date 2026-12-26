@@ -1,0 +1,16 @@
+{
+  "as_of":"2026-12-26T14:00:00Z",
+  "technique_catalog":["T1110","T1078","T1059","T1098","T1562"],
+  "evaluations":[
+    {"test_id":"VAL-001","technique_id":"T1110","expected_detection":true,"observed_detection":true,"evidence_event_ids":["SYN-PT-001"]},
+    {"test_id":"VAL-002","technique_id":"T1110","expected_detection":false,"observed_detection":false,"evidence_event_ids":["SYN-PT-006"]},
+    {"test_id":"VAL-003","technique_id":"T1078","expected_detection":true,"observed_detection":false,"evidence_event_ids":["SYN-PT-007"]},
+    {"test_id":"VAL-004","technique_id":"T1059","expected_detection":false,"observed_detection":true,"evidence_event_ids":["SYN-PT-008"]},
+    {"test_id":"VAL-005","technique_id":"T1098","expected_detection":true,"observed_detection":true,"evidence_event_ids":["SYN-PT-009"]}
+  ],
+  "findings":[
+    {"finding_id":"SYN-FIND-001","severity":"critical","status":"resolved","opened_at":"2026-12-26T07:00:00Z","closed_at":"2026-12-26T12:00:00Z"},
+    {"finding_id":"SYN-FIND-002","severity":"high","status":"open","opened_at":"2026-12-23T10:00:00Z"},
+    {"finding_id":"SYN-FIND-003","severity":"medium","status":"open","opened_at":"2026-12-26T11:00:00Z"}
+  ]
+}
