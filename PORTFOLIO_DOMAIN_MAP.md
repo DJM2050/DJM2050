@@ -38,3 +38,8 @@ The **BARI Technologies AI/ML & Agentic Engineering Portfolio** is the single ca
 
 The `ai-native-engineering-portfoliov1.0` repository is actively maintained as a specialist AI-native software engineering portfolio. BARI remains the canonical home for broad AI/ML, RAG, MLOps and enterprise agentic engineering. The 34 AI/ML packages inherited by AI-Native overlap with BARI; only its new Projects 35–39 are distinct specialist capabilities. See the [BARI portfolio governance document](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/PORTFOLIO_GOVERNANCE.md) for the boundary.
 
+
+
+## Red Team / Blue Team / Purple Team ecosystem
+
+The cybersecurity domain maintains a curated upstream project catalogue and integration roadmap in [RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md](docs/RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md). It distinguishes external open-source tools from original BARI engineering projects and maps red-team emulation, blue-team monitoring, purple-team validation, threat intelligence and AI security to SEC-01 through SEC-10. Offensive tooling is restricted to isolated, authorized labs; production response remains human-approved. This is a reference catalogue, not a claim that the upstream tools are deployed or integrated.
