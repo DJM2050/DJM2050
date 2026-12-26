@@ -39,8 +39,11 @@ The current code implements only the **synthetic Wazuh alert → canonical event
 
 - `schemas/security-event-v1.schema.json`: canonical event contract.
 - `security-lab/v2.1/fixtures/wazuh_alert.json`: synthetic, non-sensitive Wazuh-shaped alert.
-- `security-lab/v2.1/adapter/normalize_event.py`: standard-library normalizer.
-- `security-lab/v2.1/tests/test_normalize_event.py`: deterministic unit tests.
+- `security-lab/v2.1/fixtures/zeek_conn.json`: synthetic Zeek connection record.
+- `security-lab/v2.1/fixtures/suricata_eve_alert.json`: synthetic Suricata EVE alert.
+- `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
+- `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
+- `security-lab/v2.1/tests/`: deterministic unit tests for all three source formats.
 - `security-lab/v2.1/README.md`: architecture, deployment boundary and acceptance plan.
 
 ## 4. Local validation
@@ -52,6 +55,8 @@ From the repository root:
 ```bash
 python -m unittest discover -s security-lab/v2.1/tests -v
 python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json
+python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/zeek_conn.json
+python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/suricata_eve_alert.json
 ```
 
 The normalizer writes one canonical JSON object to stdout. Invalid or incomplete source records fail closed with a non-zero exit code.
@@ -94,9 +99,9 @@ Do not attach a Security Onion sniffing interface to a production network for th
 
 - [x] Canonical event schema and synthetic Wazuh fixture committed.
 - [x] Deterministic Wazuh normalizer with unit tests.
-- [ ] Replay a real but sanitized Wazuh alert from an isolated lab.
-- [ ] Add Security Onion Zeek/Suricata fixture and normalizer.
-- [ ] Demonstrate event deduplication and provenance preservation.
+- [x] Synthetic Zeek connection and Suricata EVE alert normalizers with unit tests.
+- [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.
+- [ ] Demonstrate cross-source event deduplication and provenance preservation.
 - [ ] Create a TheHive case in a disposable lab using a least-privilege API identity.
 - [ ] Demonstrate a Shuffle workflow that requires analyst approval and records an audit result.
 - [ ] Complete threat model, version matrix, backup/restore and access-control review.
