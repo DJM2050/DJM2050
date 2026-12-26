@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">SEC-03 AI SOC Copilot architecture</title>
+<desc id="desc">A local-first defensive investigation flow from incident evidence through validation and deterministic triage to cited reports and human analyst review. Response execution remains outside the copilot.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1728"/><stop offset="1" stop-color="#142b46"/></linearGradient>
+  <linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#153e5b"/><stop offset="1" stop-color="#0e2a40"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#54d6df"/></marker>
+  <style>
+    .h{font:700 26px Arial;fill:#f2f7fb}.sub{font:14px Arial;fill:#9eb7ca}.t{font:700 16px Arial;fill:#f2f7fb}.s{font:12px Arial;fill:#c2d3df}.line{stroke:#54d6df;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1200" height="500" rx="22" fill="url(#bg)"/>
+<text x="48" y="55" class="h">SEC-03 · AI SOC COPILOT</text>
+<text x="48" y="82" class="sub">Local-first · Evidence-grounded · Human-governed investigation</text>
+<g transform="translate(38 155)">
+  <rect width="190" height="150" rx="16" fill="url(#node)" stroke="#39718e"/>
+  <text x="95" y="40" text-anchor="middle" class="t">Incident input</text>
+  <text x="95" y="70" text-anchor="middle" class="s">JSON / telemetry</text>
+  <text x="95" y="92" text-anchor="middle" class="s">Synthetic or approved</text>
+  <text x="95" y="114" text-anchor="middle" class="s">Evidence records</text>
+</g>
+<path d="M230 230H270" class="line"/>
+<g transform="translate(275 155)">
+  <rect width="190" height="150" rx="16" fill="url(#node)" stroke="#39718e"/>
+  <text x="95" y="40" text-anchor="middle" class="t">Validation</text>
+  <text x="95" y="70" text-anchor="middle" class="s">Unique evidence IDs</text>
+  <text x="95" y="92" text-anchor="middle" class="s">Timezone / severity</text>
+  <text x="95" y="114" text-anchor="middle" class="s">Input trust boundary</text>
+</g>
+<path d="M467 230H507" class="line"/>
+<g transform="translate(512 155)">
+  <rect width="190" height="150" rx="16" fill="url(#node)" stroke="#39718e"/>
+  <text x="95" y="40" text-anchor="middle" class="t">Triage engine</text>
+  <text x="95" y="70" text-anchor="middle" class="s">Deterministic scoring</text>
+  <text x="95" y="92" text-anchor="middle" class="s">Entity / time context</text>
+  <text x="95" y="114" text-anchor="middle" class="s">No model authority</text>
+</g>
+<path d="M704 230H744" class="line"/>
+<g transform="translate(749 155)">
+  <rect width="190" height="150" rx="16" fill="url(#node)" stroke="#39718e"/>
+  <text x="95" y="40" text-anchor="middle" class="t">Cited report</text>
+  <text x="95" y="70" text-anchor="middle" class="s">Evidence references</text>
+  <text x="95" y="92" text-anchor="middle" class="s">Recommendations</text>
+  <text x="95" y="114" text-anchor="middle" class="s">Heuristic disclaimer</text>
+</g>
+<path d="M941 230H981" class="line"/>
+<g transform="translate(986 155)">
+  <rect width="176" height="150" rx="16" fill="#174c4a" stroke="#50c6a7"/>
+  <text x="88" y="40" text-anchor="middle" class="t">Human analyst</text>
+  <text x="88" y="70" text-anchor="middle" class="s">Review and decide</text>
+  <text x="88" y="92" text-anchor="middle" class="s">Approve separately</text>
+  <text x="88" y="114" text-anchor="middle" class="s">Own response action</text>
+</g>
+<rect x="275" y="370" width="664" height="70" rx="14" fill="#102235" stroke="#c49b55" stroke-dasharray="7 5"/>
+<text x="607" y="398" text-anchor="middle" class="t">Response execution is outside SEC-03</text>
+<text x="607" y="421" text-anchor="middle" class="s">No host isolation · no account disabling · no firewall changes · no autonomous action</text>
+</svg>
