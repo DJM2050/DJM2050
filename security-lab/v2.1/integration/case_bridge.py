@@ -175,6 +175,134 @@ def process(events: list[dict[str, Any]], state_db: Path, output: Path) -> tuple
     return inserted, duplicates
 
 
+
+def build_group_case(group: dict[str, Any]) -> dict[str, Any]:
+    """Create one case draft for a correlated event group, retaining every source."""
+    events = [validate_event(event) for event in group.get("events", [])]
+    if not events:
+        raise ContractError("correlation group must contain at least one event")
+    event_ids = sorted(event["event_id"] for event in events)
+    if len(set(event_ids)) != len(event_ids):
+        raise ContractError("correlation group contains duplicate event IDs")
+    group_id = group.get("correlation_group_id")
+    if not isinstance(group_id, str) or not group_id.startswith("corr-"):
+        raise ContractError("correlation_group_id is invalid")
+
+    severity_rank = {"informational": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
+    highest = max(events, key=lambda item: severity_rank[item["severity"]])
+    products = sorted({str(event["source"]["product"]) for event in events})
+    descriptions = []
+    entities = []
+    tags = ["bari-v2.1", "correlated-event-group", "correlation:" + group_id]
+    for event in events:
+        source = event["source"]
+        attrs = event["attributes"]
+        provenance = event["provenance"]
+        descriptions.append(
+            f"- {event['event_id']} | {event['observed_at']} | "
+            f"{source['product']} | {event['event_type']} | "
+            f"{attrs.get('description', event['event_type'])} | "
+            f"adapter={provenance.get('adapter', 'unknown')}"
+        )
+        entities.extend(event["entities"])
+        tags.append("source:" + str(source["product"]))
+        tags.append("severity:" + str(event["severity"]))
+    for ip in group.get("shared_source_ips", []):
+        tags.append("shared-source-ip:" + str(ip))
+
+    case_key = "bari-" + hashlib.sha256(group_id.encode("utf-8")).hexdigest()[:16]
+    title = (
+        f"[{highest['severity'].upper()}] Correlated activity across "
+        f"{len(events)} source event(s): {', '.join(products)}"
+    )
+    case = {
+        "title": title[:250],
+        "description": (
+            f"Correlation group: {group_id}\n"
+            f"Correlation key: {group.get('correlation_key', 'unknown')}\n"
+            f"Window: {group.get('window_seconds', 0)} seconds\n"
+            f"Source event count: {len(events)}\n"
+            f"Source products: {', '.join(products)}\n\n"
+            "Source evidence (original event IDs and timestamps preserved):\n"
+            + "\n".join(descriptions)
+            + "\n\nThis is a correlation candidate, not a confirmed incident. "
+            "An analyst must validate the source evidence before escalation or action."
+        ),
+        "severity": SEVERITY[highest["severity"]],
+        "tlp": 2,
+        "pap": 2,
+        "status": "New",
+        "tags": sorted(set(tags)),
+        "flag": False,
+        "customFields": {
+            "bari_correlation_group": {"string": group_id},
+            "bari_source_event_ids": {"string": ",".join(event_ids)},
+            "bari_source_products": {"string": ",".join(products)},
+        },
+    }
+    return {
+        "case_key": case_key,
+        "correlation_group_id": group_id,
+        "source_event_ids": event_ids,
+        "thehive_case_payload": case,
+        "observables": observable_list(entities),
+        "approval_required": True,
+        "response_actions_enabled": False,
+    }
+
+
+def process_groups(groups: list[dict[str, Any]], state_db: Path, output: Path) -> tuple[int, int]:
+    """Persist correlated cases atomically and deduplicate by every source event."""
+    state_db.parent.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    created = 0
+    duplicates = 0
+    with sqlite3.connect(state_db) as db, output.open("a", encoding="utf-8") as out:
+        db.execute("""CREATE TABLE IF NOT EXISTS processed_events (
+            event_id TEXT PRIMARY KEY,
+            fingerprint TEXT NOT NULL,
+            case_key TEXT NOT NULL,
+            processed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )""")
+        for group in groups:
+            draft = build_group_case(group)
+            events = [validate_event(event) for event in group["events"]]
+            expected = {
+                event["event_id"]: hashlib.sha256(
+                    json.dumps(event, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                ).hexdigest()
+                for event in events
+            }
+            ids = list(expected)
+            placeholders = ",".join("?" for _ in ids)
+            rows = db.execute(
+                f"SELECT event_id, fingerprint, case_key FROM processed_events WHERE event_id IN ({placeholders})",
+                ids,
+            ).fetchall()
+            if rows:
+                existing = {row[0]: (row[1], row[2]) for row in rows}
+                if (
+                    len(existing) == len(expected)
+                    and all(existing[event_id] == (fingerprint, draft["case_key"])
+                            for event_id, fingerprint in expected.items())
+                ):
+                    duplicates += 1
+                    continue
+                raise ContractError(
+                    "correlation replay conflict: source events are already assigned "
+                    "to another case or arrived with changed content"
+                )
+            db.executemany(
+                "INSERT INTO processed_events(event_id, fingerprint, case_key) VALUES (?, ?, ?)",
+                [(event_id, fingerprint, draft["case_key"])
+                 for event_id, fingerprint in expected.items()],
+            )
+            out.write(json.dumps(draft, sort_keys=True) + "\\n")
+            created += 1
+        db.commit()
+    return created, duplicates
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("events", nargs="+", type=Path, help="canonical security-event JSON files")
