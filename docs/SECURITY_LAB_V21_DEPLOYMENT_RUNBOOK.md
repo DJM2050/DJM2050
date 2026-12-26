@@ -17,7 +17,7 @@ Documentation checked on 2026-12-26 points to these current documentation tracks
 | TheHive | 6.x documentation | Use Public API v1; API v0 is deprecated in TheHive 5.4+ |
 | Shuffle | Current workflow documentation | Confirm self-hosted edition/version, User Input behavior and app permissions |
 
-This is a documentation baseline, not a validated compatibility matrix. Do not pin or install these versions as a presumed compatible bundle. Record exact patch versions, image digests and API behavior after compatibility testing. The TheHive case API reference documents POST /api/v1/case; its observable API is POST /api/v1/case/{caseId}/observable. Shuffle documents a User Input node that pauses execution for human approval/denial. Map the JSON workflow contract to the actual node types and verify timeout semantics in the selected release.
+This is a documentation baseline, not a validated compatibility matrix. Do not pin or install these versions as a presumed compatible bundle. Record exact patch versions, image digests and API behavior after compatibility testing. TheHive documents POST /api/v1/alert for alert intake, POST /api/v1/case for analyst-promoted cases, and POST /api/v1/case/{caseId}/observable for case observables. Prefer the alert-first path: ingest a detection as an alert, let an analyst validate it, then promote it to a case. Use API v1; TheHive 5.6 documentation says API v0 is deprecated. Shuffle documents a User Input node that pauses execution for human approval/denial. Map the JSON workflow contract to the actual node types and verify timeout semantics in the selected release.
 
 ## 3. Resource sizing gate
 
@@ -81,7 +81,7 @@ Do not use floating `latest` container tags. Record exact versions and image dig
 - Wazuh owns endpoint alerts and host-level source context.
 - Security Onion owns network sensor telemetry and hunting context.
 - The canonical adapter preserves source event IDs, timestamps, product identity and mapping version.
-- TheHive owns incident case lifecycle and analyst decisions.
+- TheHive owns alert triage, incident case lifecycle and analyst decisions. Detection events should enter as alerts; case creation/promotion follows analyst review.
 - Shuffle owns approved workflow orchestration; it does not become a second case system.
 - The append-only audit record captures who approved what, under which workflow version, and with which evidence references.
 
