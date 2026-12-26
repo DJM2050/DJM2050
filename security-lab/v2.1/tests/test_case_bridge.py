@@ -25,6 +25,9 @@ class CaseBridgeTests(unittest.TestCase):
         draft = module.build_case(self.wazuh)
         payload = draft["thehive_case_payload"]
         self.assertEqual(payload["severity"], 3)
+        self.assertNotIn("customFields", payload)
+        self.assertNotIn("status", payload)
+        self.assertTrue(all(item["tlp"] == 2 for item in draft["observables"]))
         self.assertIn("Source event ID:", payload["description"])
         self.assertTrue(draft["approval_required"])
         self.assertFalse(draft["response_actions_enabled"])
