@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">SEC-01 AI-native XDR reference architecture</title>
+<desc id="desc">A six-stage defensive pipeline from telemetry sources through normalization, deterministic detection, incident correlation and an integrity-protected evidence ledger, with analyst review and policy controls.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081827"/><stop offset="1" stop-color="#102B40"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E7490"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67E8F9"/></marker>
+  <style>
+    .h{font:700 25px Arial,sans-serif;fill:#F8FAFC}.sub{font:14px Arial,sans-serif;fill:#AFC5D5}
+    .box{fill:#12334A;stroke:#24718A;stroke-width:1.5;rx:13}.label{font:700 16px Arial,sans-serif;fill:#E6F7FF}.small{font:12px Arial,sans-serif;fill:#B7D1DF}
+    .line{stroke:#67E8F9;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1200" height="560" rx="20" fill="url(#bg)"/>
+<text x="48" y="54" class="h">SEC-01 | AI-Native XDR &amp; Threat Detection</text>
+<text x="48" y="80" class="sub">Evidence-first pipeline · deterministic detections · correlated incidents · tamper-evident records</text>
+<g transform="translate(48 130)">
+  <rect class="box" width="180" height="112"/>
+  <text x="90" y="30" text-anchor="middle" class="label">Telemetry sources</text>
+  <text x="90" y="57" text-anchor="middle" class="small">Identity · Endpoint</text>
+  <text x="90" y="77" text-anchor="middle" class="small">Network · Cloud · Data</text>
+  <text x="90" y="97" text-anchor="middle" class="small">Applications · Agents</text>
+</g>
+<path class="line" d="M230 186H268"/>
+<g transform="translate(276 130)">
+  <rect class="box" width="180" height="112"/>
+  <text x="90" y="32" text-anchor="middle" class="label">Normalize</text>
+  <text x="90" y="59" text-anchor="middle" class="small">Versioned event contract</text>
+  <text x="90" y="79" text-anchor="middle" class="small">UTC timestamps</text>
+  <text x="90" y="99" text-anchor="middle" class="small">Source provenance</text>
+</g>
+<path class="line" d="M458 186H496"/>
+<g transform="translate(504 130)">
+  <rect class="box" width="180" height="112"/>
+  <text x="90" y="32" text-anchor="middle" class="label">Detect</text>
+  <text x="90" y="59" text-anchor="middle" class="small">Behavioral rules</text>
+  <text x="90" y="79" text-anchor="middle" class="small">Explainable findings</text>
+  <text x="90" y="99" text-anchor="middle" class="small">Evidence event IDs</text>
+</g>
+<path class="line" d="M686 186H724"/>
+<g transform="translate(732 130)">
+  <rect class="box" width="180" height="112"/>
+  <text x="90" y="32" text-anchor="middle" class="label">Correlate</text>
+  <text x="90" y="59" text-anchor="middle" class="small">Actor and asset context</text>
+  <text x="90" y="79" text-anchor="middle" class="small">Time-window grouping</text>
+  <text x="90" y="99" text-anchor="middle" class="small">Incident candidates</text>
+</g>
+<path class="line" d="M914 186H952"/>
+<g transform="translate(960 130)">
+  <rect class="box" width="180" height="112"/>
+  <text x="90" y="32" text-anchor="middle" class="label">Preserve</text>
+  <text x="90" y="59" text-anchor="middle" class="small">Hash-chained ledger</text>
+  <text x="90" y="79" text-anchor="middle" class="small">Integrity verification</text>
+  <text x="90" y="99" text-anchor="middle" class="small">Forensic evidence</text>
+</g>
+<path d="M1050 250V315H600V355" stroke="#67E8F9" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<g transform="translate(350 365)">
+  <rect width="500" height="112" rx="15" fill="#183B35" stroke="#34D399" stroke-width="1.5"/>
+  <text x="250" y="34" text-anchor="middle" class="label">Analyst review &amp; independent policy controls</text>
+  <text x="250" y="62" text-anchor="middle" class="small">Validate evidence · approve disposition · authorize sensitive actions</text>
+  <text x="250" y="86" text-anchor="middle" class="small">No autonomous containment in this prototype</text>
+</g>
+<text x="48" y="525" class="sub">Prototype boundary: synthetic data, local execution, deterministic rules. Production integrations and response controls are future work.</text>
+</svg>
