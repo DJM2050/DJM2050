@@ -51,7 +51,7 @@ BARI's solution portfolio spans AI and agentic systems, telecom engineering, cyb
 
 ## Cybersecurity Engineering
 
-A distinct security engineering domain covering enterprise defence architecture, Zero Trust, identity, endpoint and cloud security, detection engineering, AI security, incident response governance and cyber resilience. The current published scope is a reference architecture and capability roadmap—not a claim of a deployed SOC/XDR service.
+A distinct security engineering domain covering enterprise defence architecture, Zero Trust, identity, endpoint and cloud security, detection engineering, AI security, incident response governance and cyber resilience. The first runnable project, SEC-01, implements a synthetic-data XDR detection pipeline with explainable rules, incident correlation and a hash-chained evidence ledger. This is a prototype—not a claim of a deployed SOC/XDR service.
 
 <p align="center"><img src="assets/showcase/cybersecurity-engineering-showcase.svg" alt="BARI cybersecurity architecture showing digital estate telemetry, detection and investigation, governed response, and cross-cutting security controls" width="100%"/></p>
 
@@ -60,6 +60,8 @@ A distinct security engineering domain covering enterprise defence architecture,
   <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/assets/brand/bari-cybersecurity-reference-architecture.svg"><img src="https://img.shields.io/badge/VIEW-Security%20Reference%20Architecture-263B5A?style=for-the-badge" alt="View BARI cybersecurity reference architecture"></a>
   <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20Engineering%20Portfolio-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI engineering portfolio"></a>
 </p>
+
+**Personal engineering project:** [SEC-01 — AI-Native XDR & Threat Detection](projects/SEC-01-ai-native-xdr-threat-detection/) — event normalization, deterministic behavioral detections, time-window incident correlation, evidence integrity and automated CI validation. The broader cybersecurity project roadmap is maintained separately from the telecom and general AI/ML portfolios.
 
 ## Enterprise Infrastructure, Cloud & Network Engineering
 
