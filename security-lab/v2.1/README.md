@@ -1,7 +1,7 @@
 # BARI Cybersecurity Integration Lab — v2.1
 
 **Baseline:** Wazuh + Security Onion + Shuffle + TheHive  
-**Maturity:** reproducible design + synthetic Wazuh event adapter prototype. Not a deployed SOC.
+**Maturity:** synthetic endpoint/network adapters, deterministic TheHive case-draft bridge, durable local deduplication and approval-gated Shuffle workflow contract. Not a deployed SOC.
 
 ## 1. Integration decision
 
@@ -33,7 +33,7 @@ flowchart LR
   S -. approved status only .-> AUD[Audit record]
 ```
 
-The current code implements only the **synthetic Wazuh alert → canonical event** slice. Security Onion ingestion, TheHive case creation and Shuffle execution are documented integration targets, not implemented connectors. The adapter performs no network calls and cannot execute response actions.
+The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL drafts; it does not call TheHive. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live connector or response action is enabled.
 
 ## 3. Repository contents
 
@@ -43,7 +43,9 @@ The current code implements only the **synthetic Wazuh alert → canonical event
 - `security-lab/v2.1/fixtures/suricata_eve_alert.json`: synthetic Suricata EVE alert.
 - `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
-- `security-lab/v2.1/tests/`: deterministic unit tests for all three source formats.
+- `security-lab/v2.1/integration/case_bridge.py`: offline TheHive-compatible case draft mapper with SQLite idempotency and event-ID collision detection.
+- `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
+- `security-lab/v2.1/tests/`: deterministic adapter, case-bridge, deduplication and workflow-contract tests.
 - `security-lab/v2.1/README.md`: architecture, deployment boundary and acceptance plan.
 
 ## 4. Local validation
@@ -57,9 +59,11 @@ python -m unittest discover -s security-lab/v2.1/tests -v
 python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json
 python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/zeek_conn.json
 python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/suricata_eve_alert.json
+python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/wazuh-event.json
+python security-lab/v2.1/integration/case_bridge.py /tmp/wazuh-event.json
 ```
 
-The normalizer writes one canonical JSON object to stdout. Invalid or incomplete source records fail closed with a non-zero exit code.
+Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled.
 
 ## 5. Lab topology and network boundaries
 
@@ -76,12 +80,12 @@ Do not attach a Security Onion sniffing interface to a production network for th
 
 ## 6. Integration sequence
 
-1. **Contract and replay (implemented prototype):** validate synthetic Wazuh alerts against the canonical event envelope.
+1. **Contract and replay (implemented prototype):** validate synthetic Wazuh, Zeek and Suricata alerts against the canonical event envelope.
 2. **Wazuh lab source:** deploy Wazuh using the official version-matched deployment instructions; export a sanitized test alert.
 3. **Security Onion source:** deploy the supported Security Onion VM and generate benign traffic in the isolated test segment; export a sanitized Zeek/Suricata event.
 4. **Adapter conformance:** map both source types without losing event IDs, timestamps, source identity or provenance.
-5. **TheHive case mapping:** create cases only from deterministic, policy-qualified findings; preserve original event references and deduplicate by stable source IDs.
-6. **Shuffle workflow:** trigger only on approved case states; use a dedicated least-privilege service identity and explicit analyst approval for every containment or modification action.
+5. **TheHive case mapping (offline draft implemented):** generate TheHive-compatible case payloads, observables and provenance; SQLite deduplication prevents duplicate drafts and detects event-ID collisions. Live API submission remains gated.
+6. **Shuffle workflow contract (implemented):** validate case state, require analyst approval, deny by default and persist audit evidence. The contract is not yet deployed into a Shuffle instance.
 7. **Evidence and assurance:** record connector version, source fixture hash, mapping version, case ID, analyst decision and workflow outcome. Replay the same fixtures to prove idempotency.
 
 ## 7. Security and operational controls
@@ -101,9 +105,12 @@ Do not attach a Security Onion sniffing interface to a production network for th
 - [x] Deterministic Wazuh normalizer with unit tests.
 - [x] Synthetic Zeek connection and Suricata EVE alert normalizers with unit tests.
 - [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.
-- [ ] Demonstrate cross-source event deduplication and provenance preservation.
+- [x] Demonstrate same-source event idempotency, collision rejection and provenance preservation in local case-draft generation.
+- [ ] Demonstrate cross-source correlation/deduplication with a documented correlation key.
+- [x] Generate TheHive-compatible case payloads and observable drafts offline.
 - [ ] Create a TheHive case in a disposable lab using a least-privilege API identity.
-- [ ] Demonstrate a Shuffle workflow that requires analyst approval and records an audit result.
+- [x] Define and test a Shuffle approval-gate workflow contract with default-deny response actions.
+- [ ] Import and execute the workflow in a disposable Shuffle instance and verify audit persistence.
 - [ ] Complete threat model, version matrix, backup/restore and access-control review.
 
 **Release statement:** v2.1 is an integration engineering prototype. A passing unit test does not establish that the four upstream platforms are installed, connected, secure or production-ready.
