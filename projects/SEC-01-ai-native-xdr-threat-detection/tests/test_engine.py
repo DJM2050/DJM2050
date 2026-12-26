@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import tempfile
+from dataclasses import replace
+from datetime import timedelta
 import unittest
 from pathlib import Path
 
@@ -29,6 +31,19 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual(1, len(incidents))
         self.assertEqual("svc-web-portal", incidents[0]["actor"])
         self.assertEqual(3, incidents[0]["finding_count"])
+
+    def test_correlation_splits_findings_outside_time_window(self) -> None:
+        events = load_jsonl(SAMPLE.read_text(encoding="utf-8"))
+        findings = detect(events)
+        distant = replace(
+            findings[-1],
+            event_timestamps=tuple(
+                (events[-1].timestamp + timedelta(hours=2)).isoformat()
+                for _ in findings[-1].event_timestamps
+            ),
+        )
+        incidents = correlate([findings[0], distant], window_minutes=30)
+        self.assertEqual(2, len(incidents))
 
     def test_timezone_is_required(self) -> None:
         raw = {
