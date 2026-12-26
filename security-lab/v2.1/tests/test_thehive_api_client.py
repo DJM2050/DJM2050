@@ -57,6 +57,11 @@ class TheHiveClientTests(unittest.TestCase):
     def test_case_promotion_requires_analyst_approval(self):
         with self.assertRaises(PermissionError):
             self.client.promote_alert_to_case("~alert-1", self.case)
+        with self.assertRaises(PermissionError):
+            self.client.promote_alert_to_case(
+                "~alert-1", self.case, analyst_approved="yes",
+                analyst_id="analyst-007", approval_reason="not a boolean approval"
+            )
 
     @patch.object(module, "urlopen")
     def test_approved_promotion_records_analyst_and_reason(self, mocked):
