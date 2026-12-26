@@ -61,7 +61,7 @@ A distinct security engineering domain covering enterprise defence architecture,
   <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/EXPLORE-BARI%20Engineering%20Portfolio-0B6E99?style=for-the-badge&logo=github&logoColor=white" alt="Explore BARI engineering portfolio"></a>
 </p>
 
-**Personal engineering project:** [SEC-01 — AI-Native XDR & Threat Detection](projects/SEC-01-ai-native-xdr-threat-detection/) — event normalization, deterministic behavioral detections, time-window incident correlation, evidence integrity and automated CI validation. The broader cybersecurity project roadmap is maintained separately from the telecom and general AI/ML portfolios.
+**Personal engineering projects:** [SEC-01 — AI-Native XDR & Threat Detection](projects/SEC-01-ai-native-xdr-threat-detection/) — event normalization, deterministic behavioral detections, time-window incident correlation and evidence integrity; and [SEC-02 — Entity Graph & Attack-Path Analytics](projects/SEC-02-entity-graph-attack-path-analytics/) — directed entity relationships, bounded path discovery and explainable risk prioritization. Both use synthetic data and automated CI validation. The broader cybersecurity roadmap is maintained separately from the telecom and general AI/ML portfolios.
 
 ## Enterprise Infrastructure, Cloud & Network Engineering
 
