@@ -93,7 +93,7 @@ class TheHiveClient:
         analyst_id: str = "",
         approval_reason: str = "",
     ) -> dict[str, Any]:
-        if not analyst_approved:
+        if analyst_approved is not True:
             raise PermissionError("case promotion requires explicit analyst approval")
         if not analyst_id.strip() or not approval_reason.strip():
             raise ValueError("analyst_id and approval_reason are required for attributable approval")
