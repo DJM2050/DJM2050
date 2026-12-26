@@ -1,0 +1,27 @@
+[
+  {
+    "event_id":"SYN-K8S-001","timestamp":"2026-12-26T11:00:00Z","source":"kubernetes_audit",
+    "kind":"pod","action":"create","identity":"system:serviceaccount:apps:deployer","resource":"pods",
+    "attributes":{"privileged":true,"namespace":"apps"}
+  },
+  {
+    "event_id":"SYN-K8S-002","timestamp":"2026-12-26T11:02:00Z","source":"kubernetes_audit",
+    "kind":"role_binding","action":"create","identity":"test.admin","resource":"clusterrolebinding",
+    "attributes":{"role":"cluster-admin","subject":"test-user"}
+  },
+  {
+    "event_id":"SYN-K8S-003","timestamp":"2026-12-26T11:03:00Z","source":"kubernetes_audit",
+    "kind":"api_request","action":"list","identity":"system:anonymous","resource":"pods",
+    "attributes":{"namespace":"default"}
+  },
+  {
+    "event_id":"SYN-CLOUD-001","timestamp":"2026-12-26T11:05:00Z","source":"cloud_audit",
+    "kind":"storage_bucket","action":"update_policy","identity":"test-cloud-admin","resource":"demo-bucket",
+    "attributes":{"public_access":true}
+  },
+  {
+    "event_id":"SYN-CLOUD-002","timestamp":"2026-12-26T11:07:00Z","source":"cloud_audit",
+    "kind":"storage_bucket","action":"read","identity":"application-role","resource":"private-demo-bucket",
+    "attributes":{"public_access":false}
+  }
+]
