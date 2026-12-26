@@ -61,7 +61,7 @@ def run_pipeline(fixtures_dir: Path, output_dir: Path) -> dict[str, Any]:
 
     groups = correlator.correlate(events, window_seconds=300)
     groups_path = output_dir / "correlation-groups.json"
-    groups_path.write_text(json.dumps(groups, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    groups_path.write_text(json.dumps(groups, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     state_db = output_dir / "state" / "case-bridge.sqlite3"
     case_output = output_dir / "thehive-case-drafts.jsonl"
     created, duplicates = bridge.process_groups(groups, state_db, case_output)
