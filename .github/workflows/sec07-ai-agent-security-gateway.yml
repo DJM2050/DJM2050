@@ -1,0 +1,35 @@
+name: SEC-07 AI Agent Security Gateway CI
+
+on:
+  push:
+    paths:
+      - "projects/SEC-07-ai-agent-security-gateway/**"
+      - ".github/workflows/sec07-ai-agent-security-gateway.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-07-ai-agent-security-gateway/**"
+      - ".github/workflows/sec07-ai-agent-security-gateway.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/SEC-07-ai-agent-security-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/SEC-07-ai-agent-security-gateway/pyproject.toml
+      - name: Install package and test runner
+        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Assert execution remains disabled
+        run: python -c "import sys; sys.path.insert(0,'src'); from sec07_gateway.policy import authorize; r=authorize({'principal':'analyst','tool_name':'isolate_endpoint','arguments':{'endpoint_id':'SYN-1'}}); assert not r['execution_enabled'] and not r['tool_invoked'] and r['decision']=='deny_and_escalate'; print(r['decision'])"
