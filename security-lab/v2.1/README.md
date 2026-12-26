@@ -44,6 +44,7 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
 - `security-lab/v2.1/integration/case_bridge.py`: offline TheHive-compatible case draft mapper with SQLite idempotency and event-ID collision detection.
+- `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through the local case-draft pipeline.
 - `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
 - `security-lab/v2.1/tests/`: deterministic adapter, case-bridge, deduplication and workflow-contract tests.
 - `security-lab/v2.1/README.md`: architecture, deployment boundary and acceptance plan.
@@ -61,9 +62,10 @@ python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fi
 python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/suricata_eve_alert.json
 python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/wazuh-event.json
 python security-lab/v2.1/integration/case_bridge.py /tmp/wazuh-event.json
+python security-lab/v2.1/integration/run_demo.py --output-dir /tmp/bari-v21-demo
 ```
 
-Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled.
+Each normalizer writes one canonical JSON object to stdout. The case bridge writes local drafts to `.security-lab/out/thehive-case-drafts.jsonl` and tracks processed event IDs in `.security-lab/state/case-bridge.sqlite3`. Replaying the same event is skipped; reusing an event ID with changed content fails closed. Use `--state-db` and `--output` to select alternate local paths. No remote submission option is enabled. The full demo creates three case drafts on first execution; subsequent executions skip all three as duplicates.
 
 ## 5. Lab topology and network boundaries
 
@@ -111,6 +113,7 @@ Do not attach a Security Onion sniffing interface to a production network for th
 - [ ] Create a TheHive case in a disposable lab using a least-privilege API identity.
 - [x] Define and test a Shuffle approval-gate workflow contract with default-deny response actions.
 - [ ] Import and execute the workflow in a disposable Shuffle instance and verify audit persistence.
-- [ ] Complete threat model, version matrix, backup/restore and access-control review.
+- [x] Document the threat model, abuse cases and deployment/operations runbook.
+- [ ] Freeze the exact platform version matrix, test backup/restore and complete access-control review.
 
 **Release statement:** v2.1 is an integration engineering prototype. A passing unit test does not establish that the four upstream platforms are installed, connected, secure or production-ready.
