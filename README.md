@@ -25,7 +25,7 @@ A distinct security engineering domain covering enterprise defence architecture,
 
 **SEC-03 — AI SOC Copilot:** A local-first, evidence-grounded analyst-assist prototype with validated incident intake, transparent heuristic triage, citation-validated optional local-model drafts and human-approved recommendations. Hosted inference, live SIEM integration and response execution are not included.
 
-[Explore SEC-03](projects/SEC-03-ai-soc-copilot/) · [Explore SEC-04—SEC-10 and the full project roadmap](docs/CYBERSECURITY_ENGINEERING_ROADMAP.md) · [View end-to-end cybersecurity platform HLD/LLD](docs/CYBERSECURITY_REFERENCE_ARCHITECTURE.md).
+[Explore SEC-03](projects/SEC-03-ai-soc-copilot/) · [Explore SEC-04—SEC-10 and the full project roadmap](docs/CYBERSECURITY_ENGINEERING_ROADMAP.md) · [View end-to-end cybersecurity platform HLD/LLD](docs/CYBERSECURITY_REFERENCE_ARCHITECTURE.md) · [Review SIEM/SOAR/XDR/EDR/IDS/Pentest tool matrix](docs/SECURITY_TOOL_COVERAGE_MATRIX.md).
 
 ## Enterprise Infrastructure, Cloud & Network Engineering
 
