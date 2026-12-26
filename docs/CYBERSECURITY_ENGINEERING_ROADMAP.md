@@ -8,7 +8,7 @@ See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MAT
 
 ## v2.1 unified SOC integration lab
 
-The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffle**. The current CI-validated local path normalizes synthetic Wazuh, Zeek and Suricata events into `security-event/v1`, correlates network events by source IP and time window, generates grouped TheHive-compatible case drafts, and tests a default-deny Shuffle approval workflow contract. The case bridge uses SQLite for idempotency, preserves every source event ID and rejects event reassignment or changed-content collisions.
+The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffle**. The current CI-validated local path normalizes synthetic Wazuh, Zeek and Suricata events into `security-event/v1`, correlates network events by source IP and time window, generates TheHive alert-ingestion and analyst-promotion case payload drafts, and tests a default-deny Shuffle approval workflow contract. The case bridge uses SQLite for idempotency, preserves every source event ID and rejects event reassignment or changed-content collisions.
 
 - [Run the complete offline demo](../security-lab/v2.1/README.md)
 - [Source-IP/time-window correlator](../security-lab/v2.1/integration/correlate_events.py)
