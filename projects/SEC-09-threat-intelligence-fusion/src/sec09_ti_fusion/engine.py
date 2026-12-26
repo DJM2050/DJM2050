@@ -51,6 +51,12 @@ def normalize_value(kind: str, value: Any) -> str:
     raise IntelligenceError(f"Unsupported indicator type: {kind}")
 
 
+def _canonical_type(kind: str, normalized_value: str) -> str:
+    if kind in {"ip", "ipv4", "ipv6"}:
+        return "ipv6" if ":" in normalized_value else "ipv4"
+    return kind
+
+
 def fuse(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise IntelligenceError("Input must be an object")
@@ -91,7 +97,7 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
         normalized = normalize_value(indicator["type"], indicator["value"])
         active.append({
             "indicator_id": indicator_id,
-            "type": indicator["type"],
+            "type": _canonical_type(indicator["type"], normalized),
             "value": normalized,
             "source": indicator["source"],
             "confidence": confidence,
@@ -126,8 +132,9 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(observable, dict) or "type" not in observable or "value" not in observable:
             raise IntelligenceError(f"Observable {index} must contain type and value")
         normalized = normalize_value(observable["type"], observable["value"])
+        observable_type = _canonical_type(observable["type"], normalized)
         for item in fused:
-            if item["type"] == observable["type"] and item["value"] == normalized:
+            if item["type"] == observable_type and item["value"] == normalized:
                 matches.append({
                     "observable_id": observable.get("observable_id", f"observable-{index + 1}"),
                     "type": item["type"],
