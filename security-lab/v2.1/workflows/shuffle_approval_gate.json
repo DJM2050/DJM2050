@@ -3,7 +3,9 @@
   "workflow_name": "BARI - Analyst Approved Case Triage",
   "maturity": "workflow specification; not an imported or executed Shuffle workflow",
   "trigger": {
-    "type": "thehive_case_state",
+    "type": "webhook",
+    "platform_binding": "Shuffle Webhook trigger receiving authenticated TheHive case events",
+    "authentication": "required_header_secret_reference",
     "accepted_states": ["New", "InProgress"],
     "required_tags": ["bari-v2.1"]
   },
@@ -24,6 +26,7 @@
     {
       "id": "analyst_approval",
       "type": "human_approval",
+      "platform_binding": "Shuffle User Input node configured for analyst approve/deny",
       "required": true,
       "approval_record_fields": ["analyst_id", "decision", "reason", "approved_at", "case_id", "workflow_version"],
       "timeout_behavior": "deny"
