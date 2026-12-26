@@ -134,7 +134,7 @@ def main(argv: list[str]) -> int:
     try:
         with Path(argv[1]).open(encoding="utf-8") as handle:
             event = normalize(json.load(handle))
-    except (OSError, json.JSONDecodeError, InputError, OverflowError, OSError) as exc:
+    except (OSError, json.JSONDecodeError, InputError, OverflowError) as exc:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 1
     print(json.dumps(event, indent=2, sort_keys=True))
