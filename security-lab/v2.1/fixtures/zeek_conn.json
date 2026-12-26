@@ -1,0 +1,14 @@
+{
+  "ts": 1798286400.0,
+  "uid": "C-labZeek001",
+  "id.orig_h": "192.0.2.21",
+  "id.orig_p": 51514,
+  "id.resp_h": "198.51.100.80",
+  "id.resp_p": 443,
+  "proto": "tcp",
+  "service": "ssl",
+  "duration": 1.25,
+  "orig_bytes": 512,
+  "resp_bytes": 2048,
+  "conn_state": "SF"
+}
