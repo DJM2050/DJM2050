@@ -1,7 +1,7 @@
 # BARI Cybersecurity Integration Lab — v2.1
 
 **Baseline:** Wazuh + Security Onion + Shuffle + TheHive  
-**Maturity:** synthetic endpoint/network adapters, deterministic TheHive case-draft bridge, durable local deduplication and approval-gated Shuffle workflow contract. Not a deployed SOC.
+**Maturity:** synthetic endpoint/network adapters, bounded event correlation, TheHive alert/case payload drafts, an opt-in HTTPS API client with analyst-gated promotion, durable deduplication and a hash-chained local audit ledger. Not a deployed SOC.
 
 ## 1. Integration decision
 
@@ -26,11 +26,12 @@ flowchart LR
   SO --> N
   N --> C[Canonical security-event/v1]
   C --> D[Detection and enrichment]
-  D --> H[TheHive case]
-  H --> A[Analyst approval]
-  A --> S[Shuffle playbook]
-  S --> H
-  S -. approved status only .-> AUD[Audit record]
+  D --> H[TheHive alert]
+  H --> A[Analyst validation and case promotion]
+  A --> C[TheHive case]
+  C --> S[Shuffle webhook]
+  S --> U[User Input approval]
+  U --> AUD[Audit ledger / remote sink]
 ```
 
 The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL alert/case payload drafts. The opt-in API client can submit an alert over HTTPS and promote it only when an analyst approval flag, identity and reason are explicitly supplied; its CI tests use mocked HTTP and do not contact a TheHive server. The intended live sequence is alert ingestion, analyst review, case promotion, then case-state-triggered Shuffle workflow. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live Wazuh/Security Onion connector or response action is enabled. The local audit chain is tamper-evident, not immutable against a privileged full-file rewrite; production requires a remote append-only sink.
@@ -47,7 +48,6 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped alert/case payload mapper with SQLite idempotency and event-ID collision detection.
 - `security-lab/v2.1/integration/thehive_api_client.py`: opt-in TheHive Public API v1 client with HTTPS enforcement and explicit analyst approval for alert-to-case promotion.
 - `security-lab/v2.1/integration/audit_ledger.py`: local hash-chained analyst-decision ledger with verification and tamper detection.
-- `security-lab/v2.1/integration/correlate_events.py`: deterministic source-IP/time-window correlation with preserved source event IDs.
 - `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through correlation and case generation.
 - `security-lab/v2.1/integration/preflight.py`: read-only Linux host check against the documented Security Onion Standalone + Wazuh component floor.
 - `security-lab/v2.1/workflows/shuffle_approval_gate.json`: approval-gated workflow contract with an empty response-action allowlist.
@@ -69,6 +69,7 @@ python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/w
 python security-lab/v2.1/integration/case_bridge.py /tmp/wazuh-event.json
 python security-lab/v2.1/integration/run_demo.py --output-dir /tmp/bari-v21-demo
 python security-lab/v2.1/integration/preflight.py --path /path/to/lab-storage
+python security-lab/v2.1/integration/audit_ledger.py verify --ledger /path/to/audit.jsonl
 # Expected first run: 3 source events, 2 correlation groups, 2 case drafts.
 # Expected second run: 0 new drafts; both existing groups are skipped.
 ```
