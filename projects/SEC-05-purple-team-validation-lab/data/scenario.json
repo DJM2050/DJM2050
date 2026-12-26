@@ -1,0 +1,17 @@
+{
+  "scenario_id": "SYN-PURPLE-001",
+  "name": "Synthetic password-spray detection validation",
+  "scope": "disposable_synthetic_lab",
+  "execution_mode": "synthetic_event_generation",
+  "steps": [
+    {"event_id":"SYN-PT-001","technique_id":"T1110","event_type":"auth_failure","timestamp":"2026-12-26T10:00:00Z","attributes":{"account":"test.user","source":"198.51.100.42"}},
+    {"event_id":"SYN-PT-002","technique_id":"T1110","event_type":"auth_failure","timestamp":"2026-12-26T10:00:05Z","attributes":{"account":"test.user","source":"198.51.100.42"}},
+    {"event_id":"SYN-PT-003","technique_id":"T1110","event_type":"auth_failure","timestamp":"2026-12-26T10:00:10Z","attributes":{"account":"test.user","source":"198.51.100.42"}},
+    {"event_id":"SYN-PT-004","technique_id":"T1110","event_type":"auth_failure","timestamp":"2026-12-26T10:00:15Z","attributes":{"account":"test.user","source":"198.51.100.42"}},
+    {"event_id":"SYN-PT-005","technique_id":"T1110","event_type":"auth_success","timestamp":"2026-12-26T10:00:20Z","attributes":{"account":"test.user","source":"198.51.100.42"}}
+  ],
+  "assertions": [
+    {"rule_id":"PT-RULE-001","expected_detection":true},
+    {"rule_id":"PT-RULE-002","expected_detection":false}
+  ]
+}
