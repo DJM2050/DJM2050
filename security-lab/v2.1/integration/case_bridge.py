@@ -159,8 +159,16 @@ def process(events: list[dict[str, Any]], state_db: Path, output: Path) -> tuple
                     (event["event_id"], fingerprint, draft["case_key"]),
                 )
             except sqlite3.IntegrityError:
-                duplicates += 1
-                continue
+                existing = db.execute(
+                    "SELECT fingerprint FROM processed_events WHERE event_id = ?",
+                    (event["event_id"],),
+                ).fetchone()
+                if existing and existing[0] == fingerprint:
+                    duplicates += 1
+                    continue
+                raise ContractError(
+                    "event_id collision: the same source event ID arrived with different content"
+                )
             out.write(json.dumps(draft, sort_keys=True) + "\n")
             inserted += 1
         db.commit()
