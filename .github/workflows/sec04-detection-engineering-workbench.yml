@@ -1,0 +1,37 @@
+name: SEC-04 Detection Engineering Workbench CI
+
+on:
+  push:
+    paths:
+      - "projects/SEC-04-detection-engineering-workbench/**"
+      - ".github/workflows/sec04-detection-engineering-workbench.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-04-detection-engineering-workbench/**"
+      - ".github/workflows/sec04-detection-engineering-workbench.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/SEC-04-detection-engineering-workbench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/SEC-04-detection-engineering-workbench/pyproject.toml
+      - name: Install package
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Run test suite
+        run: pytest -q
+      - name: Run sample replay
+        run: sec04-workbench --rule rules/failed-logon-burst.yml --events data/events.json --output artifacts/replay.json
+      - name: Assert offline-only report and expected match count
+        run: python -c "import json; r=json.load(open('artifacts/replay.json')); assert r['match_count']==2 and not r['execution_policy']['actions_executed'] and not r['execution_policy']['external_connections']; print('matches:', r['match_count'])"
