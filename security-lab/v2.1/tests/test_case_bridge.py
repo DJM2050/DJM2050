@@ -39,7 +39,9 @@ class CaseBridgeTests(unittest.TestCase):
             {"type": "ip", "value": "198.51.100.10"},
             {"type": "host", "name": "lab-host"},
         ]
-        self.assertEqual(len(module.observable_list(entities)), 1)
+        observables = module.observable_list(entities)
+        self.assertEqual(len(observables), 2)
+        self.assertTrue(any(item["dataType"] == "other" and item["data"] == "lab-host" for item in observables))
 
     def test_replay_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp:
