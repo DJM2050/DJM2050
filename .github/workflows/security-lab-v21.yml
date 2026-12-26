@@ -31,8 +31,14 @@ jobs:
       - name: Validate fixture JSON and schema JSON syntax
         run: |
           python -m json.tool security-lab/v2.1/fixtures/wazuh_alert.json > /dev/null
+          python -m json.tool security-lab/v2.1/fixtures/zeek_conn.json > /dev/null
+          python -m json.tool security-lab/v2.1/fixtures/suricata_eve_alert.json > /dev/null
           python -m json.tool schemas/security-event-v1.schema.json > /dev/null
-      - name: Replay synthetic Wazuh fixture
+      - name: Replay synthetic endpoint and network fixtures
         run: |
-          python security-lab/v2.1/adapter/normalize_event.py             security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/security-event.json
-          python -m json.tool /tmp/security-event.json > /dev/null
+          python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/wazuh-event.json
+          python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/zeek_conn.json > /tmp/zeek-event.json
+          python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/suricata_eve_alert.json > /tmp/suricata-event.json
+          python -m json.tool /tmp/wazuh-event.json > /dev/null
+          python -m json.tool /tmp/zeek-event.json > /dev/null
+          python -m json.tool /tmp/suricata-event.json > /dev/null
