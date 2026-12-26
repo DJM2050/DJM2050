@@ -24,7 +24,7 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 1. **Endpoint telemetry:** Wazuh agents send endpoint events to the Wazuh manager; alert records enter the canonical event adapter.
 2. **Network telemetry:** Security Onion runs as a dedicated supported VM/appliance and collects approved lab traffic through its isolated sensor interface; Zeek/Suricata records are normalized by source-specific adapters.
 3. **Detection and correlation:** SEC-01/04/06/08 evaluate normalized records; SEC-02/09 add entity and intelligence context with provenance.
-4. **Case assembly:** policy-qualified findings map to TheHive cases with stable source-event references and deduplication keys.
+4. **Alert triage and case promotion:** policy-qualified findings enter TheHive as alerts with stable source references; an analyst validates evidence and promotes the alert to a case. Case IDs and source-event references remain linked.
 5. **Orchestration:** Shuffle consumes approved case events and runs scoped playbooks. TheHive remains the system of record for analyst decisions.
 6. **Human approval:** containment, account changes, firewall changes and other high-impact operations require explicit analyst approval and a separate auditable action boundary.
 7. **Assurance:** SEC-05/10 evaluate replayed scenarios and lifecycle evidence; synthetic results are never represented as production effectiveness.
@@ -40,7 +40,7 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 | tool-policy-decision/v1 | request_id, principal, tool_id, risk_tier, decision, policy_version, approval_required | SEC-07 |
 | security-validation/v1 | scenario_id, test_id, technique_id, expected, observed, evidence_refs, result | SEC-05 to SEC-10 |
 
-The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wazuh, Zeek and Suricata adapters map synthetic fixtures; the case bridge writes local TheHive payload drafts and detects duplicate/colliding event IDs; the Shuffle contract requires human approval and enables no actions. No live HTTP client, event bus, schema registry or imported Shuffle workflow is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
+The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wazuh, Zeek and Suricata adapters map synthetic fixtures; the case bridge writes TheHive alert-ingestion and analyst-promotion case payload drafts and detects duplicate/colliding event IDs; the Shuffle contract maps to an authenticated webhook and User Input approval step, with no response actions enabled. No live HTTP client, event bus, schema registry or imported Shuffle workflow is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
 
 ## 4. Trust boundaries and control plane
 
@@ -72,7 +72,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 | Project execution | Ten project folders with local code, sample data, tests and CI; v2.1 adapter tests added | One orchestrated multi-service deployment |
 | Data exchange | Canonical event schema, three source normalizers, local TheHive case bridge and tested Shuffle workflow contract | Live Wazuh/Security Onion ingestion, message bus and schema registry |
 | SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
-| SOAR and case management | Architecture and runbook defined | TheHive API mapping, Shuffle playbooks and analyst approval integration |
+| SOAR and case management | Architecture and runbook defined | Live TheHive alert/case API mapping, imported Shuffle playbooks and platform-verified analyst approval/audit integration |
 | Agent security | Policy decisions with no tool invocation | Production gateway, verified identity, signed approvals and audit persistence |
 | Local model | Optional loopback-only SEC-03 adapter | Tested local model/runtime deployment and model-quality benchmark |
 | Red/purple team | Synthetic scenarios and detection assertions | Executable adversary emulation in a separately authorized isolated lab |
@@ -92,4 +92,4 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 
 ## Engineering maturity statement
 
-The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 local offline pipeline: three synthetic source adapters, TheHive-compatible case drafts, durable idempotency, source-IP/time-window correlation, grouped case generation, a default-deny Shuffle workflow contract, deployment runbook and threat model. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
+The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 local offline pipeline: three synthetic source adapters, source-IP/time-window correlation, TheHive alert/case payload drafts, durable idempotency, grouped case generation, an authenticated-webhook/User-Input Shuffle workflow contract, deployment runbook, host preflight and threat model. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
