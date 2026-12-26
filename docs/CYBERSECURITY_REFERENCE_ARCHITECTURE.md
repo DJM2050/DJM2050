@@ -2,7 +2,7 @@
 
 ## Purpose and implementation boundary
 
-This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite and the v2.1 open-source SOC lab baseline. The projects are independently runnable reference prototypes. The v2.1 increment adds a canonical event schema and an offline Wazuh-shaped alert normalizer; it does not establish a deployed platform.
+This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite and the v2.1 open-source SOC lab baseline. The projects are independently runnable reference prototypes. The v2.1 increment adds a canonical event schema and offline Wazuh, Zeek and Suricata normalizers; it does not establish a deployed platform.
 
 The design is local-first, evidence-centric and human-governed. No model or detection component receives authority to perform a high-impact response.
 
@@ -40,7 +40,7 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 | tool-policy-decision/v1 | request_id, principal, tool_id, risk_tier, decision, policy_version, approval_required | SEC-07 |
 | security-validation/v1 | scenario_id, test_id, technique_id, expected, observed, evidence_refs, result | SEC-05 to SEC-10 |
 
-The event schema is versioned at `schemas/security-event-v1.schema.json`. The current Wazuh adapter maps a synthetic fixture only; no live HTTP client, event bus or schema registry is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
+The event schema is versioned at `schemas/security-event-v1.schema.json`. The current Wazuh, Zeek and Suricata adapters map synthetic fixtures only; no live HTTP client, event bus or schema registry is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
 
 ## 4. Trust boundaries and control plane
 
@@ -70,7 +70,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The cu
 | Capability | Current evidence | Not yet implemented |
 |---|---|---|
 | Project execution | Ten project folders with local code, sample data, tests and CI; v2.1 adapter tests added | One orchestrated multi-service deployment |
-| Data exchange | Canonical event schema and synthetic Wazuh normalizer | Live Wazuh/Network ingestion, message bus and schema registry |
+| Data exchange | Canonical event schema and synthetic Wazuh/Zeek/Suricata normalizers | Live Wazuh/Security Onion ingestion, message bus and schema registry |
 | SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
 | SOAR and case management | Architecture and runbook defined | TheHive API mapping, Shuffle playbooks and analyst approval integration |
 | Agent security | Policy decisions with no tool invocation | Production gateway, verified identity, signed approvals and audit persistence |
@@ -81,7 +81,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The cu
 ## 7. Integration sequence
 
 1. Freeze and version the canonical event, detection, case and validation schemas.
-2. **v2.1 first slice:** test the Wazuh-shaped event normalizer against synthetic fixtures and preserve source IDs, timestamps and provenance.
+2. **v2.1 first slice:** test the Wazuh, Zeek and Suricata event normalizers against synthetic fixtures and preserve source IDs, timestamps and provenance.
 3. Deploy Wazuh in an isolated lab and replay a sanitized real alert through the adapter.
 4. Deploy Security Onion as a separate VM; add Zeek/Suricata fixture normalization and prove source provenance.
 5. Add idempotent TheHive case mapping with least-privilege API credentials.
