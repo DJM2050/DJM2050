@@ -22,7 +22,14 @@ class CaseBridgeTests(unittest.TestCase):
         )
 
     def test_case_payload_has_provenance_and_approval_gate(self):
-        draft = module.build_case(self.wazuh)
+        group = {
+            "correlation_group_id": "corr-0123456789abcdef",
+            "correlation_key": "singleton:" + self.wazuh["event_id"],
+            "window_seconds": 300,
+            "shared_source_ips": [],
+            "events": [self.wazuh],
+        }
+        draft = module.build_group_case(group)
         payload = draft["thehive_case_payload"]
         alert = draft["thehive_alert_payload"]
         self.assertEqual(alert["type"], "bari-correlated-detection")
@@ -34,7 +41,7 @@ class CaseBridgeTests(unittest.TestCase):
         self.assertNotIn("customFields", payload)
         self.assertNotIn("status", payload)
         self.assertTrue(all(item["tlp"] == 2 for item in draft["observables"]))
-        self.assertIn("Source event ID:", payload["description"])
+        self.assertIn("Source event IDs:", payload["description"])
         self.assertTrue(draft["approval_required"])
         self.assertFalse(draft["response_actions_enabled"])
         self.assertTrue(draft["case_key"].startswith("bari-"))
