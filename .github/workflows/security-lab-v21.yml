@@ -42,3 +42,7 @@ jobs:
           python -m json.tool /tmp/wazuh-event.json > /dev/null
           python -m json.tool /tmp/zeek-event.json > /dev/null
           python -m json.tool /tmp/suricata-event.json > /dev/null
+      - name: Execute full offline SOC pipeline
+        run: |
+          python security-lab/v2.1/integration/run_demo.py --output-dir "$RUNNER_TEMP/bari-v21-demo"
+          test "$(wc -l < "$RUNNER_TEMP/bari-v21-demo/thehive-case-drafts.jsonl")" -eq 3
