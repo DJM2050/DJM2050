@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" role="img" aria-labelledby="title desc">
+<title id="title">SEC-05 Purple-Team Validation Lab architecture</title>
+<desc id="desc">Synthetic scenario and declarative detections are validated and evaluated offline, producing coverage assertions for an analyst.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081626"/><stop offset="1" stop-color="#17314f"/></linearGradient>
+<marker id="arr" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62dbe6"/></marker>
+<style>
+.h{font:700 30px Arial;fill:#f4f8fc}.s{font:16px Arial;fill:#b6c8d9}.b{fill:#1a3957;stroke:#4b91a6;stroke-width:2;rx:18}.t{font:700 18px Arial;fill:#fff}.d{font:14px Arial;fill:#c6d6e5}.a{stroke:#62dbe6;stroke-width:3;fill:none;marker-end:url(#arr)}
+</style>
+</defs>
+<rect width="1400" height="680" rx="26" fill="url(#bg)"/>
+<text x="64" y="72" class="h">SEC-05 · PURPLE-TEAM VALIDATION LAB</text>
+<text x="64" y="106" class="s">Synthetic adversary scenarios · deterministic detections · evidence-based assertions</text>
+<rect x="64" y="150" width="1272" height="420" rx="22" fill="#10243a" stroke="#31516c"/>
+<rect x="100" y="210" width="250" height="110" class="b"/><text x="225" y="252" text-anchor="middle" class="t">Scenario contract</text><text x="225" y="280" text-anchor="middle" class="d">synthetic-only scope</text>
+<rect x="100" y="390" width="250" height="110" class="b"/><text x="225" y="432" text-anchor="middle" class="t">Detection catalog</text><text x="225" y="460" text-anchor="middle" class="d">declarative thresholds</text>
+<rect x="440" y="210" width="250" height="110" class="b"/><text x="565" y="252" text-anchor="middle" class="t">Schema guard</text><text x="565" y="280" text-anchor="middle" class="d">scope · event IDs · types</text>
+<rect x="440" y="390" width="250" height="110" class="b"/><text x="565" y="432" text-anchor="middle" class="t">Rule guard</text><text x="565" y="460" text-anchor="middle" class="d">technique · threshold</text>
+<rect x="790" y="300" width="230" height="120" class="b"/><text x="905" y="344" text-anchor="middle" class="t">Offline evaluator</text><text x="905" y="372" text-anchor="middle" class="d">event/rule matching</text><text x="905" y="396" text-anchor="middle" class="d">no tools or network</text>
+<rect x="1110" y="300" width="190" height="120" class="b"/><text x="1205" y="344" text-anchor="middle" class="t">Assertions</text><text x="1205" y="372" text-anchor="middle" class="d">pass / fail</text><text x="1205" y="396" text-anchor="middle" class="d">event references</text>
+<path d="M350 265H440M350 445H440M690 265C745 265 745 335 790 335M690 445C745 445 745 385 790 385M1020 360H1110" class="a"/>
+<text x="64" y="625" class="s">No command execution, payload delivery, external targets or live infrastructure integration.</text>
+</svg>
