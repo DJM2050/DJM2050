@@ -41,7 +41,8 @@
     },
     {
       "id": "audit_result",
-      "type": "append_only_audit_record",
+      "type": "audit_requirement",
+      "platform_binding": "TheHive case timeline plus a separately managed append-only audit sink; verify retention and immutability",
       "required_fields": ["case_id", "source_event_ids", "workflow_version", "analyst_id", "decision", "step_results", "completed_at"],
       "on_failure": "mark_workflow_failed"
     }
