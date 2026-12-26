@@ -10,9 +10,12 @@ class ShuffleWorkflowContractTests(unittest.TestCase):
     def test_workflow_requires_approval_and_denies_actions(self):
         spec = json.loads(WORKFLOW.read_text(encoding="utf-8"))
         self.assertEqual(spec["workflow_contract"], "bari.shuffle.approval-gate/v1")
+        self.assertEqual(spec["trigger"]["type"], "webhook")
+        self.assertEqual(spec["trigger"]["authentication"], "required_header_secret_reference")
         approval = next(step for step in spec["steps"] if step["id"] == "analyst_approval")
         response = next(step for step in spec["steps"] if step["id"] == "response_action_boundary")
         self.assertTrue(approval["required"])
+        self.assertIn("User Input", approval["platform_binding"])
         self.assertEqual(approval["timeout_behavior"], "deny")
         self.assertEqual(response["allowed_actions"], [])
         self.assertFalse(response["automatic_execution"])
