@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-26T12:00:00Z",
+  "id": "1766750400.12345",
+  "manager": { "name": "wazuh-lab-manager" },
+  "agent": { "id": "007", "name": "lab-linux-01", "ip": "192.0.2.10" },
+  "rule": {
+    "id": "5710",
+    "level": 10,
+    "description": "Synthetic repeated authentication failure for adapter testing",
+    "groups": ["authentication_failed", "lab_fixture"],
+    "mitre": { "id": ["T1110"] }
+  },
+  "location": "synthetic-lab-fixture",
+  "decoder": { "name": "json" },
+  "data": { "srcip": "198.51.100.25", "dstuser": "lab-user" }
+}
