@@ -18,13 +18,15 @@ class DemoPipelineTests(unittest.TestCase):
             first = module.run_pipeline(fixtures, output)
             second = module.run_pipeline(fixtures, output)
             self.assertEqual(first["source_events_normalized"], 3)
-            self.assertEqual(first["case_drafts_created"], 3)
-            self.assertEqual(first["duplicate_events_skipped"], 0)
+            self.assertEqual(first["case_drafts_created"], 2)
+            self.assertEqual(first["correlation_groups"], 2)
+            self.assertEqual(first["correlated_multi_source_groups"], 1)
+            self.assertEqual(first["duplicate_groups_skipped"], 0)
             self.assertEqual(second["case_drafts_created"], 0)
-            self.assertEqual(second["duplicate_events_skipped"], 3)
+            self.assertEqual(second["duplicate_groups_skipped"], 2)
             self.assertFalse(first["remote_services_contacted"])
             self.assertFalse(first["response_actions_executed"])
-            self.assertEqual(len(Path(first["case_drafts"]).read_text().splitlines()), 3)
+            self.assertEqual(len(Path(first["case_drafts"]).read_text().splitlines()), 2)
 
 
 if __name__ == "__main__":
