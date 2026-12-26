@@ -38,6 +38,10 @@ def run_pipeline(fixtures_dir: Path, output_dir: Path) -> dict[str, Any]:
         "bari_case_bridge",
         ROOT / "security-lab/v2.1/integration/case_bridge.py",
     )
+    correlator = _load_module(
+        "bari_event_correlator",
+        ROOT / "security-lab/v2.1/integration/correlate_events.py",
+    )
 
     source_records = [
         ("wazuh", fixtures_dir / "wazuh_alert.json", endpoint.normalize),
@@ -55,13 +59,19 @@ def run_pipeline(fixtures_dir: Path, output_dir: Path) -> dict[str, Any]:
         event_path.write_text(json.dumps(event, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         events.append(event)
 
+    groups = correlator.correlate(events, window_seconds=300)
+    groups_path = output_dir / "correlation-groups.json"
+    groups_path.write_text(json.dumps(groups, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     state_db = output_dir / "state" / "case-bridge.sqlite3"
     case_output = output_dir / "thehive-case-drafts.jsonl"
-    created, duplicates = bridge.process(events, state_db, case_output)
+    created, duplicates = bridge.process_groups(groups, state_db, case_output)
     return {
         "source_events_normalized": len(events),
+        "correlation_groups": len(groups),
+        "correlated_multi_source_groups": sum(1 for group in groups if len(group["events"]) > 1),
         "case_drafts_created": created,
-        "duplicate_events_skipped": duplicates,
+        "duplicate_groups_skipped": duplicates,
+        "correlation_groups_file": str(groups_path),
         "event_files": [str(event_dir / f"{label}-event.json") for label, _, _ in source_records],
         "case_drafts": str(case_output),
         "remote_services_contacted": False,
