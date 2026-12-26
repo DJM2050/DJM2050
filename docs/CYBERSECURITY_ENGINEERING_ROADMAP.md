@@ -1,6 +1,6 @@
 # Cybersecurity Engineering Portfolio — Project Index and Roadmap
 
-This index tracks original engineering work in the personal portfolio repository. It distinguishes implemented reference prototypes from planned integrations and external upstream tools.
+This index tracks original engineering work in the personal portfolio repository. It distinguishes implemented reference prototypes from planned integrations and external upstream tools. The target cross-project architecture is documented in the [Cybersecurity Platform HLD/LLD](CYBERSECURITY_REFERENCE_ARCHITECTURE.md), with a [visual architecture](CYBERSECURITY_REFERENCE_ARCHITECTURE.svg).
 
 ## Delivery status
 
