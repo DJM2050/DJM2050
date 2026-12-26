@@ -29,3 +29,17 @@
 - All recommendations require human approval.
 - A score is a triage heuristic, not a probability of compromise.
 - Real security logs and credentials must not be committed to the repository.
+
+
+## SEC-03.2 local model adapter threats and controls
+
+| Threat | Control | Residual risk |
+|---|---|---|
+| Remote endpoint exfiltration | Adapter permits loopback HTTP only; hosted endpoints are rejected | Local malware or a compromised local runtime remains in scope |
+| Model invents evidence IDs | Every citation is checked against validated evidence identifiers | A valid citation may still be semantically misused |
+| Model adds tool calls or authority | Strict output key allowlist; extra fields rejected; no tool interface exists | Downstream consumers must preserve the non-execution contract |
+| Prompt injection in event summaries | Incident content is framed as untrusted data and marker strings are reported | Prompt wording and simple markers do not eliminate injection risk |
+| Oversized or malformed model response | Response byte ceiling, JSON parsing and schema validation | Local model quality and resource exhaustion need runtime testing |
+| Destructive recommendation | All recommendations are tagged approval-required and execution-disabled | Human reviewer must verify recommendations before operational use |
+
+The adapter has no tool permissions and cannot invoke containment, disable identities, alter firewall rules or change cloud resources. A local provider call is still an external process boundary on the operator's machine and must be treated as untrusted.
