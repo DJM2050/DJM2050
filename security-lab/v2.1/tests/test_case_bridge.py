@@ -49,6 +49,49 @@ class CaseBridgeTests(unittest.TestCase):
             self.assertEqual(second, (0, 1))
             self.assertEqual(len(output.read_text(encoding="utf-8").splitlines()), 1)
 
+
+    def test_group_case_preserves_all_events_and_highest_severity(self):
+        second = json.loads(json.dumps(self.wazuh))
+        second["event_id"] = "suricata:synthetic-9001"
+        second["severity"] = "critical"
+        second["source"] = {"product": "suricata", "instance": "lab-sensor"}
+        second["provenance"]["source_event_id"] = "synthetic-9001"
+        group = {
+            "correlation_group_id": "corr-0123456789abcdef",
+            "correlation_key": "source-ip:198.51.100.25",
+            "window_seconds": 300,
+            "shared_source_ips": ["198.51.100.25"],
+            "events": [self.wazuh, second],
+        }
+        draft = module.build_group_case(group)
+        self.assertEqual(draft["thehive_case_payload"]["severity"], 4)
+        self.assertEqual(len(draft["source_event_ids"]), 2)
+        self.assertIn("suricata:synthetic-9001", draft["thehive_case_payload"]["description"])
+        self.assertTrue(draft["approval_required"])
+        self.assertFalse(draft["response_actions_enabled"])
+
+    def test_group_processing_is_idempotent_and_detects_reassignment(self):
+        second = json.loads(json.dumps(self.wazuh))
+        second["event_id"] = "suricata:synthetic-9002"
+        second["source"] = {"product": "suricata", "instance": "lab-sensor"}
+        second["provenance"]["source_event_id"] = "synthetic-9002"
+        group = {
+            "correlation_group_id": "corr-1123456789abcdef",
+            "correlation_key": "source-ip:198.51.100.25",
+            "window_seconds": 300,
+            "shared_source_ips": ["198.51.100.25"],
+            "events": [self.wazuh, second],
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            state, output = root / "state.sqlite3", root / "cases.jsonl"
+            self.assertEqual(module.process_groups([group], state, output), (1, 0))
+            self.assertEqual(module.process_groups([group], state, output), (0, 1))
+            changed_group = dict(group)
+            changed_group["correlation_group_id"] = "corr-2123456789abcdef"
+            with self.assertRaises(module.ContractError):
+                module.process_groups([changed_group], state, output)
+
     def test_rejects_wrong_schema(self):
         event = dict(self.wazuh)
         event["schema_version"] = "security-event/v9"
