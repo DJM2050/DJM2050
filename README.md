@@ -21,6 +21,12 @@ A distinct security engineering domain covering enterprise defence architecture,
 
 
 **Red / Blue / Purple Team ecosystem:** A curated catalogue of leading open-source security projects—CALDERA, Atomic Red Team, Stratus Red Team, Wazuh, Zeek, Suricata, Sigma, OpenCTI, MISP, Falco, Velociraptor and more—mapped to the SEC-01–SEC-10 engineering roadmap. Upstream tools are referenced, not presented as BARI-owned products. [Explore the Red/Blue/Purple Team Ecosystem](docs/RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md).
+
+
+**SEC-03 — AI SOC Copilot:** A local-first, evidence-grounded analyst-assist prototype with validated incident intake, transparent heuristic triage, cited evidence and human-approved recommendations. No LLM or live SIEM integration is claimed; response execution is disabled.
+
+[Explore SEC-03](projects/SEC-03-ai-soc-copilot/).
+
 ## Enterprise Infrastructure, Cloud & Network Engineering
 
 Enterprise technology foundations across **data centres, hybrid cloud, enterprise networks, SDN, software platforms, automation and IT service delivery**—designed for resilience, security, scalability and operational control.
