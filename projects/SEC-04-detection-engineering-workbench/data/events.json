@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "SYN-AUTH-001",
+    "EventID": 4625,
+    "LogonType": 3,
+    "SourceIp": "198.51.100.27",
+    "TargetUserName": "test.user",
+    "timestamp": "2026-12-26T09:00:00Z"
+  },
+  {
+    "event_id": "SYN-AUTH-002",
+    "EventID": 4625,
+    "LogonType": 3,
+    "SourceIp": "198.51.100.27",
+    "TargetUserName": "test.user",
+    "timestamp": "2026-12-26T09:00:03Z"
+  },
+  {
+    "event_id": "SYN-AUTH-003",
+    "EventID": 4624,
+    "LogonType": 3,
+    "SourceIp": "198.51.100.27",
+    "TargetUserName": "test.user",
+    "timestamp": "2026-12-26T09:00:05Z"
+  },
+  {
+    "event_id": "SYN-AUTH-004",
+    "EventID": 4625,
+    "LogonType": 3,
+    "SourceIp": "203.0.113.11",
+    "TargetUserName": "other.user",
+    "timestamp": "2026-12-26T09:01:00Z"
+  }
+]
