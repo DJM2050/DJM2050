@@ -24,17 +24,17 @@ flowchart LR
   NET[Isolated test network] --> SO[Security Onion VM]
   W --> N[Versioned event adapter]
   SO --> N
-  N --> C[Canonical security-event/v1]
-  C --> D[Detection and enrichment]
+  N --> EVT[Canonical security-event/v1]
+  EVT --> D[Detection and enrichment]
   D --> H[TheHive alert]
   H --> A[Analyst validation and case promotion]
-  A --> C[TheHive case]
-  C --> S[Shuffle webhook]
+  A --> CASE[TheHive case]
+  CASE --> S[Shuffle webhook]
   S --> U[User Input approval]
   U --> AUD[Audit ledger / remote sink]
 ```
 
-The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive-compatible case drafts**. The case bridge is local-only and writes JSONL alert/case payload drafts. The opt-in API client can submit an alert over HTTPS and promote it only when an analyst approval flag, identity and reason are explicitly supplied; its CI tests use mocked HTTP and do not contact a TheHive server. The intended live sequence is alert ingestion, analyst review, case promotion, then case-state-triggered Shuffle workflow. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live Wazuh/Security Onion connector or response action is enabled. The local audit chain is tamper-evident, not immutable against a privileged full-file rewrite; production requires a remote append-only sink.
+The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonical events → TheHive alert/case payload drafts**. The case bridge is local-only and writes JSONL alert/case payload drafts. The opt-in API client can submit an alert over HTTPS and promote it only when an analyst approval flag, identity and reason are explicitly supplied; its CI tests use mocked HTTP and do not contact a TheHive server. The intended live sequence is alert ingestion, analyst review, case promotion, then case-state-triggered Shuffle workflow. The Shuffle artifact is a tested workflow contract, not an imported or executed Shuffle workflow. No live Wazuh/Security Onion connector or response action is enabled. The local audit chain is tamper-evident, not immutable against a privileged full-file rewrite; production requires a remote append-only sink.
 
 ## 3. Repository contents
 
