@@ -1,0 +1,37 @@
+name: SEC-06 Cloud and Kubernetes Threat Detection CI
+
+on:
+  push:
+    paths:
+      - "projects/SEC-06-cloud-kubernetes-threat-detection/**"
+      - ".github/workflows/sec06-cloud-kubernetes-threat-detection.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-06-cloud-kubernetes-threat-detection/**"
+      - ".github/workflows/sec06-cloud-kubernetes-threat-detection.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/SEC-06-cloud-kubernetes-threat-detection
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/SEC-06-cloud-kubernetes-threat-detection/pyproject.toml
+      - name: Install package and test runner
+        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Run sample analysis
+        run: sec06-cloud-scan --input data/events.json --output artifacts/findings.json
+      - name: Assert expected findings and disabled response
+        run: python -c "import json; r=json.load(open('artifacts/findings.json')); assert r['detection_count']==4 and not r['policy']['response_actions_executed']; print(r['detection_count'])"
