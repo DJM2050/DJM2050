@@ -83,7 +83,7 @@ def main() -> int:
             os.cpu_count() or 0,
             _memory_gib(),
             free_gib,
-            len(socket.if_nameindex()),
+            len([name for _, name in socket.if_nameindex() if name != "lo"]),
         )
     except (OSError, RuntimeError) as exc:
         print(json.dumps({"preflight_error": str(exc)}, indent=2), file=sys.stderr)
