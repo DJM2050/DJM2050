@@ -8,14 +8,14 @@ This index tracks original engineering work in the personal portfolio repository
 |---|---|---|---|
 | SEC-01 | AI-Native XDR & Threat Detection | Prototype | Synthetic event normalization, deterministic detections, time-window correlation and hash-chained evidence ledger |
 | SEC-02 | Entity Graph & Attack-Path Analytics | Prototype | Entity graph, evidence-linked edges, bounded path discovery and explainable heuristic prioritization |
-| SEC-03 | AI SOC Copilot | v0.1 prototype | Validated incident intake, evidence-grounded deterministic triage and recommend-only response policy |
-| SEC-04 | Detection Engineering Workbench | v0.1 prototype | Constrained Sigma-style YAML validation, boolean condition parsing and synthetic event replay |
+| SEC-03 | AI SOC Copilot | CI-validated v0.2 prototype | Deterministic triage plus optional loopback-only local model drafting, evidence citation validation and non-executable recommendation policy |
+| SEC-04 | Detection Engineering Workbench | CI-validated v0.1 prototype | Constrained Sigma-style YAML validation, boolean condition parsing and synthetic event replay |
 | SEC-05 | Purple-Team Validation Lab | CI-validated v0.1 prototype | Synthetic-only scenario generation, detection coverage assertions and safety checks |
 | SEC-06 | Cloud & Kubernetes Threat Detection | CI-validated v0.1 prototype | Offline cloud/Kubernetes audit-event validation and deterministic security checks |
 | SEC-07 | AI Agent Security Gateway | CI-validated v0.1 prototype | Principal/tool allowlists, argument schemas, risk decisions and injection marker evaluation |
 | SEC-08 | Network Detection & Response | CI-validated v0.1 prototype | Zeek/Suricata-style local normalization and batch correlation |
 | SEC-09 | Threat Intelligence Fusion | CI-validated v0.1 prototype | Local IP/domain/hash fusion, expiry/revocation filtering and provenance-aware enrichment |
-| SEC-10 | Purple-Team Metrics & Assurance | v0.1 prototype; CI pending | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |
+| SEC-10 | Purple-Team Metrics & Assurance | CI-validated v0.1 prototype | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |
 
 ## Project links
 
