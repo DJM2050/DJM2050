@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec10-purple-team-metrics-assurance"
+version = "0.1.0"
+description = "Detection validation, ATT&CK coverage and remediation SLA metrics"
+requires-python = ">=3.11"
+
+[project.scripts]
+sec10-assurance = "sec10_assurance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
