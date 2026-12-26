@@ -24,6 +24,12 @@ class CaseBridgeTests(unittest.TestCase):
     def test_case_payload_has_provenance_and_approval_gate(self):
         draft = module.build_case(self.wazuh)
         payload = draft["thehive_case_payload"]
+        alert = draft["thehive_alert_payload"]
+        self.assertEqual(alert["type"], "bari-correlated-detection")
+        self.assertEqual(alert["sourceRef"], draft["correlation_group_id"])
+        self.assertEqual(alert["severity"], 3)
+        self.assertTrue(alert["observables"])
+        self.assertIn("Analyst review is required", alert["description"])
         self.assertEqual(payload["severity"], 3)
         self.assertNotIn("customFields", payload)
         self.assertNotIn("status", payload)
