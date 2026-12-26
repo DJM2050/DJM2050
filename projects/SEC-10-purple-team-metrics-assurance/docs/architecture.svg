@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" role="img" aria-labelledby="title desc">
+<title id="title">SEC-10 Purple-Team Metrics and Assurance architecture</title>
+<desc id="desc">Technique catalog, validation outcomes and finding lifecycle records feed quality, coverage and remediation metrics that are assembled into a governance report.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081626"/><stop offset="1" stop-color="#17314f"/></linearGradient><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62dbe6"/></marker><style>.h{font:700 30px Arial;fill:#f4f8fc}.s{font:16px Arial;fill:#b6c8d9}.b{fill:#1a3957;stroke:#4b91a6;stroke-width:2;rx:18}.t{font:700 18px Arial;fill:#fff}.d{font:14px Arial;fill:#c6d6e5}.e{stroke:#62dbe6;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1400" height="680" rx="26" fill="url(#bg)"/>
+<text x="64" y="72" class="h">SEC-10 · PURPLE-TEAM METRICS &amp; ASSURANCE</text>
+<text x="64" y="106" class="s">Detection quality · ATT&amp;CK test coverage · remediation SLA · governance evidence</text>
+<rect x="64" y="150" width="1272" height="420" rx="22" fill="#10243a" stroke="#31516c"/>
+<rect x="100" y="210" width="250" height="105" class="b"/><text x="225" y="252" text-anchor="middle" class="t">Technique catalog</text><text x="225" y="280" text-anchor="middle" class="d">Coverage denominator</text>
+<rect x="100" y="390" width="250" height="105" class="b"/><text x="225" y="432" text-anchor="middle" class="t">Validation outcomes</text><text x="225" y="460" text-anchor="middle" class="d">Expected / observed</text>
+<rect x="430" y="210" width="250" height="105" class="b"/><text x="555" y="252" text-anchor="middle" class="t">Quality metrics</text><text x="555" y="280" text-anchor="middle" class="d">Precision · recall · errors</text>
+<rect x="430" y="390" width="250" height="105" class="b"/><text x="555" y="432" text-anchor="middle" class="t">Coverage metrics</text><text x="555" y="460" text-anchor="middle" class="d">Tested · untested</text>
+<rect x="760" y="300" width="230" height="120" class="b"/><text x="875" y="344" text-anchor="middle" class="t">SLA analytics</text><text x="875" y="372" text-anchor="middle" class="d">MTTR · breach status</text>
+<rect x="1080" y="300" width="230" height="120" class="b"/><text x="1195" y="344" text-anchor="middle" class="t">Assurance report</text><text x="1195" y="372" text-anchor="middle" class="d">Governance review</text>
+<path d="M350 260H430M350 442H430M680 260C720 260 720 330 760 330M680 442C720 442 720 390 760 390M990 360H1080" class="e"/>
+<text x="64" y="625" class="s">Prototype metrics are scoped to input fixtures only; no production assurance claim is made.</text>
+</svg>
