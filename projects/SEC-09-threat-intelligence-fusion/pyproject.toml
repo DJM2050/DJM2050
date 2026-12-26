@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec09-threat-intelligence-fusion"
+version = "0.1.0"
+description = "Local indicator normalization, provenance and observable enrichment"
+requires-python = ">=3.11"
+
+[project.scripts]
+sec09-ti-fusion = "sec09_ti_fusion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
