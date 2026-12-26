@@ -41,7 +41,7 @@ class CaseBridgeTests(unittest.TestCase):
         self.assertNotIn("customFields", payload)
         self.assertNotIn("status", payload)
         self.assertTrue(all(item["tlp"] == 2 for item in draft["observables"]))
-        self.assertIn("Source event IDs:", payload["description"])
+        self.assertIn(self.wazuh["event_id"], payload["description"])
         self.assertTrue(draft["approval_required"])
         self.assertFalse(draft["response_actions_enabled"])
         self.assertTrue(draft["case_key"].startswith("bari-"))
