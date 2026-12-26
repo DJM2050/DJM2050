@@ -4,8 +4,13 @@ from __future__ import annotations
 from typing import Any, Protocol
 from urllib.error import URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import json
+
+
+class _DenyRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 class LocalModelError(ValueError):
@@ -54,7 +59,8 @@ class LocalOllamaProvider:
             method="POST",
         )
         try:
-            with urlopen(request, timeout=self.timeout) as response:
+            opener = build_opener(_DenyRedirect)
+            with opener.open(request, timeout=self.timeout) as response:
                 raw = response.read(self.max_response_bytes + 1)
         except (URLError, TimeoutError, OSError) as exc:
             raise LocalModelError(f"Local model request failed: {exc}") from exc
