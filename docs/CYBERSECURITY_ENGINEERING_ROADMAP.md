@@ -10,12 +10,12 @@ This index tracks original engineering work in the personal portfolio repository
 | SEC-02 | Entity Graph & Attack-Path Analytics | Prototype | Entity graph, evidence-linked edges, bounded path discovery and explainable heuristic prioritization |
 | SEC-03 | AI SOC Copilot | v0.1 prototype | Validated incident intake, evidence-grounded deterministic triage and recommend-only response policy |
 | SEC-04 | Detection Engineering Workbench | v0.1 prototype | Constrained Sigma-style YAML validation, boolean condition parsing and synthetic event replay |
-| SEC-05 | Purple-Team Validation Lab | Planned | Controlled, synthetic-only scenario generation and detection coverage assertions |
-| SEC-06 | Cloud & Kubernetes Threat Detection | Planned | Cloud audit and Kubernetes telemetry normalization, policy checks and detection tests |
-| SEC-07 | AI Agent Security Gateway | Planned | Tool allowlists, schema validation, risk tiers, approvals and prompt-injection evaluation |
-| SEC-08 | Network Detection & Response | Planned | Offline Zeek/Suricata event normalization and explainable correlation |
-| SEC-09 | Threat Intelligence Fusion | Planned | Provenance-aware indicator ingestion, expiry, confidence and analyst review |
-| SEC-10 | Purple-Team Metrics & Assurance | Planned | Detection coverage, test outcomes, ATT&CK mapping and remediation metrics |
+| SEC-05 | Purple-Team Validation Lab | CI-validated v0.1 prototype | Synthetic-only scenario generation, detection coverage assertions and safety checks |
+| SEC-06 | Cloud & Kubernetes Threat Detection | CI-validated v0.1 prototype | Offline cloud/Kubernetes audit-event validation and deterministic security checks |
+| SEC-07 | AI Agent Security Gateway | CI-validated v0.1 prototype | Principal/tool allowlists, argument schemas, risk decisions and injection marker evaluation |
+| SEC-08 | Network Detection & Response | CI-validated v0.1 prototype | Zeek/Suricata-style local normalization and batch correlation |
+| SEC-09 | Threat Intelligence Fusion | CI-validated v0.1 prototype | Local IP/domain/hash fusion, expiry/revocation filtering and provenance-aware enrichment |
+| SEC-10 | Purple-Team Metrics & Assurance | v0.1 prototype; CI pending | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |
 
 ## Project links
 
