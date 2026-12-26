@@ -55,7 +55,8 @@ def correlate(events: list[dict[str, Any]], window_seconds: int = 300) -> list[d
         _epoch(event.get("observed_at"))
 
     parents = list(range(len(ordered)))
-    group_min = list(timestamps := [_epoch(event["observed_at"]) for event in ordered])
+    timestamps = [_epoch(event["observed_at"]) for event in ordered]
+    group_min = list(timestamps)
     group_max = list(timestamps)
 
     def find(index: int) -> int:
