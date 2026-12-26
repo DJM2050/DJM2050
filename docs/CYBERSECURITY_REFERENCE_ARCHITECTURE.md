@@ -40,7 +40,7 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 | tool-policy-decision/v1 | request_id, principal, tool_id, risk_tier, decision, policy_version, approval_required | SEC-07 |
 | security-validation/v1 | scenario_id, test_id, technique_id, expected, observed, evidence_refs, result | SEC-05 to SEC-10 |
 
-The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wazuh, Zeek and Suricata adapters map synthetic fixtures; the case bridge writes TheHive alert-ingestion and analyst-promotion case payload drafts and detects duplicate/colliding event IDs; the Shuffle contract maps to an authenticated webhook and User Input approval step, with no response actions enabled. No live HTTP client, event bus, schema registry or imported Shuffle workflow is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
+The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wazuh, Zeek and Suricata adapters map synthetic fixtures; the case bridge writes TheHive alert-ingestion and analyst-promotion case payload drafts and detects duplicate/colliding event IDs; the Shuffle contract maps to an authenticated webhook and User Input approval step, with no response actions enabled. An opt-in TheHive Public API v1 client now exists with HTTPS enforcement and an explicit analyst approval gate; CI uses mocked HTTP only. No live Wazuh/Security Onion ingestion, deployed TheHive connection, event bus, schema registry or imported Shuffle workflow is present. Project-native fields must be mapped through versioned adapters; do not silently reinterpret source data.
 
 ## 4. Trust boundaries and control plane
 
@@ -72,7 +72,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 | Project execution | Ten project folders with local code, sample data, tests and CI; v2.1 adapter tests added | One orchestrated multi-service deployment |
 | Data exchange | Canonical event schema, three source normalizers, local TheHive case bridge and tested Shuffle workflow contract | Live Wazuh/Security Onion ingestion, message bus and schema registry |
 | SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
-| SOAR and case management | Architecture and runbook defined | Live TheHive alert/case API mapping, imported Shuffle playbooks and platform-verified analyst approval/audit integration |
+| SOAR and case management | Architecture and runbook defined | Live Wazuh/Security Onion ingestion, deployed TheHive API connection, imported Shuffle playbooks and platform-verified analyst approval/audit integration |
 | Agent security | Policy decisions with no tool invocation | Production gateway, verified identity, signed approvals and audit persistence |
 | Local model | Optional loopback-only SEC-03 adapter | Tested local model/runtime deployment and model-quality benchmark |
 | Red/purple team | Synthetic scenarios and detection assertions | Executable adversary emulation in a separately authorized isolated lab |
