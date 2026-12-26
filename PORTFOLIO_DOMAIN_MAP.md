@@ -43,3 +43,12 @@ The `ai-native-engineering-portfoliov1.0` repository is actively maintained as a
 ## Red Team / Blue Team / Purple Team ecosystem
 
 The cybersecurity domain maintains a curated upstream project catalogue and integration roadmap in [RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md](docs/RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md). It distinguishes external open-source tools from original BARI engineering projects and maps red-team emulation, blue-team monitoring, purple-team validation, threat intelligence and AI security to SEC-01 through SEC-10. Offensive tooling is restricted to isolated, authorized labs; production response remains human-approved. This is a reference catalogue, not a claim that the upstream tools are deployed or integrated.
+
+
+### Current cybersecurity implementation status
+
+- **SEC-01 — AI-Native XDR & Threat Detection:** synthetic event normalization, deterministic detections, incident correlation and hash-chained evidence ledger; prototype.
+- **SEC-02 — Entity Graph & Attack-Path Analytics:** synthetic entity graph and explainable heuristic path prioritization; prototype.
+- **SEC-03 — AI SOC Copilot:** local deterministic evidence-grounded investigation core, heuristic triage and recommendation-only response policy; prototype. No LLM or live SIEM connector is claimed.
+
+See [SEC-03 implementation](projects/SEC-03-ai-soc-copilot/) and the [Red/Blue/Purple Team ecosystem map](docs/RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md).
