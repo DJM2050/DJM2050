@@ -1,0 +1,37 @@
+name: SEC-10 Purple-Team Metrics and Assurance CI
+
+on:
+  push:
+    paths:
+      - "projects/SEC-10-purple-team-metrics-assurance/**"
+      - ".github/workflows/sec10-purple-team-metrics-assurance.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-10-purple-team-metrics-assurance/**"
+      - ".github/workflows/sec10-purple-team-metrics-assurance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/SEC-10-purple-team-metrics-assurance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/SEC-10-purple-team-metrics-assurance/pyproject.toml
+      - name: Install package and test runner
+        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Generate assurance report
+        run: sec10-assurance --input data/assurance-input.json --output artifacts/assurance-report.json
+      - name: Assert sample metrics and no production claim
+        run: python -c "import json; r=json.load(open('artifacts/assurance-report.json')); m=r['metrics']; assert m['validation_pass_rate']==0.6 and m['technique_coverage']==0.8 and m['sla_breach_count']==1 and not r['evidence_policy']['production_assurance_claim']; print(m['validation_pass_rate'], m['technique_coverage'])"
