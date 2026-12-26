@@ -2,6 +2,10 @@
 
 This index tracks original engineering work in the personal portfolio repository. It distinguishes implemented reference prototypes from planned integrations and external upstream tools. The target cross-project architecture is documented in the [Cybersecurity Platform HLD/LLD](CYBERSECURITY_REFERENCE_ARCHITECTURE.md), with a [visual architecture](CYBERSECURITY_REFERENCE_ARCHITECTURE.svg).
 
+## Upstream tool coverage
+
+See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MATRIX.md) for the SIEM/XDR, SOAR, EDR, IDS/IPS, pentesting, threat-intelligence and unified-stack references, including ARTEX's research-only adoption gates.
+
 ## Delivery status
 
 | ID | Project | Current status | Core evidence |
