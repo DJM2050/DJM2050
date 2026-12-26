@@ -49,13 +49,13 @@ The cybersecurity domain maintains a curated upstream project catalogue and inte
 
 - **SEC-01 — AI-Native XDR & Threat Detection:** synthetic event normalization, deterministic detections, incident correlation and hash-chained evidence ledger; prototype.
 - **SEC-02 — Entity Graph & Attack-Path Analytics:** synthetic entity graph and explainable heuristic path prioritization; prototype.
-- **SEC-03 — AI SOC Copilot:** local deterministic evidence-grounded investigation core, heuristic triage and recommendation-only response policy; prototype. No LLM or live SIEM connector is claimed.
+- **SEC-03 — AI SOC Copilot:** deterministic evidence-grounded investigation core plus optional loopback-only local-model analyst drafting with citation validation; CI-validated v0.2 prototype. No hosted inference, live SIEM connector or tool execution is claimed.
 - **SEC-04 — Detection Engineering Workbench:** constrained Sigma-style YAML rule validation, safe boolean-condition parsing, deterministic replay over synthetic JSON events and evidence-linked results; CI-validated prototype, not a complete Sigma backend.
 - **SEC-05 — Purple-Team Validation Lab:** synthetic-only scenario generator and detection assertions; CI-validated prototype with no command execution or target access.
 - **SEC-06 — Cloud & Kubernetes Threat Detection:** offline cloud/Kubernetes audit-event analysis for identity, workload, storage and network indicators; CI-validated prototype, no live integration.
 - **SEC-07 — AI Agent Security Gateway:** allowlisted tool policy, strict argument validation, risk-tier decisions and prompt-injection markers; CI-validated decision-only prototype, no tool execution.
 - **SEC-08 — Network Detection & Response:** Zeek/Suricata-style JSON normalization, IDS alert evaluation and batch fan-out correlation; CI-validated offline prototype.
 - **SEC-09 — Threat Intelligence Fusion:** local indicator normalization, source provenance, expiry/revocation filtering and observable matching; CI-validated local prototype, no feed connectors or blocking.
-- **SEC-10 — Purple-Team Metrics & Assurance:** validation quality, technique coverage, false-positive/negative and remediation SLA metrics; prototype with CI validation pending.
+- **SEC-10 — Purple-Team Metrics & Assurance:** validation quality, technique coverage, false-positive/negative and remediation SLA metrics from supplied evidence; CI-validated v0.1 prototype.
 
 See the [Cybersecurity Engineering Project Index](docs/CYBERSECURITY_ENGINEERING_ROADMAP.md), implementations [SEC-03](projects/SEC-03-ai-soc-copilot/), [SEC-04](projects/SEC-04-detection-engineering-workbench/), [SEC-05](projects/SEC-05-purple-team-validation-lab/), [SEC-06](projects/SEC-06-cloud-kubernetes-threat-detection/), [SEC-07](projects/SEC-07-ai-agent-security-gateway/), [SEC-08](projects/SEC-08-network-detection-response/), [SEC-09](projects/SEC-09-threat-intelligence-fusion/) and [SEC-10](projects/SEC-10-purple-team-metrics-assurance/), plus the [Red/Blue/Purple Team ecosystem map](docs/RED_BLUE_PURPLE_TEAM_ECOSYSTEM.md).
