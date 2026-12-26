@@ -1,0 +1,16 @@
+[
+  {
+    "rule_id":"PT-RULE-001",
+    "name":"Repeated authentication failures",
+    "technique_id":"T1110",
+    "event_type":"auth_failure",
+    "minimum_events":3
+  },
+  {
+    "rule_id":"PT-RULE-002",
+    "name":"Unexpected privilege change",
+    "technique_id":"T1098",
+    "event_type":"privilege_change",
+    "minimum_events":1
+  }
+]
