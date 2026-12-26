@@ -94,10 +94,10 @@ def authorize(request: dict[str, Any]) -> dict[str, Any]:
     tool_name = request.get("tool_name")
     arguments = request.get("arguments")
     untrusted_content = request.get("untrusted_content", "")
-    if principal not in PRINCIPALS:
+    if not isinstance(principal, str) or principal not in PRINCIPALS:
         decision, reason, risk = "deny", "Principal is not allowlisted.", "unknown"
         errors = []
-    elif tool_name not in CATALOG:
+    elif not isinstance(tool_name, str) or tool_name not in CATALOG:
         decision, reason, risk = "deny", "Tool is not in the policy catalog.", "unknown"
         errors = []
     else:
