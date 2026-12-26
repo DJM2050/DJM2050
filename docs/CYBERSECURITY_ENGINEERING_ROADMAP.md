@@ -6,6 +6,19 @@ This index tracks original engineering work in the personal portfolio repository
 
 See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MATRIX.md) for the SIEM/XDR, SOAR, EDR, IDS/IPS, pentesting, threat-intelligence and unified-stack references, including ARTEX's research-only adoption gates.
 
+## v2.1 unified SOC integration lab
+
+The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffle**. The current CI-validated local path normalizes synthetic Wazuh, Zeek and Suricata events into `security-event/v1`, generates TheHive-compatible case drafts, and tests a default-deny Shuffle approval workflow contract. The case bridge uses SQLite for idempotency and rejects source-event ID collisions with changed content.
+
+- [Run the complete offline demo](../security-lab/v2.1/README.md)
+- [TheHive-compatible case bridge](../security-lab/v2.1/integration/case_bridge.py)
+- [Shuffle approval-gate contract](../security-lab/v2.1/workflows/shuffle_approval_gate.json)
+- [Deployment and operations runbook](SECURITY_LAB_V21_DEPLOYMENT_RUNBOOK.md)
+- [Threat model and abuse cases](SECURITY_LAB_V21_THREAT_MODEL.md)
+- [CI contract and replay run](https://github.com/DJM2050/DJM2050/actions/runs/52006629934)
+
+**Current boundary:** local synthetic replay and case-draft generation are implemented. No live sensor ingestion, TheHive API submission, imported Shuffle workflow, automated response or production deployment is claimed. The next maturity level requires an isolated lab, exact upstream release selection, least-privilege identities and recorded runtime evidence.
+
 ## Delivery status
 
 | ID | Project | Current status | Core evidence |
