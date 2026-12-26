@@ -1,0 +1,60 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+MODULE_PATH = ROOT / "security-lab/v2.1/integration/case_bridge.py"
+spec = importlib.util.spec_from_file_location("case_bridge", MODULE_PATH)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class CaseBridgeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        fixtures = ROOT / "security-lab/v2.1/fixtures"
+        cls.wazuh = module.validate_event(
+            __import__("runpy").run_path(str(ROOT / "security-lab/v2.1/adapter/normalize_event.py"))["normalize"](
+                json.loads((fixtures / "wazuh_alert.json").read_text(encoding="utf-8"))
+            )
+        )
+
+    def test_case_payload_has_provenance_and_approval_gate(self):
+        draft = module.build_case(self.wazuh)
+        payload = draft["thehive_case_payload"]
+        self.assertEqual(payload["severity"], 3)
+        self.assertIn("Source event ID:", payload["description"])
+        self.assertTrue(draft["approval_required"])
+        self.assertFalse(draft["response_actions_enabled"])
+        self.assertTrue(draft["case_key"].startswith("bari-"))
+
+    def test_observables_are_deduplicated(self):
+        entities = [
+            {"type": "ip", "value": "198.51.100.10"},
+            {"type": "ip", "value": "198.51.100.10"},
+            {"type": "host", "name": "lab-host"},
+        ]
+        self.assertEqual(len(module.observable_list(entities)), 1)
+
+    def test_replay_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            state = root / "state.sqlite3"
+            output = root / "cases.jsonl"
+            first = module.process([self.wazuh], state, output)
+            second = module.process([self.wazuh], state, output)
+            self.assertEqual(first, (1, 0))
+            self.assertEqual(second, (0, 1))
+            self.assertEqual(len(output.read_text(encoding="utf-8").splitlines()), 1)
+
+    def test_rejects_wrong_schema(self):
+        event = dict(self.wazuh)
+        event["schema_version"] = "security-event/v9"
+        with self.assertRaises(module.ContractError):
+            module.build_case(event)
+
+
+if __name__ == "__main__":
+    unittest.main()
