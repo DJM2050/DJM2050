@@ -98,7 +98,7 @@ def build_case(event: dict[str, Any]) -> dict[str, Any]:
         if isinstance(technique, str) and technique.startswith("T"):
             tags.append("attack:" + technique)
 
-    # TheHive 5 case creation field conventions; this is a payload draft only.
+    # TheHive Public API v1 case creation fields; verify against the target release.
     case = {
         "title": f"[{event['severity'].upper()}] {source['product']}: {description[:160]}",
         "description": (
