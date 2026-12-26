@@ -297,7 +297,7 @@ def process_groups(groups: list[dict[str, Any]], state_db: Path, output: Path) -
                 [(event_id, fingerprint, draft["case_key"])
                  for event_id, fingerprint in expected.items()],
             )
-            out.write(json.dumps(draft, sort_keys=True) + "\\n")
+            out.write(json.dumps(draft, sort_keys=True) + "\n")
             created += 1
         db.commit()
     return created, duplicates
