@@ -52,7 +52,7 @@ def run_pipeline(fixtures_dir: Path, output_dir: Path) -> dict[str, Any]:
         event = normalizer(raw)
         bridge.validate_event(event)
         event_path = event_dir / f"{label}-event.json"
-        event_path.write_text(json.dumps(event, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        event_path.write_text(json.dumps(event, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         events.append(event)
 
     state_db = output_dir / "state" / "case-bridge.sqlite3"
