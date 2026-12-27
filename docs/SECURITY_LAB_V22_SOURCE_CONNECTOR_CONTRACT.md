@@ -19,7 +19,9 @@ References:
 - Wazuh architecture and component/API separation: https://documentation.wazuh.com/current/getting-started/architecture.html
 - Wazuh indexer API: https://documentation.wazuh.com/current/user-manual/indexer-api/index.html
 - Wazuh 5.x event normalization and data streams: https://documentation.wazuh.com/current/user-manual/data-analysis/events.html
-- Security Onion API licensing and scope: https://docs.securityonion.net/en/3/main/connect-api.html\n- Security Onion 3 Zeek field mapping: https://docs.securityonion.net/en/3/main/zeek-fields.html\n- Security Onion 3 NIDS alert fields: https://docs.securityonion.net/en/3/main/alert-data-fields.html
+- Security Onion API licensing and scope: https://docs.securityonion.net/en/3/main/connect-api.html
+- Security Onion 3 Zeek field mapping: https://docs.securityonion.net/en/3/main/zeek-fields.html
+- Security Onion 3 NIDS alert fields: https://docs.securityonion.net/en/3/main/alert-data-fields.html
 
 ## Transport contract
 
@@ -35,7 +37,9 @@ References:
 
 ## Mapping is deliberately separate
 
-Security Onion 3 Zeek and Suricata mappings now use the platform's documented Elasticsearch field contracts: Zeek `ts` is indexed as `@timestamp`, `uid` as `log.id.uid`, originator/responder IPs and ports as `source.*` and `destination.*`; Suricata NIDS alerts expose `event.module:Suricata`, `event.dataset:alert`, `source.*`, `destination.*`, `network.transport`, and `rule.*`. The v2.2 adapter consumes those fields and preserves index/document provenance. The mapping is validated with synthetic records; actual deployed parser output still requires lab verification.\n\nThe Wazuh 5.x normalized event model and Security Onion's Zeek/Suricata event mappings are not assumed to be identical. A Wazuh 5.x WCS normalizer now consumes an Elasticsearch hit, preserves the Wazuh event ID plus index/document provenance, and deliberately excludes `event.original` from the canonical payload. It is validated against a synthetic fixture shaped from the documented WCS event example. The existing Wazuh alert-shaped and Zeek/Suricata normalizers remain offline fixture adapters. Before enabling a live mapping, collect sanitized representative documents from the exact deployed versions and test:
+Security Onion 3 Zeek and Suricata mappings now use the platform's documented Elasticsearch field contracts: Zeek `ts` is indexed as `@timestamp`, `uid` as `log.id.uid`, originator/responder IPs and ports as `source.*` and `destination.*`; Suricata NIDS alerts expose `event.module:Suricata`, `event.dataset:alert`, `source.*`, `destination.*`, `network.transport`, and `rule.*`. The v2.2 adapter consumes those fields and preserves index/document provenance. The mapping is validated with synthetic records; actual deployed parser output still requires lab verification.
+
+The Wazuh 5.x normalized event model and Security Onion's Zeek/Suricata event mappings are not assumed to be identical. A Wazuh 5.x WCS normalizer now consumes an Elasticsearch hit, preserves the Wazuh event ID plus index/document provenance, and deliberately excludes `event.original` from the canonical payload. It is validated against a synthetic fixture shaped from the documented WCS event example. The existing Wazuh alert-shaped and Zeek/Suricata normalizers remain offline fixture adapters. Before enabling a live mapping, collect sanitized representative documents from the exact deployed versions and test:
 - timestamp field and timezone;
 - stable source event identifier;
 - event category and event type;
@@ -63,7 +67,8 @@ No live schema sample has been supplied, so no live source mapping is marked com
 - [x] Explicit index pattern validation.
 - [x] Bounded page size and response bytes.
 - [x] Deterministic `search_after` pagination contract.
-- [x] Wazuh 5.x WCS normalizer and synthetic Elasticsearch-hit fixture.\n- [x] Security Onion 3 Zeek and Suricata Elasticsearch-hit adapters using documented field mappings.
+- [x] Wazuh 5.x WCS normalizer and synthetic Elasticsearch-hit fixture.
+- [x] Security Onion 3 Zeek and Suricata Elasticsearch-hit adapters using documented field mappings.
 - [x] Read-only method surface with no mutation endpoints.
 - [x] Unit tests using mocked HTTP; no real source endpoint contacted.
 - [ ] Validate Wazuh 5.x index/data-stream permissions and field mappings against a disposable lab.
