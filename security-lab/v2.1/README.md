@@ -46,7 +46,9 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic correlation by shared source IP and bounded time window.
 - `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped alert/case payload mapper with SQLite idempotency and event-ID collision detection.
-- `security-lab/v2.1/integration/thehive_api_client.py`: opt-in TheHive Public API v1 client with HTTPS enforcement and explicit analyst approval for alert-to-case promotion.\n- `security-lab/v2.1/integration/read_only_search_client.py`: bounded, TLS-validated, read-only Elasticsearch-compatible search transport; no index, bulk, update or delete methods.\n- `docs/SECURITY_LAB_V22_SOURCE_CONNECTOR_CONTRACT.md`: Wazuh 5.x / Security Onion 3.x source access decisions, trust boundaries, mapping requirements and acceptance criteria.
+- `security-lab/v2.1/integration/thehive_api_client.py`: opt-in TheHive Public API v1 client with HTTPS enforcement and explicit analyst approval for alert-to-case promotion.
+- `security-lab/v2.1/integration/read_only_search_client.py`: bounded, TLS-validated, read-only Elasticsearch-compatible search transport; no index, bulk, update or delete methods.
+- `docs/SECURITY_LAB_V22_SOURCE_CONNECTOR_CONTRACT.md`: Wazuh 5.x / Security Onion 3.x source access decisions, trust boundaries, mapping requirements and acceptance criteria.
 - `security-lab/v2.1/integration/audit_ledger.py`: local hash-chained analyst-decision ledger with verification and tamper detection.
 - `security-lab/v2.1/integration/run_demo.py`: one-command replay of all three sources through correlation and case generation.
 - `security-lab/v2.1/integration/preflight.py`: read-only Linux host check against the documented Security Onion Standalone + Wazuh component floor.
@@ -115,7 +117,9 @@ Do not attach a Security Onion sniffing interface to a production network for th
 - [x] Canonical event schema and synthetic Wazuh fixture committed.
 - [x] Deterministic Wazuh normalizer with unit tests.
 - [x] Synthetic Zeek connection and Suricata EVE alert normalizers with unit tests.
-- [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.\n- [x] Implement and test a read-only, TLS-validated, bounded search transport with explicit index patterns and pagination contract.\n- [x] Document Wazuh 5.x API separation and Security Onion Pro API licensing boundary.
+- [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.
+- [x] Implement and test a read-only, TLS-validated, bounded search transport with explicit index patterns and pagination contract.
+- [x] Document Wazuh 5.x API separation and Security Onion Pro API licensing boundary.
 - [x] Demonstrate same-source event idempotency, collision rejection and provenance preservation in local case-draft generation.
 - [x] Correlate synthetic Zeek and Suricata records by shared source IP and bounded time window; preserve source evidence in a single case draft.
 - [x] Generate TheHive-compatible case payloads and observable drafts offline.
