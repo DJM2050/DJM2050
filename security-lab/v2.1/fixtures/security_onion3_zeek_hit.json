@@ -1,0 +1,35 @@
+{
+  "_index": "so-zeek-conn-2026.12.27",
+  "_id": "bari-so-zeek-0001",
+  "_source": {
+    "@timestamp": "2026-12-27T04:10:00.000Z",
+    "event": {
+      "module": "zeek",
+      "dataset": "conn",
+      "category": [
+        "network"
+      ],
+      "kind": "event"
+    },
+    "log": {
+      "id": {
+        "uid": "Csynthetic123"
+      }
+    },
+    "source": {
+      "ip": "203.0.113.20",
+      "port": 49152
+    },
+    "destination": {
+      "ip": "198.51.100.20",
+      "port": 443
+    },
+    "network": {
+      "transport": "tcp",
+      "protocol": "https"
+    },
+    "observer": {
+      "name": "so-lab-sensor-01"
+    }
+  }
+}
