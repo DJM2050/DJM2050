@@ -1,9 +1,10 @@
-name: Security Lab v2.1 Contract Tests
+name: Security Lab v2.2 Contract Tests
 
 on:
   push:
     paths:
       - "security-lab/v2.1/**"
+      - "docs/SECURITY_LAB_V22_SOURCE_CONNECTOR_CONTRACT.md"
       - "schemas/security-event-v1.schema.json"
       - ".github/workflows/security-lab-v21.yml"
   pull_request:
