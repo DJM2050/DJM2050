@@ -39,10 +39,12 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 ## 3. Repository contents
 
 - `schemas/security-event-v1.schema.json`: canonical event contract.
-- `security-lab/v2.1/fixtures/wazuh_alert.json`: synthetic, non-sensitive Wazuh-shaped alert.
+- `security-lab/v2.1/fixtures/wazuh_alert.json`: synthetic, non-sensitive Wazuh 4.x-shaped alert.
+- `security-lab/v2.1/fixtures/wazuh5_wcs_hit.json`: synthetic Wazuh 5.x WCS Elasticsearch hit.
 - `security-lab/v2.1/fixtures/zeek_conn.json`: synthetic Zeek connection record.
 - `security-lab/v2.1/fixtures/suricata_eve_alert.json`: synthetic Suricata EVE alert.
-- `security-lab/v2.1/adapter/normalize_event.py`: Wazuh standard-library normalizer.
+- `security-lab/v2.1/adapter/normalize_event.py`: Wazuh 4.x-shaped alert fixture normalizer.
+- `security-lab/v2.1/adapter/normalize_wazuh5_wcs.py`: Wazuh 5.x WCS Elasticsearch-hit normalizer; retains index/document provenance and excludes raw `event.original`.
 - `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic correlation by shared source IP and bounded time window.
 - `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped alert/case payload mapper with SQLite idempotency and event-ID collision detection.
@@ -115,10 +117,11 @@ Do not attach a Security Onion sniffing interface to a production network for th
 ## 8. Acceptance criteria for the next increment
 
 - [x] Canonical event schema and synthetic Wazuh fixture committed.
-- [x] Deterministic Wazuh normalizer with unit tests.
+- [x] Deterministic Wazuh 4.x-shaped alert and Wazuh 5.x WCS event normalizers with unit tests.
 - [x] Synthetic Zeek connection and Suricata EVE alert normalizers with unit tests.
 - [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.
 - [x] Implement and test a read-only, TLS-validated, bounded search transport with explicit index patterns and pagination contract.
+- [x] Add a Wazuh 5.x WCS normalizer using the documented normalized event field model and a synthetic Elasticsearch-hit fixture.
 - [x] Document Wazuh 5.x API separation and Security Onion Pro API licensing boundary.
 - [x] Demonstrate same-source event idempotency, collision rejection and provenance preservation in local case-draft generation.
 - [x] Correlate synthetic Zeek and Suricata records by shared source IP and bounded time window; preserve source evidence in a single case draft.
