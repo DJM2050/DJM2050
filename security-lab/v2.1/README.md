@@ -41,11 +41,13 @@ The current code implements **synthetic Wazuh/Zeek/Suricata fixtures → canonic
 - `schemas/security-event-v1.schema.json`: canonical event contract.
 - `security-lab/v2.1/fixtures/wazuh_alert.json`: synthetic, non-sensitive Wazuh 4.x-shaped alert.
 - `security-lab/v2.1/fixtures/wazuh5_wcs_hit.json`: synthetic Wazuh 5.x WCS Elasticsearch hit.
+- `security-lab/v2.1/fixtures/security_onion3_zeek_hit.json` and `security_onion3_suricata_alert_hit.json`: synthetic Security Onion 3 Elasticsearch hits.
 - `security-lab/v2.1/fixtures/zeek_conn.json`: synthetic Zeek connection record.
 - `security-lab/v2.1/fixtures/suricata_eve_alert.json`: synthetic Suricata EVE alert.
 - `security-lab/v2.1/adapter/normalize_event.py`: Wazuh 4.x-shaped alert fixture normalizer.
 - `security-lab/v2.1/adapter/normalize_wazuh5_wcs.py`: Wazuh 5.x WCS Elasticsearch-hit normalizer; retains index/document provenance and excludes raw `event.original`.
-- `security-lab/v2.1/adapter/normalize_network_event.py`: Zeek and Suricata standard-library normalizer.
+- `security-lab/v2.1/adapter/normalize_network_event.py`: raw Zeek and Suricata fixture normalizer.
+- `security-lab/v2.1/adapter/normalize_security_onion3.py`: Security Onion 3 Elasticsearch-hit normalizer for documented Zeek `log.id.uid` / source / destination fields and Suricata NIDS alert rule fields.
 - `security-lab/v2.1/integration/correlate_events.py`: deterministic correlation by shared source IP and bounded time window.
 - `security-lab/v2.1/integration/case_bridge.py`: TheHive-compatible grouped alert/case payload mapper with SQLite idempotency and event-ID collision detection.
 - `security-lab/v2.1/integration/thehive_api_client.py`: opt-in TheHive Public API v1 client with HTTPS enforcement and explicit analyst approval for alert-to-case promotion.
@@ -119,6 +121,7 @@ Do not attach a Security Onion sniffing interface to a production network for th
 - [x] Canonical event schema and synthetic Wazuh fixture committed.
 - [x] Deterministic Wazuh 4.x-shaped alert and Wazuh 5.x WCS event normalizers with unit tests.
 - [x] Synthetic Zeek connection and Suricata EVE alert normalizers with unit tests.
+- [x] Security Onion 3 Elasticsearch mappings for Zeek conn and Suricata NIDS alert documents, validated with synthetic fixtures.
 - [ ] Replay sanitized Wazuh and Security Onion events from an isolated lab.
 - [x] Implement and test a read-only, TLS-validated, bounded search transport with explicit index patterns and pagination contract.
 - [x] Add a Wazuh 5.x WCS normalizer using the documented normalized event field model and a synthetic Elasticsearch-hit fixture.
