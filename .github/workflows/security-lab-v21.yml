@@ -35,6 +35,8 @@ jobs:
         run: |
           python -m json.tool security-lab/v2.1/fixtures/wazuh_alert.json > /dev/null
           python -m json.tool security-lab/v2.1/fixtures/wazuh5_wcs_hit.json > /dev/null
+          python -m json.tool security-lab/v2.1/fixtures/security_onion3_zeek_hit.json > /dev/null
+          python -m json.tool security-lab/v2.1/fixtures/security_onion3_suricata_alert_hit.json > /dev/null
           python -m json.tool security-lab/v2.1/fixtures/zeek_conn.json > /dev/null
           python -m json.tool security-lab/v2.1/fixtures/suricata_eve_alert.json > /dev/null
           python -m json.tool schemas/security-event-v1.schema.json > /dev/null
@@ -42,10 +44,14 @@ jobs:
         run: |
           python security-lab/v2.1/adapter/normalize_event.py security-lab/v2.1/fixtures/wazuh_alert.json > /tmp/wazuh-event.json
           python security-lab/v2.1/adapter/normalize_wazuh5_wcs.py security-lab/v2.1/fixtures/wazuh5_wcs_hit.json > /tmp/wazuh5-event.json
+          python security-lab/v2.1/adapter/normalize_security_onion3.py security-lab/v2.1/fixtures/security_onion3_zeek_hit.json > /tmp/so-zeek-event.json
+          python security-lab/v2.1/adapter/normalize_security_onion3.py security-lab/v2.1/fixtures/security_onion3_suricata_alert_hit.json > /tmp/so-suricata-event.json
           python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/zeek_conn.json > /tmp/zeek-event.json
           python security-lab/v2.1/adapter/normalize_network_event.py security-lab/v2.1/fixtures/suricata_eve_alert.json > /tmp/suricata-event.json
           python -m json.tool /tmp/wazuh-event.json > /dev/null
           python -m json.tool /tmp/wazuh5-event.json > /dev/null
+          python -m json.tool /tmp/so-zeek-event.json > /dev/null
+          python -m json.tool /tmp/so-suricata-event.json > /dev/null
           python -m json.tool /tmp/zeek-event.json > /dev/null
           python -m json.tool /tmp/suricata-event.json > /dev/null
       - name: Execute full offline SOC pipeline
