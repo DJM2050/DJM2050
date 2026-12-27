@@ -2,7 +2,7 @@
   "_index": "wazuh-events-v5-network-activity",
   "_id": "bari-synthetic-wazuh5-0001",
   "_source": {
-    "@timestamp": "2026-12-27T04:00:00.000Z",
+    "@timestamp": "2026-12-27T04:10:30.000Z",
     "wazuh": {
       "cluster": {
         "name": "bari-lab"
@@ -35,7 +35,7 @@
       }
     },
     "source": {
-      "ip": "203.0.113.10",
+      "ip": "203.0.113.20",
       "port": 53000
     },
     "network": {
