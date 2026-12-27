@@ -1,0 +1,49 @@
+{
+  "_index": "wazuh-events-v5-network-activity",
+  "_id": "bari-synthetic-wazuh5-0001",
+  "_source": {
+    "@timestamp": "2026-12-27T04:00:00.000Z",
+    "wazuh": {
+      "cluster": {
+        "name": "bari-lab"
+      },
+      "event": {
+        "id": "bari-synthetic-event-0001"
+      },
+      "integration": {
+        "name": "synthetic-dns",
+        "category": "network-activity"
+      }
+    },
+    "event": {
+      "category": [
+        "network"
+      ],
+      "type": [
+        "protocol"
+      ],
+      "action": "dns-query",
+      "kind": "event",
+      "outcome": "success",
+      "severity": 20
+    },
+    "dns": {
+      "question": {
+        "name": "updates.example.test",
+        "type": "A",
+        "class": "IN"
+      }
+    },
+    "source": {
+      "ip": "203.0.113.10",
+      "port": 53000
+    },
+    "network": {
+      "protocol": "dns",
+      "transport": "udp"
+    },
+    "host": {
+      "name": "lab-endpoint-01"
+    }
+  }
+}
