@@ -1,0 +1,36 @@
+{
+  "_index": "so-suricata-alert-2026.12.27",
+  "_id": "bari-so-suricata-0001",
+  "_source": {
+    "@timestamp": "2026-12-27T04:11:00.000Z",
+    "event": {
+      "module": "suricata",
+      "dataset": "alert",
+      "category": [
+        "intrusion_detection"
+      ],
+      "kind": "alert"
+    },
+    "source": {
+      "ip": "203.0.113.20",
+      "port": 49152
+    },
+    "destination": {
+      "ip": "198.51.100.20",
+      "port": 443
+    },
+    "network": {
+      "transport": "tcp"
+    },
+    "rule": {
+      "gid": 1,
+      "name": "Synthetic test signature",
+      "rule": "9000001",
+      "rev": 1,
+      "severity": 2
+    },
+    "observer": {
+      "name": "so-lab-sensor-01"
+    }
+  }
+}
