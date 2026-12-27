@@ -69,6 +69,7 @@ No live schema sample has been supplied, so no live source mapping is marked com
 - [x] Deterministic `search_after` pagination contract.
 - [x] Wazuh 5.x WCS normalizer and synthetic Elasticsearch-hit fixture.
 - [x] Security Onion 3 Zeek and Suricata Elasticsearch-hit adapters using documented field mappings.
+- [x] Cross-source correlation test joining one Wazuh 5.x WCS event with Security Onion Zeek and Suricata records using shared source IP and a bounded time window.
 - [x] Read-only method surface with no mutation endpoints.
 - [x] Unit tests using mocked HTTP; no real source endpoint contacted.
 - [ ] Validate Wazuh 5.x index/data-stream permissions and field mappings against a disposable lab.
