@@ -48,6 +48,28 @@ class SecurityOnion3AdapterTests(unittest.TestCase):
         with self.assertRaises(MODULE.InputError):
             MODULE.normalize(hit)
 
+
+    def test_wazuh5_and_security_onion_events_correlate_cross_source(self):
+        wazuh_path = ROOT / "security-lab/v2.1/adapter/normalize_wazuh5_wcs.py"
+        wazuh_spec = importlib.util.spec_from_file_location("wazuh5_cross_source", wazuh_path)
+        wazuh_module = importlib.util.module_from_spec(wazuh_spec)
+        sys.modules[wazuh_spec.name] = wazuh_module
+        wazuh_spec.loader.exec_module(wazuh_module)
+        correlate_path = ROOT / "security-lab/v2.1/integration/correlate_events.py"
+        correlate_spec = importlib.util.spec_from_file_location("cross_source_correlator", correlate_path)
+        correlate_module = importlib.util.module_from_spec(correlate_spec)
+        sys.modules[correlate_spec.name] = correlate_module
+        correlate_spec.loader.exec_module(correlate_module)
+        events = [
+            wazuh_module.normalize(self.load("wazuh5_wcs_hit.json")),
+            MODULE.normalize(self.load("security_onion3_zeek_hit.json")),
+            MODULE.normalize(self.load("security_onion3_suricata_alert_hit.json")),
+        ]
+        groups = correlate_module.correlate(events, window_seconds=300)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(len(groups[0]["events"]), 3)
+        self.assertEqual(groups[0]["shared_source_ips"], ["203.0.113.20"])
+
     def test_rejects_missing_document_provenance(self):
         hit = self.load("security_onion3_zeek_hit.json")
         del hit["_id"]
