@@ -35,7 +35,7 @@ References:
 
 ## Mapping is deliberately separate
 
-The Wazuh 5.x normalized event model and Security Onion's Zeek/Suricata event mappings are not assumed to be identical. The existing Wazuh-shaped and Zeek/Suricata normalizers remain offline fixture adapters. Before enabling a live mapping, collect sanitized representative documents from the exact deployed versions and test:
+The Wazuh 5.x normalized event model and Security Onion's Zeek/Suricata event mappings are not assumed to be identical. A Wazuh 5.x WCS normalizer now consumes an Elasticsearch hit, preserves the Wazuh event ID plus index/document provenance, and deliberately excludes `event.original` from the canonical payload. It is validated against a synthetic fixture shaped from the documented WCS event example. The existing Wazuh alert-shaped and Zeek/Suricata normalizers remain offline fixture adapters. Before enabling a live mapping, collect sanitized representative documents from the exact deployed versions and test:
 - timestamp field and timezone;
 - stable source event identifier;
 - event category and event type;
@@ -63,6 +63,7 @@ No live schema sample has been supplied, so no live source mapping is marked com
 - [x] Explicit index pattern validation.
 - [x] Bounded page size and response bytes.
 - [x] Deterministic `search_after` pagination contract.
+- [x] Wazuh 5.x WCS normalizer and synthetic Elasticsearch-hit fixture.
 - [x] Read-only method surface with no mutation endpoints.
 - [x] Unit tests using mocked HTTP; no real source endpoint contacted.
 - [ ] Validate Wazuh 5.x index/data-stream permissions and field mappings against a disposable lab.
