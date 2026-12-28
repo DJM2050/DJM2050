@@ -33,7 +33,7 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 | SEC-07 | AI Agent Security Gateway | CI-validated v0.1 prototype | Principal/tool allowlists, argument schemas, risk decisions and injection marker evaluation |
 | SEC-08 | Network Detection & Response | CI-validated v0.1 prototype | Zeek/Suricata-style local normalization and batch correlation |
 | SEC-09 | Threat Intelligence Fusion | CI-validated v0.1 prototype | Local IP/domain/hash fusion, expiry/revocation filtering and provenance-aware enrichment |
-| SEC-10 | Purple-Team Metrics & Assurance | CI-validated v0.1 prototype | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |
+| SEC-10 | Purple-Team Metrics & Assurance | CI-validated v0.1 prototype | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |\n| SEC-11 | Endpoint Threat Hunting & DFIR | CI-tested v0.1 prototype | Read-only endpoint snapshot triage, process/service/autorun heuristics, 5 MiB input ceiling, complete per-record SHA-256 manifest and deterministic findings; no live collection |
 
 ## Project links
 
@@ -46,7 +46,7 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 - [SEC-07 — AI Agent Security Gateway](../projects/SEC-07-ai-agent-security-gateway/)
 - [SEC-08 — Network Detection & Response](../projects/SEC-08-network-detection-response/)
 - [SEC-09 — Threat Intelligence Fusion](../projects/SEC-09-threat-intelligence-fusion/)
-- [SEC-10 — Purple-Team Metrics & Assurance](../projects/SEC-10-purple-team-metrics-assurance/)
+- [SEC-10 — Purple-Team Metrics & Assurance](../projects/SEC-10-purple-team-metrics-assurance/)\n- [SEC-11 — Endpoint Threat Hunting & DFIR](../projects/SEC-11-endpoint-threat-hunting-dfir/)
 
 ## Maturity and evidence rules
 
