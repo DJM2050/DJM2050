@@ -28,7 +28,7 @@ jobs:
           cache: pip
           cache-dependency-path: projects/SEC-06-cloud-kubernetes-threat-detection/pyproject.toml
       - name: Install package and test runner
-        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
       - name: Run tests
         run: pytest -q
       - name: Run sample analysis
