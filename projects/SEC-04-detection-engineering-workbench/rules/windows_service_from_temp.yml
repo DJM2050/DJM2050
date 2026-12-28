@@ -1,0 +1,25 @@
+title: Windows Service Image Referencing a User-Writable Temporary Path
+id: 8b3a7e0f-32b5-4a4f-9f41-2a7a4e6b9c11
+status: test
+description: Identify a Windows service installation event whose image path references a user-writable temporary directory. Treat as a triage signal, not proof of malicious service installation.
+author: BARI Technologies - Defensive Engineering Portfolio
+date: 2026/12/28
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_event:
+    EventID: 7045
+  selection_path:
+    ImagePath|contains:
+      - "\\AppData\\Local\\Temp\\"
+      - "\\Users\\Public\\"
+  condition: selection_event and selection_path
+falsepositives:
+  - Approved software installers using temporary extraction paths
+  - Internal service deployment tooling
+level: high
+tags:
+  - attack.t1543.003
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
