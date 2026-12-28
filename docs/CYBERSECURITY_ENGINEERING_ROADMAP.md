@@ -10,7 +10,7 @@ The [2026 competitive engineering benchmark](CYBERSECURITY_COMPETITIVE_BENCHMARK
 
 See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MATRIX.md) for the SIEM/XDR, SOAR, EDR, IDS/IPS, pentesting, threat-intelligence and unified-stack references, including ARTEX's research-only adoption gates.
 
-## v2.1 unified SOC integration lab
+## v2.2 unified SOC integration lab
 
 The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffle**. The current CI-validated local path normalizes synthetic Wazuh, Zeek and Suricata events into `security-event/v1`, correlates network events by source IP and time window, generates TheHive alert-ingestion and analyst-promotion case payload drafts, and tests a default-deny Shuffle approval workflow contract. The case bridge uses SQLite for idempotency, preserves every source event ID and rejects event reassignment or changed-content collisions.
 
