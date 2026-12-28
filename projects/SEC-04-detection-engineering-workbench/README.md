@@ -31,7 +31,7 @@ Requires Python 3.11+.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
-sec04-workbench --rule rules/failed-logon-burst.yml --events data/events.json --output artifacts/replay.json
+sec04-workbench --rule rules/failed-network-logon.yml --events data/events.json --output artifacts/replay.json
 sec04-catalog --rules-dir rules --output artifacts/catalogue.json
 pytest -q
 ~~~
