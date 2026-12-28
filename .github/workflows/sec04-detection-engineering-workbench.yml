@@ -36,7 +36,7 @@ jobs:
       - name: Assert catalogue coverage and conformance boundary
         run: python -c "import json; r=json.load(open('artifacts/catalogue.json')); assert r['rule_count']==3 and r['technique_count']==3 and r['quality_policy']['full_sigma_specification_conformance'] is False; print('rules:', r['rule_count'], 'ATT&CK techniques:', r['technique_count'])"
       - name: Run sample replay
-        run: sec04-workbench --rule rules/failed-logon-burst.yml --events data/events.json --output artifacts/replay.json
+        run: sec04-workbench --rule rules/failed-network-logon.yml --events data/events.json --output artifacts/replay.json
       - name: Publish detection engineering evidence
         uses: actions/upload-artifact@v4
         with:
