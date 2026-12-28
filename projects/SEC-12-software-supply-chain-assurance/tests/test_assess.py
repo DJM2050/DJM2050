@@ -51,6 +51,12 @@ class Sec12Tests(unittest.TestCase):
         result = assess(self.sbom, self.trivy, "a" * 64, "b" * 64, "CRITICAL")
         self.assertEqual(result["policy"]["decision"], "pass")
 
+    def test_unknown_severity_fails_closed(self):
+        report = {"Results": [{"Vulnerabilities": [{"VulnerabilityID": "CVE-UNKNOWN", "Severity": "NOT_A_LEVEL"}]}]}
+        result = assess(self.sbom, report, "a" * 64, "b" * 64, "CRITICAL")
+        self.assertEqual(result["policy"]["decision"], "fail")
+        self.assertEqual(result["vulnerability_summary"]["by_severity"]["UNKNOWN"], 1)
+
     def test_input_hashes_are_preserved(self):
         result = assess(self.sbom, self.trivy, "a" * 64, "b" * 64)
         self.assertEqual(result["evidence"]["sbom_sha256"], "a" * 64)
