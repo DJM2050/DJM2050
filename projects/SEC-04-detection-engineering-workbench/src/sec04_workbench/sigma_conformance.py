@@ -35,7 +35,7 @@ def validate_directory(rules_dir: Path) -> dict[str, Any]:
     for path in paths:
         try:
             rule = SigmaRule.from_yaml(path.read_text(encoding="utf-8"))
-            collection = SigmaCollection(rules=[rule])
+            collection = SigmaCollection(init_rules=[rule])
             queries = TextQueryTestBackend().convert(collection)
         except Exception as exc:
             raise SigmaConformanceError(f"{path.name}: pySigma validation failed: {exc}") from exc
