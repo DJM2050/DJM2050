@@ -1,22 +1,23 @@
-# SEC-06 — Cloud & Kubernetes Threat Detection
+# SEC-06 — Cloud, Kubernetes & Runtime Threat Detection
 
-> Defensive cloud security · Kubernetes control-plane review · Offline audit telemetry
+> Defensive cloud security · Kubernetes control-plane review · eBPF runtime telemetry · Offline analysis
 
-SEC-06 evaluates normalized cloud and Kubernetes audit records for selected high-risk identity, workload, storage and network configurations. It produces traceable findings and human-review recommendations.
+SEC-06 evaluates normalized cloud, Kubernetes audit and runtime security events. The v0.2 increment adds source-specific, read-only normalizers for documented Falco JSON alerts and Tetragon `process_exec` JSON events, alongside existing cloud/Kubernetes audit checks.
 
-**Status:** v0.1 prototype. Synthetic local JSON only; no live cloud or Kubernetes integration.
+**Status:** CI-tested offline prototype. Fixtures are synthetic and based on upstream documented field contracts; no Falco or Tetragon daemon, Kubernetes cluster or cloud account is connected.
 
 ![SEC-06 architecture](docs/architecture.svg)
 
 ## Capabilities
 
-| Capability | v0.1 evidence |
+| Capability | Evidence |
 |---|---|
-| Event contract | Unique IDs, required fields, source allowlist and timezone-aware timestamps |
-| Kubernetes controls | Privileged pod, cluster-admin binding and anonymous API-read indicators |
-| Cloud controls | Public object storage and internet-wide ingress indicators |
-| Evidence | Event IDs, identity, resource, timestamp and rationale |
-| Governance | Human-review recommendations; no response execution |
+| Cloud/Kubernetes audit | Privileged pod, cluster-admin binding, anonymous API read, public storage and internet-wide ingress indicators |
+| Falco runtime | JSON output normalizer for timestamp, rule, priority, hostname, tags and output_fields |
+| Tetragon runtime | JSON process_exec normalizer for exec ID, process binary/arguments, UID, node and pod/container metadata |
+| Runtime triage | Shell in container and process image in temporary path indicators |
+| Data quality | Unique event IDs, timezone-aware timestamps, priority allowlist and process identity checks |
+| Governance | Human-review findings; no enforcement or response execution |
 
 ## Quick start
 
@@ -26,18 +27,23 @@ Requires Python 3.11+.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
-sec06-cloud-scan --input data/events.json --output artifacts/findings.json
+sec06-cloud-scan --input data/events.json --output artifacts/cloud-findings.json
+sec06-runtime-normalize --source falco --input data/falco_alert.json --output artifacts/falco-events.json
+sec06-runtime-normalize --source tetragon --input data/tetragon_process_exec.json --output artifacts/tetragon-events.json
+sec06-cloud-scan --input artifacts/runtime-events.json --output artifacts/runtime-findings.json
 pytest -q
 ~~~
 
+The last command expects a combined JSON array of normalized Falco and Tetragon events; the CI workflow demonstrates the normalization and analysis sequence.
+
 ## Architecture and security
 
-See [HLD/LLD architecture](docs/ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md). The implementation is local and deterministic. No cloud credentials, cluster credentials, external API, configuration update or workload action is present.
+See [HLD/LLD architecture](docs/ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md). All adapters are offline, deterministic and read-only. No cloud credentials, cluster credentials, external API, policy update or workload action is present.
 
 ## Limitations
 
-The normalized fields are demonstration contracts, not direct AWS CloudTrail, Azure Activity Log, Google Cloud Audit Log or Kubernetes audit schema support. No admission controller, cloud posture management or live runtime detection is claimed. A finding must be contextualized by the platform owner.
+The adapters implement a documented subset of Falco JSON output and Tetragon `process_exec`; they do not support all event types, fields, version variants or gRPC interfaces. Synthetic fixtures are not proof of parser compatibility with a live deployment. Performance, event loss, kernel compatibility, eBPF overhead and policy enforcement are not tested. No live runtime protection is claimed.
 
 ## Responsible use
 
-Use synthetic fixtures or audit exports you are explicitly authorized to process. Minimize sensitive attributes and never commit credentials or production identity data.
+Use synthetic fixtures or telemetry you are explicitly authorized to process. Minimize sensitive attributes and never commit credentials or production identity data.
