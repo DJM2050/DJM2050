@@ -19,9 +19,10 @@ SHA256 = re.compile(r"^[a-fA-F0-9]{64}$")
 WEB_PARENTS = {"nginx", "apache", "apache2", "httpd", "php-fpm", "w3wp", "tomcat"}
 INTERPRETERS = {"sh", "bash", "dash", "zsh", "python", "python3", "perl", "powershell", "pwsh", "cmd"}
 WRITABLE_MARKERS = (
-    "/tmp/", "/var/tmp/", "/dev/shm/",
+    "\\tmp\\", "\\var\\tmp\\", "\\dev\\shm\\",
     "\\appdata\\local\\temp\\", "\\users\\public\\",
 )
+MAX_SNAPSHOT_BYTES = 5 * 1024 * 1024
 
 
 class SnapshotError(ValueError):
@@ -98,6 +99,9 @@ def validate_snapshot(snapshot: Any) -> dict[str, Any]:
     services = _validate_records(snapshot, "services", ("record_id", "name", "image_path"))
     autoruns = _validate_records(snapshot, "autoruns", ("record_id", "location", "path", "signer_status"))
     connections = _validate_records(snapshot, "network_connections", ("record_id", "process_name", "remote_ip", "remote_port", "protocol"))
+    all_record_ids = [record["record_id"] for group in (processes, services, autoruns, connections) for record in group]
+    if len(all_record_ids) != len(set(all_record_ids)):
+        raise SnapshotError("record_id values must be unique across all evidence categories")
 
     for process in processes:
         if isinstance(process["pid"], bool) or not isinstance(process["pid"], int) or process["pid"] <= 0:
@@ -140,16 +144,21 @@ def validate_snapshot(snapshot: Any) -> dict[str, Any]:
 def triage(snapshot: Any) -> dict[str, Any]:
     normalized = validate_snapshot(snapshot)
     findings: list[dict[str, Any]] = []
-    manifest: list[dict[str, str]] = []
-
-    def evidence(category: str, record: dict[str, Any]) -> dict[str, str]:
-        digest = _canonical_hash(record)
-        manifest.append({"category": category, "record_id": record["record_id"], "sha256": digest})
-        return {"category": category, "record_id": record["record_id"], "sha256": digest}
+    all_records = (
+        [("processes", item) for item in normalized["processes"]]
+        + [("services", item) for item in normalized["services"]]
+        + [("autoruns", item) for item in normalized["autoruns"]]
+        + [("network_connections", item) for item in normalized["network_connections"]]
+    )
+    manifest = [
+        {"category": category, "record_id": record["record_id"], "sha256": _canonical_hash(record)}
+        for category, record in all_records
+    ]
+    evidence_index = {(item["category"], item["record_id"]): item for item in manifest}
 
     def emit(rule_id: str, severity: str, title: str, rationale: str,
              category: str, record: dict[str, Any]) -> None:
-        reference = evidence(category, record)
+        reference = evidence_index[(category, record["record_id"])]
         finding_id = "EP-" + hashlib.sha256(
             (rule_id + "|" + reference["sha256"]).encode("utf-8")
         ).hexdigest()[:16]
@@ -234,9 +243,12 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="Optional JSON report output path")
     args = parser.parse_args()
     try:
-        snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
+        raw = args.snapshot.read_bytes()
+        if len(raw) > MAX_SNAPSHOT_BYTES:
+            raise SnapshotError(f"snapshot exceeds {MAX_SNAPSHOT_BYTES} byte input limit")
+        snapshot = json.loads(raw.decode("utf-8"))
         result = triage(snapshot)
-    except (OSError, json.JSONDecodeError, SnapshotError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, SnapshotError) as exc:
         print(f"endpoint triage failed: {exc}", file=sys.stderr)
         return 1
     rendered = json.dumps(result, indent=2, sort_keys=True)
