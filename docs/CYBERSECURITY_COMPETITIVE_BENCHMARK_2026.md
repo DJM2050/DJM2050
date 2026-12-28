@@ -84,7 +84,7 @@ The portfolio should be positioned as a security engineering reference platform 
 
 - [x] Upgrade SEC-04 into an ATT&CK-aware detection catalogue with strict metadata linting, stable rule IDs, duplicate detection, severity/status governance, technique coverage and pySigma 2.5.0 parser/test-backend validation. [ ] Add target-SIEM backend conversion and labelled detection-quality evaluation.
 - Add rule-level positive and negative test fixtures; report match rate, false-positive rate, false-negative rate, precision and recall only when labelled ground truth exists.
-- [x] Add Python dependency vulnerability auditing and CycloneDX 1.6 SBOM generation for SEC-04, SEC-06, SEC-09 and SEC-11 in a scheduled/PR CI workflow. [ ] Extend to all project environments and release artifacts; add secret scanning, action SHA pinning, format/type gates and signed provenance.
+- [x] Add Python dependency vulnerability auditing and CycloneDX 1.6 SBOM generation for SEC-04, SEC-06, SEC-09 and SEC-11 in a scheduled/PR CI workflow. The 2026-12-28 run passed for all four environments with zero known third-party package vulnerabilities; editable local project packages are reported as not present on PyPI and are not covered by pip-audit. [ ] Extend to all project environments and release artifacts; add secret scanning, action SHA pinning, format/type gates and signed provenance.
 - Add compatibility matrix and reproducible local test instructions.
 
 ### P1 — operational depth
