@@ -143,3 +143,20 @@ A passing unit test is not a live integration. A successful synthetic replay is 
 | Days 61–90 | Build the first analyst-facing evidence explorer over stable APIs; integrate governed AI summaries with retrieval, tool allowlists, human approvals and audit; publish operational performance and detection-quality measurements. | Usability test, latency/throughput benchmarks, labelled detection dataset, precision/recall report, audit evidence, documented limitations and public demo. |
 
 **Critical path:** live deployment is blocked until an isolated host and platform versions are confirmed. Creating a new GitHub repository, selecting a licence, enabling Issues/Discussions and moving existing project history are separate ownership decisions; they are not performed automatically by this benchmark change.
+
+
+## 9. Skills coverage applied to the portfolio
+
+| Engineering discipline | Applied project/workstream | Remaining depth |
+|---|---|---|
+| Security architecture and data engineering | v2.2 canonical event contracts, provenance, source-specific adapters and correlation | Versioned cross-project schemas, data classification, retention and multi-tenant isolation |
+| Detection engineering | SEC-04 ATT&CK catalogue, Sigma-inspired rules, official pySigma parser/test backend, positive/negative replay | Target-SIEM backend conversion, Sigma correlation rules, labelled precision/recall and rule lifecycle |
+| Network security monitoring | SEC-08 plus Zeek/Suricata normalizers in the SOC lab | Real PCAP replay, throughput, packet-loss and live parser conformance |
+| Cloud and Kubernetes security | SEC-06 cloud/Kubernetes checks plus Falco/Tetragon runtime normalizers | Live cluster and eBPF telemetry, admission policy validation and performance overhead |
+| Endpoint threat hunting and DFIR | SEC-11 snapshot validation, deterministic triage and per-record evidence hashes | osquery/Velociraptor export adapters, signed collector attestations and immutable chain of custody |
+| Threat intelligence engineering | SEC-09 provenance, confidence, expiry/revocation and STIX 2.1 subset exchange | Full STIX validation, TAXII 2.1, MISP/OpenCTI connectors, feed trust and confidence calibration |
+| SOAR and incident response | TheHive API v1 client, analyst approval gate, Shuffle contract and audit ledger | Live platform deployment, workflow retries/DLQ, case SLA, analyst UX and remote immutable audit sink |
+| AI security and agent governance | SEC-03 SOC Copilot and SEC-07 Agent Security Gateway | Retrieval evaluation, prompt-injection corpus, tool-call policy tests, model evaluation and human-override drills |
+| DevSecOps and software supply chain | CI tests, pip-audit and CycloneDX 1.6 SBOMs for four active Python projects | Secret scanning, signed provenance, action SHA pinning, complete repository SBOM and release attestations |
+| Governance and secure engineering | Threat models, SECURITY.md, CONTRIBUTING.md, CODEOWNERS and licensing/provenance policy | Dedicated product repository, licence decision, Issues/Discussions, maintainers, release cadence and vulnerability SLA |
+| Product design and operator experience | Architecture diagrams, runbooks and machine-readable evidence artifacts | Unified analyst console, search UX, case timeline, accessibility and usability studies |
