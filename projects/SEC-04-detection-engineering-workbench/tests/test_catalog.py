@@ -24,7 +24,7 @@ def test_catalogue_validates_all_rules_and_reports_attack_coverage():
 def test_each_catalogued_rule_has_positive_and_negative_replay_evidence():
     events = json.loads((ROOT / "data" / "events.json").read_text())
     expected = {
-        "failed-logon-burst.yml": (2, {"SYN-AUTH-001", "SYN-AUTH-002"}),
+        "failed-network-logon.yml": (2, {"SYN-AUTH-001", "SYN-AUTH-002"}),
         "powershell_encoded_command.yml": (1, {"SYN-PROC-001"}),
         "windows_service_from_temp.yml": (1, {"SYN-SVC-001"}),
     }
@@ -37,7 +37,7 @@ def test_each_catalogued_rule_has_positive_and_negative_replay_evidence():
 
 
 def test_catalogue_rejects_missing_attack_mapping(tmp_path):
-    source = yaml.safe_load((RULES / "failed-logon-burst.yml").read_text())
+    source = yaml.safe_load((RULES / "failed-network-logon.yml").read_text())
     source["tags"] = ["product.windows"]
     (tmp_path / "missing-attack.yml").write_text(yaml.safe_dump(source))
     with pytest.raises(CatalogError, match="attack.t"):
@@ -45,7 +45,7 @@ def test_catalogue_rejects_missing_attack_mapping(tmp_path):
 
 
 def test_catalogue_rejects_duplicate_rule_ids(tmp_path):
-    source = (RULES / "failed-logon-burst.yml").read_text()
+    source = (RULES / "failed-network-logon.yml").read_text()
     (tmp_path / "a.yml").write_text(source)
     (tmp_path / "b.yml").write_text(source.replace("Failed Network Logon from a Test Source", "Duplicate"))
     with pytest.raises(CatalogError, match="Duplicate rule UUID"):
@@ -53,7 +53,7 @@ def test_catalogue_rejects_duplicate_rule_ids(tmp_path):
 
 
 def test_catalogue_rejects_missing_false_positive_notes(tmp_path):
-    source = yaml.safe_load((RULES / "failed-logon-burst.yml").read_text())
+    source = yaml.safe_load((RULES / "failed-network-logon.yml").read_text())
     source["falsepositives"] = []
     (tmp_path / "bad.yml").write_text(yaml.safe_dump(source))
     with pytest.raises(CatalogError, match="falsepositives"):
