@@ -28,10 +28,23 @@ jobs:
           cache: pip
           cache-dependency-path: projects/SEC-09-threat-intelligence-fusion/pyproject.toml
       - name: Install package and test runner
-        run: python -m pip install --upgrade pip && python -m pip install -e . pytest
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
       - name: Run tests
         run: pytest -q
+      - name: Import synthetic STIX 2.1 bundle
+        run: sec09-stix-import --input data/stix_bundle.json --output artifacts/imported-indicators.json
+      - name: Export imported indicators as STIX 2.1
+        run: sec09-stix-export --input artifacts/imported-indicators.json --output artifacts/exported-bundle.json
+      - name: Assert deterministic offline STIX exchange
+        run: python -c "import json; i=json.load(open('artifacts/imported-indicators.json')); b=json.load(open('artifacts/exported-bundle.json')); assert i['objects_imported']==3 and b['type']=='bundle' and len(b['objects'])==3; print('imported:', i['objects_imported'], 'exported:', len(b['objects']))"
       - name: Run sample fusion
         run: sec09-ti-fusion --input data/intelligence.json --output artifacts/enrichment.json
       - name: Assert active lifecycle and disabled blocking
         run: python -c "import json; r=json.load(open('artifacts/enrichment.json')); assert r['active_indicator_count']==3 and r['match_count']==3 and not r['policy']['automated_blocking']; print(r['match_count'])"
+
+      - name: Publish threat-intelligence evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec09-stix21-interoperability-evidence
+          path: projects/SEC-09-threat-intelligence-fusion/artifacts/
+          if-no-files-found: error
