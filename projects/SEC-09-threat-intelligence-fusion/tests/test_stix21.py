@@ -42,6 +42,7 @@ def test_export_import_round_trip_keeps_indicator_ids_and_patterns():
     reimported = import_stix_bundle(exported)
     assert reimported["objects_imported"] == 3
     assert reimported["identities_resolved"] == 1
+    assert reimported["indicators"][0]["source_identity_id"] == "identity--5e7b5c5a-21e1-4e70-8f72-0d10d49a3d11"
     assert {x["value"] for x in reimported["indicators"]} == {
         "198.51.100.44", "updates.example.test", "203.0.113.77"
     }
