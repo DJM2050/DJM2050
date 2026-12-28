@@ -33,6 +33,10 @@ class Sec12Tests(unittest.TestCase):
         with self.assertRaises(AssessmentError):
             validate_sbom({**self.sbom, "components": self.sbom["components"] + [item]})
 
+    def test_rejects_empty_component_inventory(self):
+        with self.assertRaises(AssessmentError):
+            validate_sbom({**self.sbom, "components": []})
+
     def test_rejects_incomplete_component(self):
         with self.assertRaises(AssessmentError):
             validate_sbom({**self.sbom, "components": [{"name": "missing-version"}]})
@@ -61,6 +65,15 @@ class Sec12Tests(unittest.TestCase):
         result = assess(self.sbom, self.trivy, "a" * 64, "b" * 64)
         self.assertEqual(result["evidence"]["sbom_sha256"], "a" * 64)
         self.assertEqual(result["evidence"]["trivy_report_sha256"], "b" * 64)
+
+    def test_load_json_rejects_oversized_input_before_read(self):
+        from assess import MAX_INPUT_BYTES
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "large.json"
+            with path.open("wb") as stream:
+                stream.truncate(MAX_INPUT_BYTES + 1)
+            with self.assertRaises(AssessmentError):
+                load_json(path)
 
     def test_load_json_rejects_non_object(self):
         with tempfile.TemporaryDirectory() as directory:
