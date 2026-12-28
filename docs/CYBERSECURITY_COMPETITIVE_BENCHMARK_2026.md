@@ -132,3 +132,14 @@ A passing unit test is not a live integration. A successful synthetic replay is 
 - Tracecat: https://github.com/TracecatHQ/tracecat
 - DFIR-IRIS: https://github.com/dfir-iris/iris-web
 - Shuffle: https://github.com/Shuffle/Shuffle
+
+
+## 8. 90-day execution sequence
+
+| Window | Delivery | Exit evidence |
+|---|---|---|
+| Days 0–30 | Resolve repository structure and licence; decide whether the profile hub remains an index or security code moves to a dedicated BARI cybersecurity repository. Complete SBOM and dependency audit for all active Python projects. Publish tagged v0.2 releases for SEC-04, SEC-06, SEC-09 and SEC-11. | Maintainer/ownership decision, SPDX licence decision, versioned release notes, CI green, dependency audit report and CycloneDX SBOM artifacts. |
+| Days 31–60 | Deploy the Wazuh/Security Onion/TheHive/Shuffle lab on an approved isolated Linux/x86-64 host. Validate real event schemas and read-only access. Add endpoint query export adapters and PCAP replay. | Version-pinned lab inventory, representative sanitized events, read-only integration tests, alert/case approval evidence, rollback/runbook and resource metrics. |
+| Days 61–90 | Build the first analyst-facing evidence explorer over stable APIs; integrate governed AI summaries with retrieval, tool allowlists, human approvals and audit; publish operational performance and detection-quality measurements. | Usability test, latency/throughput benchmarks, labelled detection dataset, precision/recall report, audit evidence, documented limitations and public demo. |
+
+**Critical path:** live deployment is blocked until an isolated host and platform versions are confirmed. Creating a new GitHub repository, selecting a licence, enabling Issues/Discussions and moving existing project history are separate ownership decisions; they are not performed automatically by this benchmark change.
