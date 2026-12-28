@@ -75,6 +75,16 @@ def import_stix_bundle(bundle: Any) -> dict[str, Any]:
                 raise StixError(f"duplicate STIX object id: {object_id}")
             seen_ids.add(object_id)
             if object_type == "identity":
+                if obj.get("spec_version") != "2.1":
+                    raise StixError(f"{object_id}: identity spec_version must be 2.1")
+                try:
+                    from .engine import _time
+                    created = _time(obj.get("created"), f"{object_id}.created")
+                    modified = _time(obj.get("modified"), f"{object_id}.modified")
+                except IntelligenceError as exc:
+                    raise StixError(str(exc)) from exc
+                if modified < created:
+                    raise StixError(f"{object_id}: identity modified cannot be earlier than created")
                 name = obj.get("name")
                 if isinstance(name, str) and name.strip():
                     identities[object_id] = name.strip()
@@ -124,6 +134,8 @@ def import_stix_bundle(bundle: Any) -> dict[str, Any]:
         if not isinstance(external_refs, list) or any(not isinstance(item, dict) for item in external_refs):
             raise StixError(f"{indicator_id}: external_references must be an array of objects")
         created_by = obj.get("created_by_ref")
+        if created_by is not None:
+            _stix_id(created_by, "identity")
         source = identities.get(created_by, f"stix:{created_by or bundle_id}")
         indicator = {
             "indicator_id": indicator_id,
