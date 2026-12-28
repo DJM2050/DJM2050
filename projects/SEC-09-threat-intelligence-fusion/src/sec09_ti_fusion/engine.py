@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from ipaddress import ip_address
 import re
+import json
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
@@ -118,6 +119,9 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
         labels = indicator.get("labels", [])
         if not isinstance(labels, list) or any(not isinstance(label, str) for label in labels):
             raise IntelligenceError("labels must be a list of strings")
+        external_references = indicator.get("external_references", [])
+        if not isinstance(external_references, list) or any(not isinstance(ref, dict) for ref in external_references):
+            raise IntelligenceError("external_references must be a list of objects")
         normalized = normalize_value(indicator["type"], indicator["value"])
         active.append({
             "indicator_id": indicator_id,
@@ -128,7 +132,7 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
             "created": created.isoformat(),
             "expires": expires.isoformat(),
             "labels": sorted(set(labels)),
-            "external_references": indicator.get("external_references", []),
+            "external_references": external_references,
             "name": indicator.get("name", ""),
             "description": indicator.get("description", ""),
         })
@@ -154,8 +158,8 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
         item["labels"] = sorted(set(item["labels"]))
         item["expiries"] = sorted(item["expiries"])
         item["external_references"] = sorted(
-            {__import__("json").dumps(ref, sort_keys=True): ref for ref in item["external_references"]}.values(),
-            key=lambda ref: __import__("json").dumps(ref, sort_keys=True),
+            {json.dumps(ref, sort_keys=True): ref for ref in item["external_references"]}.values(),
+            key=lambda ref: json.dumps(ref, sort_keys=True),
         )
         fused.append(item)
 
