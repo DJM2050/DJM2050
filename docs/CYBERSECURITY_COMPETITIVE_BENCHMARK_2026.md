@@ -48,7 +48,7 @@ The portfolio now has eleven original project tracks:
 - SEC-10 Purple-Team Metrics & Assurance
 - SEC-11 Endpoint Threat Hunting & DFIR
 
-The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. SEC-04 adds ATT&CK-aware rule quality gates plus official pySigma parser/generic test-backend validation. SEC-06 adds documented-subset Falco/Tetragon runtime normalizers. SEC-11 adds offline endpoint triage and a complete per-record evidence hash manifest. CI validates the offline pipeline. No live platform integration or production operation is claimed.
+The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. SEC-04 adds ATT&CK-aware rule quality gates plus official pySigma parser/generic test-backend validation. SEC-06 adds documented-subset Falco/Tetragon runtime normalizers. SEC-09 adds bounded offline STIX 2.1 exchange. SEC-11 adds offline endpoint triage and a complete per-record evidence hash manifest. CI validates the offline pipeline. No live platform integration or production operation is claimed.
 
 ## 3. Capability gap analysis
 
@@ -58,7 +58,7 @@ The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/
 | Endpoint visibility / DFIR | osquery query packs and Velociraptor artifacts | SEC-11 now parses supplied snapshots and hashes every record; still lacks live read-only adapters, signed collector identity and immutable chain of custody | P1 |
 | Network detection | Zeek protocol telemetry + Suricata signature alerts | Offline normalizers exist; no real PCAP replay, source schema conformance against a deployed sensor, throughput or loss measurement | P1 |
 | Runtime / Kubernetes | Falco and Tetragon event/policy model | SEC-06 is offline event analysis; no Falco/Tetragon fixture contract, Kubernetes audit feed, policy test or runtime benchmark | P1 |
-| Threat intelligence | MISP/OpenCTI typed objects, provenance and connectors | SEC-09 handles local indicators; no STIX 2.1/MISP/OpenCTI exchange, confidence calibration, source reliability or revocation sync | P1 |
+| Threat intelligence | MISP/OpenCTI typed objects, provenance and connectors | SEC-09 now supports a bounded offline STIX 2.1 Bundle subset with source identity and external-reference preservation; no TAXII/MISP/OpenCTI live connectors, confidence calibration, source reliability or revocation sync | P1 |
 | Incident response | IRIS/Tracecat/Shuffle durable cases and workflows | Local TheHive payload/API client and Shuffle contract exist; no deployed case platform, workflow state, retry/DLQ, SLA or analyst UX evidence | P1 |
 | Detection validation | Atomic Red Team/Caldera-style repeatable validation and rule tests | SEC-05 synthetic scenarios are safe and useful, but lack a versioned ATT&CK test catalogue, precision/recall dataset, baseline comparisons and signed evidence bundles | P1 |
 | Cloud security | Cloud posture and workload detection integrated with cloud APIs and CI | SEC-06 has no live cloud account integration, IaC scanning evidence, workload policy conformance or multi-cloud normalization | P2 |
