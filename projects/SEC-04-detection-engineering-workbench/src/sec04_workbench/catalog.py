@@ -137,7 +137,7 @@ def build_catalog(rules_dir: Path) -> dict[str, Any]:
             "references_required": True,
             "supported_sigma_subset_validated": True,
             "full_sigma_specification_conformance": False,
-            "official_pysigma_backend_validation": False,
+            "target_siem_backend_validation": False,
             "live_siem_execution": False,
         },
     }
