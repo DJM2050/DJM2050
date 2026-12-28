@@ -33,7 +33,7 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 | SEC-03 | AI SOC Copilot | CI-validated v0.2 prototype | Deterministic triage plus optional loopback-only local model drafting, evidence citation validation and non-executable recommendation policy |
 | SEC-04 | Detection Engineering Workbench | CI-validated v0.2 prototype | ATT&CK-aware YAML rule catalogue, unique UUID and metadata gates, technique coverage report, positive/negative replay fixtures; full Sigma/pySigma conformance not claimed |
 | SEC-05 | Purple-Team Validation Lab | CI-validated v0.1 prototype | Synthetic-only scenario generation, detection coverage assertions and safety checks |
-| SEC-06 | Cloud & Kubernetes Threat Detection | CI-validated v0.1 prototype | Offline cloud/Kubernetes audit-event validation and deterministic security checks |
+| SEC-06 | Cloud, Kubernetes & Runtime Threat Detection | CI-tested v0.2 prototype | Cloud/Kubernetes audit checks plus Falco JSON and Tetragon process_exec normalizers; synthetic runtime replay; no live cluster or eBPF agent integration |
 | SEC-07 | AI Agent Security Gateway | CI-validated v0.1 prototype | Principal/tool allowlists, argument schemas, risk decisions and injection marker evaluation |
 | SEC-08 | Network Detection & Response | CI-validated v0.1 prototype | Zeek/Suricata-style local normalization and batch correlation |
 | SEC-09 | Threat Intelligence Fusion | CI-validated v0.1 prototype | Local IP/domain/hash fusion, expiry/revocation filtering and provenance-aware enrichment |
