@@ -30,6 +30,7 @@ python -m pip install -e ".[dev]"
 sec06-cloud-scan --input data/events.json --output artifacts/cloud-findings.json
 sec06-runtime-normalize --source falco --input data/falco_alert.json --output artifacts/falco-events.json
 sec06-runtime-normalize --source tetragon --input data/tetragon_process_exec.json --output artifacts/tetragon-events.json
+python -c "import json; a=json.load(open('artifacts/falco-events.json')); b=json.load(open('artifacts/tetragon-events.json')); json.dump(a+b, open('artifacts/runtime-events.json','w'))"
 sec06-cloud-scan --input artifacts/runtime-events.json --output artifacts/runtime-findings.json
 pytest -q
 ~~~
