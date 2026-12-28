@@ -6,12 +6,16 @@ Cloud, Kubernetes and runtime telemetry pass through source-specific normalizers
 
 ~~~mermaid
 flowchart LR
-  A[Local JSON audit export] --> B[Schema and timestamp validation]
-  B --> C[Normalized event model]
-  C --> D[Deterministic detection rules]
+  CLOUD[Cloud and Kubernetes audit JSON] --> C[Shared event contract]
+  FALCO[Falco JSON alerts] --> NF[Falco normalizer]
+  TET[Tetragon process_exec JSON] --> NT[Tetragon normalizer]
+  NF --> C
+  NT --> C
+  C --> V[Schema and timestamp validation]
+  V --> D[Deterministic detection rules]
   D --> E[Severity and recommendation mapping]
   E --> F[Evidence-linked JSON report]
-  F --> G[Human cloud or platform owner]
+  F --> G[Human platform owner]
 ~~~
 
 ## Detection catalogue
