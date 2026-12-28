@@ -2,11 +2,11 @@
 
 ## Purpose and implementation boundary
 
-This document defines the target integration architecture for the SEC-01—SEC-10 engineering suite and the v2.1 open-source SOC lab baseline. The projects are independently runnable reference prototypes. The v2.1 increment adds a canonical event schema, offline Wazuh/Zeek/Suricata normalizers, a deterministic TheHive-compatible case-draft bridge with SQLite idempotency, a default-deny Shuffle workflow contract and a CI-tested local replay pipeline. It does not establish a deployed platform.
+This document defines the target integration architecture for the SEC-01—SEC-11 engineering suite and the v2.2 SOC lab baseline. The projects are independently runnable reference prototypes. The v2.2 increment adds a canonical event schema, Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata normalizers, bounded TLS-validated read-only search, deterministic cross-source correlation, a TheHive Public API v1 client with analyst-gated case promotion, a default-deny Shuffle approval contract, local hash-chain audit and CI-tested synthetic replay. It does not establish a deployed platform.
 
 The design is local-first, evidence-centric and human-governed. No model or detection component receives authority to perform a high-impact response.
 
-**v2.1 baseline:** Wazuh (endpoint/SIEM) + Security Onion (network visibility VM) + TheHive (case management) + Shuffle (SOAR). See [v2.1 lab runbook](../security-lab/v2.1/README.md).
+**v2.2 baseline:** Wazuh (endpoint/SIEM) + Security Onion (network visibility VM) + TheHive (case management) + Shuffle (SOAR). See [v2.2 lab runbook](../security-lab/v2.1/README.md).
 
 ![Cybersecurity platform reference architecture](CYBERSECURITY_REFERENCE_ARCHITECTURE.svg)
 
@@ -69,7 +69,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 
 | Capability | Current evidence | Not yet implemented |
 |---|---|---|
-| Project execution | Ten project folders with local code, sample data, tests and CI; v2.1 adapter tests added | One orchestrated multi-service deployment |
+| Project execution | Eleven project folders with local code, sample data, tests and CI; v2.2 source adapters and runtime/CTI/DFIR increments added | One orchestrated multi-service deployment |
 | Data exchange | Canonical event schema, three source normalizers, local TheHive case bridge and tested Shuffle workflow contract | Live Wazuh/Security Onion ingestion, message bus and schema registry |
 | SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
 | SOAR and case management | Architecture and runbook defined | Live Wazuh/Security Onion ingestion, deployed TheHive API connection, imported Shuffle playbooks and platform-verified analyst approval/audit integration |
@@ -81,7 +81,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 ## 7. Integration sequence
 
 1. Freeze and version the canonical event, detection, case and validation schemas.
-2. **v2.1 first slice:** test the Wazuh, Zeek and Suricata event normalizers against synthetic fixtures and preserve source IDs, timestamps and provenance.
+2. **v2.2 source contract:** test Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, read-only search boundaries, source IDs, timestamps and provenance against synthetic fixtures.
 3. Deploy Wazuh in an isolated lab and replay a sanitized real alert through the adapter.
 4. Deploy Security Onion as a separate VM; add Zeek/Suricata fixture normalization and prove source provenance.
 5. Cross-source correlation and grouped TheHive-compatible case drafts are implemented offline; every original source event ID is retained and SQLite rejects replay conflicts. Add a live API connector only after exact TheHive release and least-privilege identity are validated.
@@ -92,4 +92,4 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 
 ## Engineering maturity statement
 
-The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.1 local offline pipeline: three synthetic source adapters, source-IP/time-window correlation, TheHive alert/case payload drafts, durable idempotency, grouped case generation, an authenticated-webhook/User-Input Shuffle workflow contract, deployment runbook, host preflight and threat model. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
+The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.2 local offline pipeline: Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only search, source-IP/time-window correlation, TheHive API v1 client tests and analyst-gated case promotion, durable idempotency, a Shuffle approval contract, hash-chained audit evidence, deployment runbook, host preflight and threat model. SEC-04 adds ATT&CK/pySigma validation, SEC-06 adds Falco/Tetragon runtime normalizers, SEC-09 adds offline STIX 2.1 exchange, and SEC-11 adds endpoint snapshot triage. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
