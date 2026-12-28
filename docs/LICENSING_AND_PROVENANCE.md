@@ -30,7 +30,7 @@ For each new runtime or build dependency, record:
 2. Inventory all code, rules, data, diagrams, icons, fonts, container images and workflows.
 3. Record third-party notices and provenance.
 4. Add SPDX headers or notices where required.
-5. Generate an SBOM for release artifacts.
+5. Generate an SBOM for release artifacts. A scheduled CI workflow now audits Python dependencies and emits CycloneDX 1.6 SBOMs for SEC-04, SEC-06, SEC-09 and SEC-11; this does not yet cover every repository project or release artifact.
 6. Define a process for dependency updates, vulnerability response and removal of unmaintained components.
 
 No licence or release grant is implied by this policy.
