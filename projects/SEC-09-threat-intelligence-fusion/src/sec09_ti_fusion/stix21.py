@@ -83,7 +83,8 @@ def import_stix_bundle(bundle: Any) -> dict[str, Any]:
     skipped = []
     for obj in objects:
         if obj.get("type") != "indicator":
-            skipped.append({"id": obj.get("id"), "type": obj.get("type")})
+            if obj.get("type") != "identity":
+                skipped.append({"id": obj.get("id"), "type": obj.get("type")})
             continue
         indicator_id = _stix_id(obj.get("id"), "indicator")
         if obj.get("spec_version") != "2.1":
@@ -149,6 +150,7 @@ def import_stix_bundle(bundle: Any) -> dict[str, Any]:
         "source_bundle_id": bundle_id,
         "indicators": indicators,
         "objects_imported": len(indicators),
+        "identities_resolved": len(identities),
         "objects_skipped": skipped,
         "import_policy": {
             "network_access": False,
@@ -171,6 +173,7 @@ def export_stix_bundle(indicators: Any) -> dict[str, Any]:
     if not isinstance(indicators, list):
         raise StixError("indicators must be an array")
     objects = []
+    identities = {}
     seen = set()
     for index, item in enumerate(indicators):
         if not isinstance(item, dict):
@@ -202,12 +205,17 @@ def export_stix_bundle(indicators: Any) -> dict[str, Any]:
             raise StixError(f"unsupported indicator type: {kind}")
         created = item.get("source_created") or item.get("created")
         modified = item.get("source_modified") or created
+        source = item.get("source")
+        if not isinstance(source, str) or not source.strip():
+            raise StixError("source provenance is required for STIX export")
+        identity_id = "identity--" + str(uuid.uuid5(uuid.NAMESPACE_URL, "bari-sec09-identity:" + source.strip()))
         try:
             from .engine import _time
             created = _time(created, "created").isoformat().replace("+00:00", "Z")
             modified = _time(modified, "modified").isoformat().replace("+00:00", "Z")
             valid_from = _time(item.get("created"), "created").isoformat().replace("+00:00", "Z")
-            expires = _time(item.get("expires"), "expires").isoformat().replace("+00:00", "Z")
+            expires_raw = item.get("expires")
+            expires = _time(expires_raw, "expires").isoformat().replace("+00:00", "Z")
         except IntelligenceError as exc:
             raise StixError(str(exc)) from exc
         confidence = item.get("confidence")
@@ -216,11 +224,24 @@ def export_stix_bundle(indicators: Any) -> dict[str, Any]:
         labels = item.get("labels", [])
         if not isinstance(labels, list) or any(not isinstance(label, str) for label in labels):
             raise StixError("labels must be an array of strings")
+        revoked = item.get("revoked", False)
+        if not isinstance(revoked, bool):
+            raise StixError("revoked must be boolean")
+        identities.setdefault(identity_id, {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": identity_id,
+            "created": created,
+            "modified": modified,
+            "name": source.strip(),
+            "identity_class": "organization",
+        })
         pattern = f"[{pattern_kind} = '{_escape_pattern(normalized)}']"
         obj = {
             "type": "indicator",
             "spec_version": "2.1",
             "id": object_id,
+            "created_by_ref": identity_id,
             "created": created,
             "modified": modified,
             "name": item.get("name") or f"{kind} indicator: {normalized}",
@@ -229,9 +250,9 @@ def export_stix_bundle(indicators: Any) -> dict[str, Any]:
             "valid_from": valid_from,
             "confidence": confidence,
             "labels": sorted(set(labels)),
-            "revoked": bool(item.get("revoked", False)),
+            "revoked": revoked,
         }
-        if expires != NO_EXPIRY:
+        if expires_raw != NO_EXPIRY:
             obj["valid_until"] = expires
         if item.get("description"):
             obj["description"] = str(item["description"])
@@ -242,6 +263,7 @@ def export_stix_bundle(indicators: Any) -> dict[str, Any]:
             obj["external_references"] = refs
         objects.append(obj)
 
+    objects = list(identities.values()) + objects
     bundle_seed = "|".join(sorted(item["id"] for item in objects))
     bundle_id = "bundle--" + str(uuid.uuid5(uuid.NAMESPACE_URL, "bari-sec09-bundle:" + bundle_seed))
     return {"type": "bundle", "id": bundle_id, "objects": objects}
