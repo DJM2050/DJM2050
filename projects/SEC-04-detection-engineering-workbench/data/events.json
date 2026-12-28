@@ -30,5 +30,33 @@
     "SourceIp": "203.0.113.11",
     "TargetUserName": "other.user",
     "timestamp": "2026-12-26T09:01:00Z"
+  },
+  {
+    "event_id": "SYN-PROC-001",
+    "EventID": 1,
+    "Image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+    "CommandLine": "powershell.exe -EncodedCommand QUJD",
+    "timestamp": "2026-12-28T09:00:00Z"
+  },
+  {
+    "event_id": "SYN-PROC-002",
+    "EventID": 1,
+    "Image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+    "CommandLine": "cmd.exe /c dir",
+    "timestamp": "2026-12-28T09:00:01Z"
+  },
+  {
+    "event_id": "SYN-SVC-001",
+    "EventID": 7045,
+    "ImagePath": "C:\\\\Users\\\\Public\\\\agent.exe",
+    "ServiceName": "TestAgent",
+    "timestamp": "2026-12-28T09:01:00Z"
+  },
+  {
+    "event_id": "SYN-SVC-002",
+    "EventID": 7045,
+    "ImagePath": "C:\\\\Program Files\\\\Vendor\\\\service.exe",
+    "ServiceName": "VendorSvc",
+    "timestamp": "2026-12-28T09:02:00Z"
   }
 ]
