@@ -2,7 +2,11 @@
 
 This index tracks original engineering work in the personal portfolio repository. It distinguishes implemented reference prototypes from planned integrations and external upstream tools. The target cross-project architecture is documented in the [Cybersecurity Platform HLD/LLD](CYBERSECURITY_REFERENCE_ARCHITECTURE.md), with a [visual architecture](CYBERSECURITY_REFERENCE_ARCHITECTURE.svg).
 
-## Competitive benchmark and engineering priorities\n\nThe [2026 competitive engineering benchmark](CYBERSECURITY_COMPETITIVE_BENCHMARK_2026.md) compares this portfolio with high-adoption upstream projects and defines P0/P1/P2 implementation gates. The [detection rule authoring standard](DETECTION_RULE_AUTHORING_STANDARD.md) defines SEC-04 rule quality and coverage semantics.\n\n## Upstream tool coverage
+## Competitive benchmark and engineering priorities
+
+The [2026 competitive engineering benchmark](CYBERSECURITY_COMPETITIVE_BENCHMARK_2026.md) compares this portfolio with high-adoption upstream projects and defines P0/P1/P2 implementation gates. The [detection rule authoring standard](DETECTION_RULE_AUTHORING_STANDARD.md) defines SEC-04 rule quality and coverage semantics.
+
+## Upstream tool coverage
 
 See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MATRIX.md) for the SIEM/XDR, SOAR, EDR, IDS/IPS, pentesting, threat-intelligence and unified-stack references, including ARTEX's research-only adoption gates.
 
@@ -33,7 +37,8 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 | SEC-07 | AI Agent Security Gateway | CI-validated v0.1 prototype | Principal/tool allowlists, argument schemas, risk decisions and injection marker evaluation |
 | SEC-08 | Network Detection & Response | CI-validated v0.1 prototype | Zeek/Suricata-style local normalization and batch correlation |
 | SEC-09 | Threat Intelligence Fusion | CI-validated v0.1 prototype | Local IP/domain/hash fusion, expiry/revocation filtering and provenance-aware enrichment |
-| SEC-10 | Purple-Team Metrics & Assurance | CI-validated v0.1 prototype | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |\n| SEC-11 | Endpoint Threat Hunting & DFIR | CI-tested v0.1 prototype | Read-only endpoint snapshot triage, process/service/autorun heuristics, 5 MiB input ceiling, complete per-record SHA-256 manifest and deterministic findings; no live collection |
+| SEC-10 | Purple-Team Metrics & Assurance | CI-validated v0.1 prototype | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |
+| SEC-11 | Endpoint Threat Hunting & DFIR | CI-tested v0.1 prototype | Read-only endpoint snapshot triage, process/service/autorun heuristics, 5 MiB input ceiling, complete per-record SHA-256 manifest and deterministic findings; no live collection |
 
 ## Project links
 
@@ -46,7 +51,8 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 - [SEC-07 — AI Agent Security Gateway](../projects/SEC-07-ai-agent-security-gateway/)
 - [SEC-08 — Network Detection & Response](../projects/SEC-08-network-detection-response/)
 - [SEC-09 — Threat Intelligence Fusion](../projects/SEC-09-threat-intelligence-fusion/)
-- [SEC-10 — Purple-Team Metrics & Assurance](../projects/SEC-10-purple-team-metrics-assurance/)\n- [SEC-11 — Endpoint Threat Hunting & DFIR](../projects/SEC-11-endpoint-threat-hunting-dfir/)
+- [SEC-10 — Purple-Team Metrics & Assurance](../projects/SEC-10-purple-team-metrics-assurance/)
+- [SEC-11 — Endpoint Threat Hunting & DFIR](../projects/SEC-11-endpoint-threat-hunting-dfir/)
 
 ## Maturity and evidence rules
 
