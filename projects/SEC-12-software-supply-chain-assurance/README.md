@@ -9,7 +9,7 @@ SEC-12 turns two common software-supply-chain outputs into a deterministic relea
 - CycloneDX JSON SBOM (1.4–1.6 supported subset) for component inventory.
 - Trivy JSON report for vulnerability findings.
 
-The assessor validates input shape, rejects duplicate SBOM component identities, counts findings by severity, applies a configurable severity threshold and preserves SHA-256 hashes of both input documents. Unknown severities fail closed.
+The assessor validates input shape, rejects empty/duplicate SBOM component inventories, bounds input documents to 20 MiB, counts findings by severity, applies a configurable severity threshold and preserves SHA-256 hashes of both input documents. Unknown severities fail closed.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ The scanner tools are external upstream projects. SEC-12 consumes their exported
 ## Controls and limitations
 
 - No network access, subprocess execution, scanner invocation or package installation occurs in the assessor.
-- Inputs are treated as untrusted JSON; malformed shapes fail closed.
+- Inputs are treated as untrusted JSON; malformed shapes fail closed and each input is limited to 20 MiB.
 - Raw input files are hashed so the assessment can be tied to exact evidence.
 - The current policy is severity-only. It does not yet evaluate exploitability, reachability, VEX, license obligations, package provenance, malicious packages or exception expiry.
 - CycloneDX support is a validated subset, not a complete schema validator.
