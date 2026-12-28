@@ -52,4 +52,4 @@ Technique coverage means only that at least one curated rule references the tech
 
 ## Conformance boundary
 
-The current parser is a constrained Sigma-inspired subset. It is not a complete Sigma specification parser and does not replace pySigma or backend validation. Any future official conformance adapter must pin pySigma and backend versions, include compatibility fixtures, and preserve the offline default.
+The local replay engine remains a constrained Sigma-inspired subset. The optional pySigma 2.5.0 integration validates rule parsing and conversion through its generic TextQueryTestBackend in CI. This does not validate a target SIEM backend or establish full local evaluator compatibility. Pin any future backend and processing pipeline, test its generated queries against the actual data model, and preserve the offline default. pySigma is an optional LGPL-2.1-only dependency and is not vendored.
