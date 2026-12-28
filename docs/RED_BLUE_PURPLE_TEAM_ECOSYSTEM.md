@@ -31,6 +31,10 @@ This catalogue maps established open-source security projects to the BARI cybers
 | osquery | [osquery/osquery](https://github.com/osquery/osquery) | SQL-based endpoint telemetry and fleet investigation building block; not a complete EDR by itself. |
 | Fleet | [fleetdm/fleet](https://github.com/fleetdm/fleet) | Endpoint management and osquery fleet orchestration for inventory, query and detection workflows. |
 | Snort 3 | [snort3/snort3](https://github.com/snort3/snort3) | Network intrusion detection and prevention engine; complements Suricata and Zeek in controlled network labs. |
+| Arkime | [Arkime/arkime](https://github.com/Arkime/arkime) | Full packet capture and session indexing for authorized network investigations; retention and privacy controls are mandatory. |
+| CrowdSec | [crowdsecurity/crowdsec](https://github.com/crowdsecurity/crowdsec) | Behavior-based detection and collaborative threat intelligence; treat remediation/blocking as a separate approval boundary. |
+| Chainsaw | [WithSecureOpenSource/chainsaw](https://github.com/WithSecureOpenSource/chainsaw) | Fast Windows forensic artifact search and Sigma-based hunting. |
+| Hayabusa | [Yamato-Security/hayabusa](https://github.com/Yamato-Security/hayabusa) | Windows event-log timeline generation and Sigma-based threat hunting. |
 | Zeek | [zeek/zeek](https://github.com/zeek/zeek) | Network security monitoring and structured protocol metadata for hunting and correlation. |
 | Suricata | [OISF/suricata](https://github.com/OISF/suricata) | Network IDS/IPS and network security monitoring events. |
 | Security Onion | [Security-Onion-Solutions/securityonion](https://github.com/Security-Onion-Solutions/securityonion) | Integrated security monitoring and threat-hunting platform for a dedicated lab. |
@@ -58,7 +62,9 @@ This catalogue maps established open-source security projects to the BARI cybers
 |---|---|---|
 | OWASP ZAP | [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | Web application security testing in authorized environments. |
 | OWASP Juice Shop | [juice-shop/juice-shop](https://github.com/juice-shop/juice-shop) | Intentionally vulnerable application for defensive validation and training. |
-| Trivy | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Vulnerability, configuration, dependency and secret scanning. |
+| Trivy | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Vulnerability, configuration, dependency and secret scanning; primary external report producer for SEC-12. |
+| Syft | [anchore/syft](https://github.com/anchore/syft) | SBOM generation from images, filesystems and packages; candidate SEC-12 input producer. |
+| Grype | [anchore/grype](https://github.com/anchore/grype) | Vulnerability scanning over SBOMs; candidate second-source vulnerability report for SEC-12. |
 | Gitleaks | [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) | Detect secrets accidentally committed to source control. |
 | Semgrep | [semgrep/semgrep](https://github.com/semgrep/semgrep) | Static analysis and custom secure-coding rules. |
 
@@ -76,6 +82,8 @@ This catalogue maps established open-source security projects to the BARI cybers
 | SEC-08 — Network Detection & Response | Zeek, Suricata, Snort 3, Security Onion | Build network-event ingestion, enrichment, correlation and investigation workflows. |
 | SEC-09 — Threat Intelligence Fusion | OpenCTI, MISP, YARA | Normalize indicators, preserve source confidence and connect intelligence to detections. |
 | SEC-10 — Purple-Team Metrics & Assurance | ATT&CK Navigator, Sigma, Atomic Red Team | Report tested technique coverage, telemetry gaps, false positives and remediation status. |
+| SEC-11 — Endpoint Threat Hunting & DFIR | osquery, Fleet, Velociraptor, Chainsaw, Hayabusa | Compare endpoint evidence sources and preserve collection/triage provenance. |
+| SEC-12 — Software Supply Chain Assurance | Trivy, Syft, Grype, Gitleaks, CycloneDX | Assess SBOM and vulnerability evidence, enforce release thresholds and retain input hashes; signed provenance is a future gate. |
 
 ## Integration and safety gates
 
