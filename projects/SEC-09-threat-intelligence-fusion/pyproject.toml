@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Local indicator normalization, provenance and observable enrichment"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9"]
+
 [project.scripts]
 sec09-ti-fusion = "sec09_ti_fusion.cli:main"
 sec09-stix-import = "sec09_ti_fusion.stix_cli:import_main"
