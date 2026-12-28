@@ -1,0 +1,77 @@
+{
+  "snapshot_id": "BARI-SYN-ENDPOINT-0001",
+  "collected_at": "2026-12-28T10:00:00Z",
+  "collector": {
+    "name": "bari-synthetic-snapshot-generator",
+    "version": "0.1.0"
+  },
+  "host": {
+    "host_id": "LAB-HOST-01",
+    "hostname": "lab-web-01",
+    "platform": "linux"
+  },
+  "processes": [
+    {
+      "record_id": "proc-001",
+      "pid": 410,
+      "name": "bash",
+      "path": "/usr/bin/bash",
+      "parent_name": "nginx",
+      "user": "www-data",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "record_id": "proc-002",
+      "pid": 411,
+      "name": "agent",
+      "path": "/tmp/agent",
+      "parent_name": "systemd",
+      "user": "analyst",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "record_id": "proc-003",
+      "pid": 412,
+      "name": "nginx",
+      "path": "/usr/sbin/nginx",
+      "parent_name": "systemd",
+      "user": "root",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "services": [
+    {
+      "record_id": "svc-001",
+      "name": "LabUpdate",
+      "image_path": "/var/tmp/lab-update"
+    },
+    {
+      "record_id": "svc-002",
+      "name": "ssh",
+      "image_path": "/usr/sbin/sshd"
+    }
+  ],
+  "autoruns": [
+    {
+      "record_id": "autorun-001",
+      "location": "user-login",
+      "path": "/home/analyst/.config/autostart/demo.desktop",
+      "signer_status": "unsigned"
+    },
+    {
+      "record_id": "autorun-002",
+      "location": "system-service",
+      "path": "/usr/lib/systemd/system/cron.service",
+      "signer_status": "signed"
+    }
+  ],
+  "network_connections": [
+    {
+      "record_id": "net-001",
+      "process_name": "nginx",
+      "remote_ip": "198.51.100.20",
+      "remote_port": 443,
+      "protocol": "tcp"
+    }
+  ]
+}
