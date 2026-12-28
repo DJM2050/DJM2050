@@ -10,6 +10,14 @@ The [2026 competitive engineering benchmark](CYBERSECURITY_COMPETITIVE_BENCHMARK
 
 See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MATRIX.md) for the SIEM/XDR, SOAR, EDR, IDS/IPS, pentesting, threat-intelligence and unified-stack references, including ARTEX's research-only adoption gates.
 
+## SEC-12 — Software Supply Chain Assurance
+
+**Status:** CI-tested v0.1 offline reference prototype. SEC-12 consumes CycloneDX 1.4–1.6 subset SBOMs and Trivy JSON reports, validates component identity, rejects duplicates, applies severity policy with unknown severity fail-closed, and emits SHA-256 input provenance. It does not run scanners, verify signed provenance, or remediate packages.
+
+- [SEC-12 project and quick start](../projects/SEC-12-software-supply-chain-assurance/README.md)
+- [SEC-12 engineering design and threat model](SEC12_SOFTWARE_SUPPLY_CHAIN_ASSURANCE.md)
+- [SEC-12 CI workflow](../.github/workflows/sec12-supply-chain-assurance.yml)
+
 ## v2.2 unified SOC integration lab
 
 The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffle**. The current CI-validated local path normalizes synthetic Wazuh, Zeek and Suricata events into `security-event/v1`, correlates network events by source IP and time window, generates TheHive alert-ingestion and analyst-promotion case payload drafts, and tests a default-deny Shuffle approval workflow contract. The case bridge uses SQLite for idempotency, preserves every source event ID and rejects event reassignment or changed-content collisions.
@@ -39,6 +47,7 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 | SEC-09 | Threat Intelligence Fusion | CI-validated v0.1 prototype | Local IP/domain/hash fusion, expiry/revocation filtering and provenance-aware enrichment |
 | SEC-10 | Purple-Team Metrics & Assurance | CI-validated v0.1 prototype | Detection quality, technique coverage and remediation SLA metrics from supplied evidence |
 | SEC-11 | Endpoint Threat Hunting & DFIR | CI-tested v0.1 prototype | Read-only endpoint snapshot triage, process/service/autorun heuristics, 5 MiB input ceiling, complete per-record SHA-256 manifest and deterministic findings; no live collection |
+| SEC-12 | Software Supply Chain Assurance | CI-tested v0.1 prototype | CycloneDX/Trivy report assessment, duplicate SBOM identity rejection, fail-closed severity policy and SHA-256 evidence; no scanner execution or provenance signature verification |
 
 ## Project links
 
@@ -53,6 +62,7 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 - [SEC-09 — Threat Intelligence Fusion](../projects/SEC-09-threat-intelligence-fusion/)
 - [SEC-10 — Purple-Team Metrics & Assurance](../projects/SEC-10-purple-team-metrics-assurance/)
 - [SEC-11 — Endpoint Threat Hunting & DFIR](../projects/SEC-11-endpoint-threat-hunting-dfir/)
+- [SEC-12 — Software Supply Chain Assurance](../projects/SEC-12-software-supply-chain-assurance/)
 
 ## Maturity and evidence rules
 
