@@ -7,7 +7,7 @@ from sec04_workbench.engine import RuleError, load_rule, match_event, replay
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE = (ROOT / "rules" / "failed-logon-burst.yml").read_text(encoding="utf-8")
+RULE = (ROOT / "rules" / "failed-network-logon.yml").read_text(encoding="utf-8")
 
 
 def test_sample_rule_matches_only_expected_records():
