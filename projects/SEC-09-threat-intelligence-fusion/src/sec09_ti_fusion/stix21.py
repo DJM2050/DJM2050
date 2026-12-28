@@ -153,6 +153,7 @@ def import_stix_bundle(bundle: Any) -> dict[str, Any]:
             "source_modified": modified_dt.isoformat().replace("+00:00", "Z"),
             "external_references": external_refs,
             "source_bundle_id": bundle_id,
+            "source_identity_id": created_by,
             "pattern": obj["pattern"],
         }
         indicators.append(indicator)
@@ -220,7 +221,8 @@ def export_stix_bundle(indicators: Any) -> dict[str, Any]:
         source = item.get("source")
         if not isinstance(source, str) or not source.strip():
             raise StixError("source provenance is required for STIX export")
-        identity_id = "identity--" + str(uuid.uuid5(uuid.NAMESPACE_URL, "bari-sec09-identity:" + source.strip()))
+        identity_id = item.get("source_identity_id") or ("identity--" + str(uuid.uuid5(uuid.NAMESPACE_URL, "bari-sec09-identity:" + source.strip())))
+        identity_id = _stix_id(identity_id, "identity")
         try:
             from .engine import _time
             created = _time(created, "created").isoformat().replace("+00:00", "Z")
