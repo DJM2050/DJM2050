@@ -14,7 +14,7 @@ def test_sample_rule_matches_only_expected_records():
     rule = load_rule(RULE)
     events = json.loads((ROOT / "data" / "events.json").read_text())
     result = replay(rule, events)
-    assert result["events_examined"] == 4
+    assert result["events_examined"] == 8
     assert result["match_count"] == 2
     assert [item["event_id"] for item in result["matches"]] == ["SYN-AUTH-001", "SYN-AUTH-002"]
     assert result["execution_policy"]["actions_executed"] is False
