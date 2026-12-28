@@ -26,3 +26,14 @@
 
 ## Responsible use
 Use synthetic or licensed/authorized indicator datasets. Review source quality, collection time, expiration and false-positive risk before using intelligence operationally. Do not publish private infrastructure indicators.
+
+
+## STIX import threat boundary
+
+- Treat incoming bundles and patterns as untrusted data.
+- Parse only the explicit single-observable pattern grammar; never evaluate STIX expressions.
+- Validate bundle/object IDs, timestamps, confidence, revocation and external-reference structure.
+- Do not fetch URLs or TAXII endpoints from `external_references`.
+- Preserve source identity and source object IDs.
+- Reject unsupported patterns rather than partially importing them.
+- Missing confidence is assigned zero; missing `valid_until` means no expiry under STIX 2.1.
