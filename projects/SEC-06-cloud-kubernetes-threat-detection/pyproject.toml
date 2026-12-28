@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Offline cloud and Kubernetes audit-event detection prototype"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+dev = ["pytest>=9.0.3,<10"]
+
 [project.scripts]
 sec06-cloud-scan = "sec06_cloud_scan.cli:main"
 sec06-runtime-normalize = "sec06_cloud_scan.runtime_cli:main"
