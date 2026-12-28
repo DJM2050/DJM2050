@@ -14,6 +14,7 @@ dev = ["pytest>=8.0,<9"]
 
 [project.scripts]
 sec04-workbench = "sec04_workbench.cli:main"
+sec04-catalog = "sec04_workbench.catalog:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
