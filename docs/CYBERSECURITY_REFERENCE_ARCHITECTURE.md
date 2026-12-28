@@ -2,7 +2,7 @@
 
 ## Purpose and implementation boundary
 
-This document defines the target integration architecture for the SEC-01—SEC-11 engineering suite and the v2.2 SOC lab baseline. The projects are independently runnable reference prototypes. The v2.2 increment adds a canonical event schema, Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata normalizers, bounded TLS-validated read-only search, deterministic cross-source correlation, a TheHive Public API v1 client with analyst-gated case promotion, a default-deny Shuffle approval contract, local hash-chain audit and CI-tested synthetic replay. It does not establish a deployed platform.
+This document defines the target integration architecture for the SEC-01—SEC-12 engineering suite and the v2.2 SOC lab baseline. The projects are independently runnable reference prototypes. The v2.2 increment adds a canonical event schema, Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata normalizers, bounded TLS-validated read-only search, deterministic cross-source correlation, a TheHive Public API v1 client with analyst-gated case promotion, a default-deny Shuffle approval contract, local hash-chain audit and CI-tested synthetic replay. It does not establish a deployed platform.
 
 The design is local-first, evidence-centric and human-governed. No model or detection component receives authority to perform a high-impact response.
 
@@ -18,6 +18,7 @@ The design is local-first, evidence-centric and human-governed. No model or dete
 | Correlation and context | SEC-02, SEC-09 | Link entities and attack paths; add threat-intelligence context with provenance and expiry |
 | Investigation and policy | SEC-03, SEC-07 | Build evidence-grounded analyst drafts; validate agent tool proposals against static policy |
 | Validation and assurance | SEC-05, SEC-10 | Run synthetic detection assertions and report test quality, technique coverage and remediation metrics |
+| Software supply-chain assurance | SEC-12 | Assess SBOM and vulnerability evidence, enforce release thresholds and preserve input provenance; no scanner execution in the current offline assessor |
 
 ## 2. Logical end-to-end flow
 
@@ -69,7 +70,7 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 
 | Capability | Current evidence | Not yet implemented |
 |---|---|---|
-| Project execution | Eleven project folders with local code, sample data, tests and CI; v2.2 source adapters and runtime/CTI/DFIR increments added | One orchestrated multi-service deployment |
+| Project execution | Twelve project folders with local code, sample data, tests and CI; v2.2 source adapters and runtime/CTI/DFIR increments added | One orchestrated multi-service deployment |
 | Data exchange | Canonical event schema, three source normalizers, local TheHive case bridge and tested Shuffle workflow contract | Live Wazuh/Security Onion ingestion, message bus and schema registry |
 | SIEM/cloud/network | Offline samples and deterministic replay | Live Wazuh lab, Security Onion VM, Zeek/Suricata connectors |
 | SOAR and case management | Architecture and runbook defined | Live Wazuh/Security Onion ingestion, deployed TheHive API connection, imported Shuffle playbooks and platform-verified analyst approval/audit integration |
@@ -92,4 +93,4 @@ The event schema is versioned at `schemas/security-event-v1.schema.json`. The Wa
 
 ## Engineering maturity statement
 
-The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.2 local offline pipeline: Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only search, source-IP/time-window correlation, TheHive API v1 client tests and analyst-gated case promotion, durable idempotency, a Shuffle approval contract, hash-chained audit evidence, deployment runbook, host preflight and threat model. SEC-04 adds ATT&CK/pySigma validation, SEC-06 adds Falco/Tetragon runtime normalizers, SEC-09 adds offline STIX 2.1 exchange, and SEC-11 adds endpoint snapshot triage. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
+The repository provides a CI-validated cybersecurity engineering prototype suite and a v2.2 local offline pipeline: Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only search, source-IP/time-window correlation, TheHive API v1 client tests and analyst-gated case promotion, durable idempotency, a Shuffle approval contract, hash-chained audit evidence, deployment runbook, host preflight and threat model. SEC-04 adds ATT&CK/pySigma validation, SEC-06 adds Falco/Tetragon runtime normalizers, SEC-09 adds offline STIX 2.1 exchange, and SEC-11 adds endpoint snapshot triage; SEC-12 adds offline SBOM/vulnerability policy assessment with fail-closed severity handling and input hashes. It is not a production SOC, XDR, SIEM, SOAR, cloud posture platform or deployed AI security product. Production claims require live integrations, operating evidence and assurance gates.
