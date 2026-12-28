@@ -26,9 +26,9 @@
 
 **Important interpretation:** these projects solve different layers of the security stack. Their stars are not directly comparable as product rankings. The BARI objective is interoperability and differentiated engineering around governed operations, not a monolithic rewrite of mature upstream platforms.
 
-## 2. Current portfolio position
+## 2. Portfolio baseline and structure\n\nAs of the same snapshot, [DJM2050/DJM2050](https://github.com/DJM2050/DJM2050) has 1 star and is described by GitHub as a profile configuration repository; it has no repository licence declared and GitHub Issues are disabled. The related [BARI_AI_ML_Agentic_Portfolio_v2.2.0](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) has 2 stars and is the broader AI/agentic portfolio, not the home of SEC-01–SEC-11 implementation code. These numbers are the starting baseline, not a quality judgement.\n\n**Structural gap:** security engineering source code currently lives inside the profile hub rather than a dedicated product repository. Before inviting external contributions or claiming an open-source product, create a dedicated BARI cybersecurity repository, decide the licence with legal/ownership implications in mind, enable Issues and Discussions, publish contribution/security policies, and establish maintainers and release governance. No licence has been selected here because that is an ownership decision.\n\n## 3. Current portfolio position
 
-The portfolio has ten original project tracks:
+The portfolio now has eleven original project tracks:
 
 - SEC-01 AI-Native XDR & Threat Detection
 - SEC-02 Entity Graph & Attack-Path Analytics
@@ -39,7 +39,7 @@ The portfolio has ten original project tracks:
 - SEC-07 AI Agent Security Gateway
 - SEC-08 Network Detection & Response
 - SEC-09 Threat Intelligence Fusion
-- SEC-10 Purple-Team Metrics & Assurance
+- SEC-10 Purple-Team Metrics & Assurance\n- SEC-11 Endpoint Threat Hunting & DFIR
 
 The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. CI validates the offline pipeline. No live platform integration or production operation is claimed.
 
@@ -48,7 +48,7 @@ The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/
 | Capability benchmark | Mature upstream pattern | Current portfolio gap | Priority |
 |---|---|---|---|
 | Detection engineering | Sigma's broad rule corpus, taxonomy, validation and backend conversion | SEC-04 supports a deliberately small Sigma-style subset; no rule-pack catalogue, ATT&CK coverage report, official pySigma conformance or detection-quality evaluation | P0 |
-| Endpoint visibility / DFIR | osquery query packs and Velociraptor artifacts | No runnable endpoint query pack, evidence collection contract, fleet identity model or chain-of-custody workflow | P1 |
+| Endpoint visibility / DFIR | osquery query packs and Velociraptor artifacts | SEC-11 now parses supplied snapshots and hashes every record; still lacks live read-only adapters, signed collector identity and immutable chain of custody | P1 |
 | Network detection | Zeek protocol telemetry + Suricata signature alerts | Offline normalizers exist; no real PCAP replay, source schema conformance against a deployed sensor, throughput or loss measurement | P1 |
 | Runtime / Kubernetes | Falco and Tetragon event/policy model | SEC-06 is offline event analysis; no Falco/Tetragon fixture contract, Kubernetes audit feed, policy test or runtime benchmark | P1 |
 | Threat intelligence | MISP/OpenCTI typed objects, provenance and connectors | SEC-09 handles local indicators; no STIX 2.1/MISP/OpenCTI exchange, confidence calibration, source reliability or revocation sync | P1 |
@@ -82,7 +82,7 @@ The portfolio should be positioned as a security engineering reference platform 
 
 ### P1 — operational depth
 
-- Build SEC-11 Endpoint Threat Hunting & DFIR: read-only osquery-inspired query packs, Velociraptor-style artifact contracts, collection authorization, evidence hashes and chain-of-custody manifests. No remote collection or destructive response in the first release.
+- [x] Build SEC-11 Endpoint Threat Hunting & DFIR v0.1: offline snapshot validation, deterministic triage, complete per-record SHA-256 evidence manifest and CI tests. [ ] Add read-only osquery/Velociraptor export adapters, signed collector identity and immutable chain of custody; no remote collection or destructive response in the first release.
 - Extend SEC-08 with PCAP-derived or documented synthetic Zeek/Suricata replay, schema conformance and packet-loss/throughput measurement where a real lab exists.
 - Extend SEC-06 with Falco/Tetragon/Kubernetes audit event contracts and policy replay.
 - Extend SEC-09 with STIX 2.1 import/export and a MISP/OpenCTI adapter contract; live API integration remains credential- and environment-gated.
