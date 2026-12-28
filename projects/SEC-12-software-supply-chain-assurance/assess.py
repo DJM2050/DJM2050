@@ -12,16 +12,19 @@ from typing import Any
 SCHEMA = "bari.sec12.assessment/v1"
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN")
 RANK = {name: index for index, name in enumerate(SEVERITIES)}
+MAX_INPUT_BYTES = 20 * 1024 * 1024
 
 class AssessmentError(ValueError):
     """Input violates the supported contract."""
 
 def load_json(path: Path) -> tuple[dict[str, Any], str]:
+    if path.stat().st_size > MAX_INPUT_BYTES:
+        raise AssessmentError(f"{path.name}: input exceeds {MAX_INPUT_BYTES} byte limit")
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     try:
         value = json.loads(raw)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         raise AssessmentError(f"{path.name}: invalid UTF-8 JSON") from exc
     if not isinstance(value, dict):
         raise AssessmentError(f"{path.name}: root must be a JSON object")
@@ -35,6 +38,8 @@ def validate_sbom(sbom: dict[str, Any]) -> list[dict[str, str]]:
     components = sbom.get("components", [])
     if not isinstance(components, list):
         raise AssessmentError("SBOM components must be an array")
+    if not components:
+        raise AssessmentError("SBOM must contain at least one component for this assessment profile")
     seen: set[str] = set()
     normalized: list[dict[str, str]] = []
     for index, component in enumerate(components):
