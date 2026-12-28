@@ -8,7 +8,7 @@ SEC-04 provides a safe, deterministic workbench for validating a deliberately co
 
 ## Competitive engineering direction
 
-The design borrows proven patterns from [SigmaHQ](https://github.com/SigmaHQ/sigma): portable rule metadata, ATT&CK tags, false-positive notes, references and reusable rule packs. It does not copy upstream rules or imply compatibility beyond the documented supported subset. See the [portfolio competitive benchmark](../../../docs/CYBERSECURITY_COMPETITIVE_BENCHMARK_2026.md).
+The design borrows proven patterns from [SigmaHQ](https://github.com/SigmaHQ/sigma): portable rule metadata, ATT&CK tags, false-positive notes, references and reusable rule packs. The optional [pySigma](https://github.com/SigmaHQ/pySigma) extra provides an official parser and generic test backend; pySigma is an LGPL-2.1-only dependency and is not vendored. It does not copy upstream rules or imply compatibility beyond the documented supported subset. See the [portfolio competitive benchmark](../../../docs/CYBERSECURITY_COMPETITIVE_BENCHMARK_2026.md).
 
 ## Capabilities and evidence
 
@@ -30,7 +30,7 @@ Requires Python 3.11+.
 ~~~bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,sigma]"
 sec04-workbench --rule rules/failed-network-logon.yml --events data/events.json --output artifacts/replay.json
 sec04-catalog --rules-dir rules --output artifacts/catalogue.json
 pytest -q
@@ -62,7 +62,7 @@ The supplied fixtures use reserved documentation IP ranges and synthetic event i
 - Field lookup is case-insensitive.
 - Unsupported constructs fail closed.
 
-Full Sigma aggregation/timeframe semantics, wildcards, regular expressions, backend conversion, field mapping profiles and official pySigma conformance are not included. Use official Sigma tooling for production rule validation and backend conversion.
+The curated rules now pass the official pySigma 2.5.0 parser and generic TextQueryTestBackend conversion in CI. This does not mean the local evaluator implements the full Sigma specification. Full local Sigma matcher compatibility, target-SIEM backend conversion, field mapping profiles and live SIEM execution are not included. Use the appropriate pinned pySigma backend and processing pipeline before deployment.
 
 ## Security and responsible use
 
