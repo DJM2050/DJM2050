@@ -17,7 +17,7 @@ def test_synthetic_snapshot_generates_expected_findings_and_hash_manifest():
         "EP-PROC-001", "EP-PROC-002", "EP-SVC-001", "EP-AUTORUN-001"
     }
     assert len(result["snapshot_sha256"]) == 64
-    assert len(result["evidence_manifest"]) == 4
+    assert len(result["evidence_manifest"]) == 8
     assert all(len(item["sha256"]) == 64 for item in result["evidence_manifest"])
     assert result["execution_policy"]["remote_collection"] is False
     assert result["execution_policy"]["commands_executed"] is False
@@ -41,6 +41,13 @@ def test_rejects_duplicate_evidence_record_ids():
     broken = copy.deepcopy(SNAPSHOT)
     broken["processes"][1]["record_id"] = broken["processes"][0]["record_id"]
     with pytest.raises(SnapshotError, match="duplicate record_id"):
+        validate_snapshot(broken)
+
+
+def test_record_ids_must_be_unique_across_evidence_categories():
+    broken = copy.deepcopy(SNAPSHOT)
+    broken["services"][0]["record_id"] = broken["processes"][0]["record_id"]
+    with pytest.raises(SnapshotError, match="unique across all evidence"):
         validate_snapshot(broken)
 
 
