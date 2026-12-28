@@ -91,7 +91,7 @@ The portfolio should be positioned as a security engineering reference platform 
 
 - [x] Build SEC-11 Endpoint Threat Hunting & DFIR v0.1: offline snapshot validation, deterministic triage, complete per-record SHA-256 evidence manifest and CI tests. [ ] Add read-only osquery/Velociraptor export adapters, signed collector identity and immutable chain of custody; no remote collection or destructive response in the first release.
 - Extend SEC-08 with PCAP-derived or documented synthetic Zeek/Suricata replay, schema conformance and packet-loss/throughput measurement where a real lab exists.
-- Extend SEC-06 with Falco/Tetragon/Kubernetes audit event contracts and policy replay.
+- [x] Extend SEC-06 with documented-subset Falco/Tetragon JSON normalizers, Kubernetes/cloud audit checks and synthetic runtime replay in CI. [ ] Validate against live version-pinned Falco/Tetragon and Kubernetes sources in an isolated cluster.
 - Extend SEC-09 with STIX 2.1 import/export and a MISP/OpenCTI adapter contract; live API integration remains credential- and environment-gated.
 - Add case workflow resilience: idempotency, retries, dead-letter records, approval expiry, state transitions and analyst-visible audit.
 
