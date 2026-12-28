@@ -10,7 +10,7 @@
 
 | Upstream project | Approx. GitHub stars at snapshot | Primary capability | Engineering pattern worth adopting |
 |---|---:|---|---|
-| [osquery](https://github.com/osquery/osquery) | 23.7k | SQL-based endpoint instrumentation and host visibility | Stable queryable endpoint schema, cross-platform collection, extension model |
+| [osquery](https://github.com/osquery/osquery) | 23.9k | SQL-based endpoint instrumentation and host visibility | Stable queryable endpoint schema, cross-platform collection, extension model |
 | [Wazuh](https://github.com/wazuh/wazuh) | 18.5k | Endpoint security, SIEM and XDR | Agent lifecycle, rules/integrations, index-backed telemetry, deployment and upgrade discipline |
 | [Sigma](https://github.com/SigmaHQ/sigma) | 11.8k | Vendor-neutral detection rule corpus | Portable rule format, community contribution model, taxonomy, validation and backend conversion |
 | [OpenCTI](https://github.com/OpenCTI-Platform/opencti) | 10.7k | Cyber threat intelligence knowledge platform | Typed intelligence objects, relationships, provenance, connectors and lifecycle management |
@@ -21,7 +21,7 @@
 | [Tetragon](https://github.com/cilium/tetragon) | 5.4k | eBPF runtime security and enforcement | Kernel-level visibility, policy-driven observability and explicit enforcement boundaries |
 | [Velociraptor](https://github.com/Velocidex/velociraptor) | 4.7k | Endpoint DFIR and collection | Artifact/query packs, fleet-scale collection, forensic provenance and investigator workflows |
 | [Tracecat](https://github.com/TracecatHQ/tracecat) | 4.0k | Agentic security automation and case management | Durable workflows, explicit state, typed integrations, case lifecycle and operational metrics |
-| [DFIR-IRIS](https://github.com/dfir-iris/iris-web) | 1.6k | Collaborative incident response | Analyst collaboration, evidence, tasks, timeline and case ownership |
+| [DFIR-IRIS](https://github.com/dfir-iris/iris-web) | 1.7k | Collaborative incident response | Analyst collaboration, evidence, tasks, timeline and case ownership |
 | [Shuffle](https://github.com/Shuffle/Shuffle) | 2.5k | Security orchestration and automation | OpenAPI-driven integrations, workflow authoring and reusable app ecosystem |
 
 **Important interpretation:** these projects solve different layers of the security stack. Their stars are not directly comparable as product rankings. The BARI objective is interoperability and differentiated engineering around governed operations, not a monolithic rewrite of mature upstream platforms.
