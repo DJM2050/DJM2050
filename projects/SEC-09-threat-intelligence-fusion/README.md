@@ -52,3 +52,10 @@ This is not a calibrated reputation engine. Confidence is not a probability. No 
 ## Responsible use
 
 Use synthetic or licensed intelligence with clear provenance. Validate freshness, collection method, confidence and possible false positives before using a match in an investigation. Never automatically block an indicator based on this prototype's output.
+
+
+## Standards reference
+
+- [OASIS STIX 2.1 specification](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html)
+- [OASIS STIX 2.1 Indicator object](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9)
+- [STIX 2.1 Bundle object](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_gudod4xg2k)
