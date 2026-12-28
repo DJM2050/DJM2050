@@ -54,7 +54,7 @@ The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/
 
 | Capability benchmark | Mature upstream pattern | Current portfolio gap | Priority |
 |---|---|---|---|
-| Detection engineering | Sigma's broad rule corpus, taxonomy, validation and backend conversion | SEC-04 supports a deliberately small Sigma-style subset; no rule-pack catalogue, ATT&CK coverage report, official pySigma conformance or detection-quality evaluation | P0 |
+| Detection engineering | Sigma's broad rule corpus, taxonomy, validation and backend conversion | SEC-04 now has an ATT&CK-tagged rule catalogue, metadata linting, positive/negative replay and official pySigma 2.5.0 parser/generic test-backend CI; no target-SIEM backend conversion or labelled detection-quality evaluation | P0 |
 | Endpoint visibility / DFIR | osquery query packs and Velociraptor artifacts | SEC-11 now parses supplied snapshots and hashes every record; still lacks live read-only adapters, signed collector identity and immutable chain of custody | P1 |
 | Network detection | Zeek protocol telemetry + Suricata signature alerts | Offline normalizers exist; no real PCAP replay, source schema conformance against a deployed sensor, throughput or loss measurement | P1 |
 | Runtime / Kubernetes | Falco and Tetragon event/policy model | SEC-06 is offline event analysis; no Falco/Tetragon fixture contract, Kubernetes audit feed, policy test or runtime benchmark | P1 |
@@ -82,7 +82,7 @@ The portfolio should be positioned as a security engineering reference platform 
 
 ### P0 — engineering credibility
 
-- Upgrade SEC-04 into an ATT&CK-aware detection catalogue with strict metadata linting, stable rule IDs, duplicate detection, severity/status governance and measurable coverage.
+- [x] Upgrade SEC-04 into an ATT&CK-aware detection catalogue with strict metadata linting, stable rule IDs, duplicate detection, severity/status governance, technique coverage and pySigma 2.5.0 parser/test-backend validation. [ ] Add target-SIEM backend conversion and labelled detection-quality evaluation.
 - Add rule-level positive and negative test fixtures; report match rate, false-positive rate, false-negative rate, precision and recall only when labelled ground truth exists.
 - Add repository-wide quality gates: formatting, type checks where practical, dependency audit, secret scanning, SBOM generation, licence inventory and artifact provenance.
 - Add compatibility matrix and reproducible local test instructions.
