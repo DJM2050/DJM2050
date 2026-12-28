@@ -53,7 +53,7 @@ jobs:
         run: python -m venv .venv
       - name: Install project dependencies
         run: |
-          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install --upgrade pip "setuptools>=84.1.0" wheel
           .venv/bin/python -m pip install -e ${{ matrix.install_args }}
       - name: Install audit and SBOM tools outside project environment
         run: python -m pip install pip-audit cyclonedx-bom==9.0.2
