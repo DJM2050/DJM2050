@@ -1,0 +1,45 @@
+name: SEC-12 Software Supply Chain Assurance
+
+on:
+  push:
+    paths:
+      - "projects/SEC-12-software-supply-chain-assurance/**"
+      - ".github/workflows/sec12-supply-chain-assurance.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-12-software-supply-chain-assurance/**"
+      - ".github/workflows/sec12-supply-chain-assurance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Unit tests
+        working-directory: projects/SEC-12-software-supply-chain-assurance
+        run: python -m unittest discover -s tests -v
+      - name: Run synthetic supply-chain assessment
+        working-directory: projects/SEC-12-software-supply-chain-assurance
+        run: |
+          python assess.py \
+            --sbom fixtures/sbom.cdx.json \
+            --trivy fixtures/trivy-report.json \
+            --output build/assessment.json \
+            --fail-on HIGH
+      - name: Publish assessment evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec12-synthetic-supply-chain-assessment
+          path: projects/SEC-12-software-supply-chain-assurance/build/assessment.json
+          if-no-files-found: error
+          retention-days: 30
