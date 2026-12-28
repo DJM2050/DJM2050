@@ -2,7 +2,7 @@
 
 **Purpose:** distinguish tools already catalogued from tools implemented in this repository and from integrations still requiring a lab. The matrix is a selection guide, not a ranking by GitHub stars.
 
-## v2.1 integration baseline
+## v2.2 integration baseline
 
 **Selected first end-to-end lab stack:** Wazuh + Security Onion + Shuffle + TheHive.
 
@@ -11,14 +11,14 @@
 - Shuffle is the workflow orchestration layer.
 - TheHive is the incident case system and analyst decision record.
 
-The first code increment is committed under [security-lab/v2.1](../security-lab/v2.1/README.md): a canonical event schema, synthetic Wazuh alert fixture, offline normalizer and unit tests. This is an adapter prototype—not a live connector. Security Onion, Shuffle and TheHive are not yet installed or connected. Security Onion is intentionally treated as a dedicated supported VM, not a generic Compose container.
+The v2.2 engineering increment under [security-lab/v2.1](../security-lab/v2.1/README.md) includes a TLS-validated read-only Elasticsearch-compatible search transport, Wazuh 5.x WCS normalization, Security Onion 3 Zeek/Suricata normalization, bounded cross-source correlation, TheHive Public API v1 client with analyst-gated case promotion, a Shuffle approval workflow contract and a hash-chained local audit ledger. CI uses synthetic fixtures and mocked HTTP; no live Wazuh, Security Onion, TheHive or Shuffle deployment is claimed. Security Onion is intentionally treated as a dedicated supported VM, not a generic Compose container.
 
 ## Coverage summary
 
 | Capability | Priority upstream projects | Why they matter | Current portfolio status |
 |---|---|---|---|
-| Unified SIEM / XDR | [Wazuh](https://github.com/wazuh/wazuh), [Security Onion](https://github.com/Security-Onion-Solutions/securityonion), [OpenSearch Security Analytics](https://github.com/opensearch-project/security-analytics) | Central telemetry, endpoint visibility, detection, search, dashboards and investigation | Synthetic Wazuh, Zeek and Suricata event adapters; live ingestion not yet tested |
-| SOAR / case management | [Shuffle](https://github.com/Shuffle/Shuffle), [TheHive](https://github.com/TheHive-Project/TheHive), [Cortex](https://github.com/TheHive-Project/Cortex), [DFIR-IRIS](https://github.com/dfir-iris/iris-web) | Playbook orchestration, incident workflow, observable analysis and case handling | Catalogued; no live case API, workflow or connector |
+| Unified SIEM / XDR | [Wazuh](https://github.com/wazuh/wazuh), [Security Onion](https://github.com/Security-Onion-Solutions/securityonion), [OpenSearch Security Analytics](https://github.com/opensearch-project/security-analytics) | Central telemetry, endpoint visibility, detection, search, dashboards and investigation | Synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters plus read-only search transport; live ingestion not yet tested |
+| SOAR / case management | [Shuffle](https://github.com/Shuffle/Shuffle), [TheHive](https://github.com/TheHive-Project/TheHive), [Cortex](https://github.com/TheHive-Project/Cortex), [DFIR-IRIS](https://github.com/dfir-iris/iris-web) | Playbook orchestration, incident workflow, observable analysis and case handling | TheHive API v1 client with mocked transport and analyst-gated case promotion; Shuffle approval contract; no live platform or workflow deployment |
 | EDR / endpoint visibility | [Wazuh](https://github.com/wazuh/wazuh), [Velociraptor](https://github.com/Velocidex/velociraptor), [osquery](https://github.com/osquery/osquery), [Fleet](https://github.com/fleetdm/fleet) | Host telemetry, query, forensic collection, investigation and endpoint response workflows | SEC-11 now provides offline endpoint snapshot triage with complete record hashing; no live endpoint agent fleet, remote collection or fleet manager |
 | Network IDS / IPS / NDR | [Suricata](https://github.com/OISF/suricata), [Zeek](https://github.com/zeek/zeek), [Snort 3](https://github.com/snort3/snort3), [Security Onion](https://github.com/Security-Onion-Solutions/securityonion) | Network signatures, protocol metadata, packet analysis and network threat hunting | Security Onion/Zeek/Suricata remain deployment and adapter targets; SEC-08 is offline JSON prototype |
 | Pentest / adversary emulation | [Nuclei](https://github.com/projectdiscovery/nuclei), [OWASP ZAP](https://github.com/zaproxy/zaproxy), [Metasploit](https://github.com/rapid7/metasploit-framework), [CALDERA](https://github.com/mitre/caldera), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team), [ARTEX community forks](https://github.com/failsafe-security/artex) | Authorized vulnerability assessment, adversary emulation and repeatable security validation | Nuclei, ZAP, Metasploit, CALDERA and Atomic Red Team already catalogued; ARTEX research-only with enhanced supply-chain caution |
