@@ -36,7 +36,7 @@ jobs:
       - name: Export imported indicators as STIX 2.1
         run: sec09-stix-export --input artifacts/imported-indicators.json --output artifacts/exported-bundle.json
       - name: Assert deterministic offline STIX exchange
-        run: python -c "import json; i=json.load(open('artifacts/imported-indicators.json')); b=json.load(open('artifacts/exported-bundle.json')); assert i['objects_imported']==3 and b['type']=='bundle' and len(b['objects'])==3; print('imported:', i['objects_imported'], 'exported:', len(b['objects']))"
+        run: python -c "import json; i=json.load(open('artifacts/imported-indicators.json')); b=json.load(open('artifacts/exported-bundle.json')); assert i['objects_imported']==3 and b['type']=='bundle' and len(b['objects'])==4; print('imported:', i['objects_imported'], 'exported:', len(b['objects']))"
       - name: Run sample fusion
         run: sec09-ti-fusion --input data/intelligence.json --output artifacts/enrichment.json
       - name: Assert active lifecycle and disabled blocking
