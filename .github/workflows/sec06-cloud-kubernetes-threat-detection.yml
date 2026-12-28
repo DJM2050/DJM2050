@@ -50,4 +50,4 @@ jobs:
         with:
           name: sec06-cloud-runtime-security-evidence
           path: projects/SEC-06-cloud-kubernetes-threat-detection/artifacts/
-          if-no-files-found: error"
+          if-no-files-found: error
