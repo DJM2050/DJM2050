@@ -72,5 +72,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.project }}-supply-chain-evidence
-          path: projects/${{ matrix.path }}/artifacts/
+          path: ${{ matrix.path }}/artifacts/
           if-no-files-found: warn
