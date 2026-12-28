@@ -75,3 +75,10 @@ The engine treats YAML as untrusted data and uses `yaml.safe_load`; it does not 
 3. Add labelled validation corpora and report precision/recall only where ground truth exists.
 4. Add ATT&CK data-source coverage and versioned technique catalogue.
 5. Add read-only Wazuh/SIEM export adapters after exact lab versions are approved.
+
+
+## Standards reference
+
+- [Sigma rule repository](https://github.com/SigmaHQ/sigma)
+- [pySigma getting started and validation](https://sigmahq-pysigma.readthedocs.io/en/latest/getting_started.html)
+- [pySigma architecture: parser, pipeline, backend, matcher and validator](https://sigmahq-pysigma.readthedocs.io/en/stable/architecture.html)
