@@ -1,0 +1,80 @@
+{
+  "type": "bundle",
+  "id": "bundle--6f2e9c3d-4d55-4a66-8c3a-21e0c4f85a90",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--5e7b5c5a-21e1-4e70-8f72-0d10d49a3d11",
+      "created": "2026-12-28T10:00:00Z",
+      "modified": "2026-12-28T10:00:00Z",
+      "name": "BARI Synthetic Intelligence Feed",
+      "identity_class": "organization"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0c2f0b90-0b1c-4a4c-91d8-7b4c6d8a9e10",
+      "created": "2026-12-27T08:00:00Z",
+      "modified": "2026-12-27T08:00:00Z",
+      "name": "Synthetic IPv4 indicator",
+      "pattern": "[ipv4-addr:value = '198.51.100.44']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-27T08:00:00Z",
+      "valid_until": "2027-01-10T08:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "malicious-activity",
+        "synthetic"
+      ],
+      "created_by_ref": "identity--5e7b5c5a-21e1-4e70-8f72-0d10d49a3d11",
+      "external_references": [
+        {
+          "source_name": "BARI synthetic exercise",
+          "external_id": "SYN-IOC-001"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1d3f1c21-2c3d-4e5f-8a9b-0c1d2e3f4a55",
+      "created": "2026-12-27T09:00:00Z",
+      "modified": "2026-12-27T09:00:00Z",
+      "name": "Synthetic domain indicator",
+      "pattern": "[domain-name:value = 'updates.example.test']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-27T09:00:00Z",
+      "confidence": 70,
+      "labels": [
+        "synthetic"
+      ],
+      "created_by_ref": "identity--5e7b5c5a-21e1-4e70-8f72-0d10d49a3d11"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a77",
+      "created": "2026-12-26T09:00:00Z",
+      "modified": "2026-12-26T09:00:00Z",
+      "name": "Synthetic revoked indicator",
+      "pattern": "[ipv4-addr:value = '203.0.113.77']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-26T09:00:00Z",
+      "confidence": 90,
+      "revoked": true,
+      "labels": [
+        "revoked"
+      ],
+      "created_by_ref": "identity--5e7b5c5a-21e1-4e70-8f72-0d10d49a3d11"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3e5f6a7b-8c9d-4e0f-8a1b-2c3d4e5f6a88",
+      "created": "2026-12-26T09:00:00Z",
+      "modified": "2026-12-26T09:00:00Z",
+      "name": "Synthetic attack pattern"
+    }
+  ]
+}
