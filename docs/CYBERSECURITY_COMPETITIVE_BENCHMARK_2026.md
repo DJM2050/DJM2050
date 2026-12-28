@@ -60,7 +60,7 @@ The portfolio now has twelve original project tracks:
 
 SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate with duplicate component rejection, severity accounting, unknown-severity fail-closed behavior and input SHA-256 evidence; it consumes scanner outputs and does not execute scanners. SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate with duplicate component rejection, severity accounting, unknown-severity fail-closed behavior and input SHA-256 evidence; it consumes scanner outputs and does not execute scanners. The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. SEC-04 adds ATT&CK-aware rule quality gates plus official pySigma parser/generic test-backend validation. SEC-06 adds documented-subset Falco/Tetragon runtime normalizers. SEC-09 adds bounded offline STIX 2.1 exchange. SEC-11 adds offline endpoint triage and a complete per-record evidence hash manifest. CI validates the offline pipeline. No live platform integration or production operation is claimed.
 
-## 3. Capability gap analysis
+## 4. Capability gap analysis
 
 | Capability benchmark | Mature upstream pattern | Current portfolio gap | Priority |
 |---|---|---|---|
@@ -78,7 +78,7 @@ SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate
 | Product experience | Mature platforms provide usable investigation, search and case workflows | Portfolio is primarily CLI/docs; no unified analyst console, evidence explorer, rule catalogue UI or operational dashboards | P2 |
 | Governance and trust | Maintainer processes, contribution standards, security policy, licensing and release governance | Need repository-wide ownership, license/provenance inventory, supported-version policy, threat-model coverage and contribution/release discipline | P0 |
 
-## 4. Differentiation strategy
+## 5. Differentiation strategy
 
 Do not attempt to outbuild Wazuh, Zeek, Suricata, Falco, osquery, Velociraptor, MISP or OpenCTI as standalone replacements. Build the connective tissue those products do not provide together:
 
@@ -90,7 +90,7 @@ Do not attempt to outbuild Wazuh, Zeek, Suricata, Falco, osquery, Velociraptor, 
 
 The portfolio should be positioned as a security engineering reference platform and integration accelerator—not a drop-in replacement for upstream products.
 
-## 5. Implementation programme
+## 6. Implementation programme
 
 ### P0 — engineering credibility
 
@@ -116,7 +116,7 @@ The portfolio should be positioned as a security engineering reference platform 
 - Publish reproducible releases, SBOMs, signed checksums and versioned container/deployment profiles.
 - Add performance and resilience test harnesses using synthetic workloads and explicit test budgets.
 
-## 6. Acceptance criteria
+## 7. Acceptance criteria
 
 A capability moves from prototype to lab-integrated only when:
 
@@ -131,7 +131,7 @@ A capability moves from prototype to lab-integrated only when:
 
 A passing unit test is not a live integration. A successful synthetic replay is not an operational effectiveness claim.
 
-## 7. Reference sources
+## 8. Reference sources
 
 - Wazuh: https://github.com/wazuh/wazuh
 - Sigma: https://github.com/SigmaHQ/sigma
@@ -148,7 +148,7 @@ A passing unit test is not a live integration. A successful synthetic replay is 
 - Shuffle: https://github.com/Shuffle/Shuffle
 
 
-## 8. 90-day execution sequence
+## 9. 90-day execution sequence
 
 | Window | Delivery | Exit evidence |
 |---|---|---|
@@ -159,7 +159,7 @@ A passing unit test is not a live integration. A successful synthetic replay is 
 **Critical path:** live deployment is blocked until an isolated host and platform versions are confirmed. Creating a new GitHub repository, selecting a licence, enabling Issues/Discussions and moving existing project history are separate ownership decisions; they are not performed automatically by this benchmark change.
 
 
-## 9. Skills coverage applied to the portfolio
+## 10. Skills coverage applied to the portfolio
 
 | Engineering discipline | Applied project/workstream | Remaining depth |
 |---|---|---|
@@ -176,37 +176,7 @@ A passing unit test is not a live integration. A successful synthetic replay is 
 | Product design and operator experience | Architecture diagrams, runbooks and machine-readable evidence artifacts | Unified analyst console, search UX, case timeline, accessibility and usability studies |
 
 
-## 10. 2026-12-28 benchmark refresh and engineering response
-
-### Repository-level comparison
-
-| Repository | Stars at snapshot | Primary role | Current portfolio relationship |
-|---|---:|---|---|
-| [DJM2050/DJM2050](https://github.com/DJM2050/DJM2050) | 1 | Public profile hub and cybersecurity portfolio index | Contains SEC-01–SEC-12 reference code and cybersecurity engineering documentation; Issues are currently disabled; no repository licence is declared. |
-| [DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) | 2 | Broader BARI AI/ML and agentic engineering portfolio | Separate portfolio with its own AI/agentic labs and workflows; 5 open issues at snapshot; no SPDX licence is declared. |
-
-**Structural priority:** preserve the profile repository as a discoverability/index layer long term, while evaluating a dedicated BARI cybersecurity product repository for versioned packages, issues, discussions, releases, security advisories and maintainers. Do not move repository history or select a licence without an explicit ownership decision.
-
-### Highest-value capability gaps
-
-1. **Detection quality and interoperability:** add target-specific Sigma backend conversion and labelled precision/recall evaluation; do not infer effectiveness from rule count or ATT&CK tags.
-2. **Supply-chain assurance:** expand SEC-12 from report assessment to full CycloneDX/SPDX validation, VEX, exception expiry, licence obligations and signed build provenance.
-3. **Endpoint evidence:** add read-only osquery/Fleet and Velociraptor export adapters, signed collector identity and evidence chain-of-custody controls.
-4. **Network investigation:** add PCAP-derived Zeek/Suricata fixtures, Arkime session pivots and reproducible performance/loss measurements.
-5. **Collaborative response:** add explicit case state transitions, retry/DLQ, approval expiry, analyst task/timeline UX and remote immutable audit storage.
-6. **Runtime and cloud security:** validate Falco/Tetragon/Kubernetes mappings against pinned live lab versions and add IaC/image scanning through Trivy.
-7. **Product engineering:** publish a versioned compatibility matrix, reproducible container profiles, signed releases, SBOMs, operator runbooks and support policy.
-
-### Differentiation thesis
-
-BARI should not attempt to recreate mature endpoint agents, packet engines, threat-intelligence platforms or scanners. The differentiated product opportunity is an **evidence-first, AI-governed security engineering and assurance plane** that connects best-in-class upstream tools, preserves provenance, measures detection quality, gates software releases and keeps high-impact response under explicit human authorization.
-
-### Star-count provenance
-
-Exact counts were retrieved from GitHub's public repository metadata endpoints on 2026-12-28 for each linked repository. Stars and repository metadata change continuously. GitHub's SPDX field was NOASSERTION for several mixed-licence or non-standard repositories; confirm the actual licence files and component-level obligations before redistributing code or rules.
-
-
-## 10. 2026-12-28 benchmark refresh and engineering response
+## 11. 2026-12-28 benchmark refresh and engineering response
 
 ### Repository-level comparison
 
