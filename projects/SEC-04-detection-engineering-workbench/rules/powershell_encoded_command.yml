@@ -1,0 +1,27 @@
+title: PowerShell Encoded Command Execution
+id: 21b79b1c-93de-4e8c-a2af-2d8d9e5f1c01
+status: test
+description: Detect a PowerShell process creation event whose command line contains an encoded-command switch. Validate parent process and script-block telemetry before escalation.
+author: BARI Technologies - Defensive Engineering Portfolio
+date: 2026/12/28
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+      - "\\powershell.exe"
+      - "\\pwsh.exe"
+  selection_encoded:
+    CommandLine|contains:
+      - "-enc"
+      - "-encodedcommand"
+  condition: selection_image and selection_encoded
+falsepositives:
+  - Authorized software deployment or administration scripts
+  - Enterprise management tooling that legitimately encodes PowerShell arguments
+level: high
+tags:
+  - attack.t1059.001
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
