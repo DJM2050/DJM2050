@@ -28,13 +28,17 @@ jobs:
           cache: pip
           cache-dependency-path: projects/SEC-04-detection-engineering-workbench/pyproject.toml
       - name: Install package
-        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,sigma]"
       - name: Run test suite
         run: pytest -q
       - name: Validate ATT&CK rule catalogue
         run: sec04-catalog --rules-dir rules --output artifacts/catalogue.json
       - name: Assert catalogue coverage and conformance boundary
         run: python -c "import json; r=json.load(open('artifacts/catalogue.json')); assert r['rule_count']==3 and r['technique_count']==3 and r['quality_policy']['full_sigma_specification_conformance'] is False; print('rules:', r['rule_count'], 'ATT&CK techniques:', r['technique_count'])"
+      - name: Validate with official pySigma parser and generic test backend
+        run: sec04-sigma-conformance --rules-dir rules --output artifacts/pysigma-conformance.json
+      - name: Assert pySigma conformance boundary
+        run: python -c "import json; r=json.load(open('artifacts/pysigma-conformance.json')); assert r['rule_count']==3 and r['conformance_boundary']['official_pysigma_parser'] is True and r['conformance_boundary']['target_siem_backend_conversion'] is False; print('pySigma validated rules:', r['rule_count'])"
       - name: Run sample replay
         run: sec04-workbench --rule rules/failed-network-logon.yml --events data/events.json --output artifacts/replay.json
       - name: Publish detection engineering evidence
