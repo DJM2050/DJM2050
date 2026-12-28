@@ -71,3 +71,14 @@ def test_url_normalization_is_restricted_to_http_and_https():
     assert normalize_value("url", "HTTPS://Example.COM/path") == "https://example.com/path"
     with pytest.raises(IntelligenceError, match="URL"):
         normalize_value("url", "javascript:alert(1)")
+
+
+def test_fusion_output_retains_stix_external_reference_provenance():
+    imported = import_stix_bundle(BUNDLE)
+    payload = {
+        "as_of": "2026-12-28T12:00:00Z",
+        "indicators": imported["indicators"],
+        "observables": [{"type": "ipv4", "value": "198.51.100.44"}],
+    }
+    result = fuse(payload)
+    assert result["matches"][0]["external_references"][0]["external_id"] == "SYN-IOC-001"
