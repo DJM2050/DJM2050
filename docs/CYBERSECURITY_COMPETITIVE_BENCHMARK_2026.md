@@ -56,8 +56,9 @@ The portfolio now has twelve original project tracks:
 - SEC-10 Purple-Team Metrics & Assurance
 - SEC-11 Endpoint Threat Hunting & DFIR
 - SEC-12 Software Supply Chain Assurance
+- SEC-12 Software Supply Chain Assurance
 
-SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate with duplicate component rejection, severity accounting, unknown-severity fail-closed behavior and input SHA-256 evidence; it consumes scanner outputs and does not execute scanners. The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. SEC-04 adds ATT&CK-aware rule quality gates plus official pySigma parser/generic test-backend validation. SEC-06 adds documented-subset Falco/Tetragon runtime normalizers. SEC-09 adds bounded offline STIX 2.1 exchange. SEC-11 adds offline endpoint triage and a complete per-record evidence hash manifest. CI validates the offline pipeline. No live platform integration or production operation is claimed.
+SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate with duplicate component rejection, severity accounting, unknown-severity fail-closed behavior and input SHA-256 evidence; it consumes scanner outputs and does not execute scanners. SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate with duplicate component rejection, severity accounting, unknown-severity fail-closed behavior and input SHA-256 evidence; it consumes scanner outputs and does not execute scanners. The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. SEC-04 adds ATT&CK-aware rule quality gates plus official pySigma parser/generic test-backend validation. SEC-06 adds documented-subset Falco/Tetragon runtime normalizers. SEC-09 adds bounded offline STIX 2.1 exchange. SEC-11 adds offline endpoint triage and a complete per-record evidence hash manifest. CI validates the offline pipeline. No live platform integration or production operation is claimed.
 
 ## 3. Capability gap analysis
 
@@ -71,6 +72,7 @@ SEC-12 adds an offline CycloneDX 1.4–1.6 subset and Trivy JSON assessment gate
 | Incident response | IRIS/Tracecat/Shuffle durable cases and workflows | Local TheHive payload/API client and Shuffle contract exist; no deployed case platform, workflow state, retry/DLQ, SLA or analyst UX evidence | P1 |
 | Detection validation | Atomic Red Team/Caldera-style repeatable validation and rule tests | SEC-05 synthetic scenarios are safe and useful, but lack a versioned ATT&CK test catalogue, precision/recall dataset, baseline comparisons and signed evidence bundles | P1 |
 | Cloud security | Cloud posture and workload detection integrated with cloud APIs and CI | SEC-06 has no live cloud account integration, IaC scanning evidence, workload policy conformance or multi-cloud normalization | P2 |
+| Software supply chain | Trivy/Syft/Grype and GitHub dependency tooling provide scan outputs, SBOMs, advisories and policy integration | SEC-12 v0.1 consumes CycloneDX and Trivy JSON and records input hashes; it still lacks full schema validation, VEX, license policy, provenance verification and scanner execution | P0 |
 | Software supply chain | Trivy/Syft/Grype and GitHub dependency tooling provide scan outputs, SBOMs, advisories and policy integration | SEC-12 v0.1 consumes CycloneDX and Trivy JSON and records input hashes; it still lacks full schema validation, VEX, license policy, provenance verification and scanner execution | P0 |
 | Platform engineering | Mature repos provide packaging, reproducible deploys, upgrade paths and operations | Projects have individual tests and workflows; need a unified dev environment, version matrix, dependency/SBOM controls, release artefacts and compatibility tests | P0 |
 | Product experience | Mature platforms provide usable investigation, search and case workflows | Portfolio is primarily CLI/docs; no unified analyst console, evidence explorer, rule catalogue UI or operational dashboards | P2 |
@@ -95,6 +97,7 @@ The portfolio should be positioned as a security engineering reference platform 
 - [x] Upgrade SEC-04 into an ATT&CK-aware detection catalogue with strict metadata linting, stable rule IDs, duplicate detection, severity/status governance, technique coverage and pySigma 2.5.0 parser/test-backend validation. [ ] Add target-SIEM backend conversion and labelled detection-quality evaluation.
 - Add rule-level positive and negative test fixtures; report match rate, false-positive rate, false-negative rate, precision and recall only when labelled ground truth exists.
 - [x] Add Python dependency vulnerability auditing and CycloneDX 1.6 SBOM generation for SEC-04, SEC-06, SEC-09 and SEC-11 in a scheduled/PR CI workflow. The 2026-12-28 run passed for all four environments with zero known third-party package vulnerabilities; editable local project packages are reported as not present on PyPI and are not covered by pip-audit. [ ] Extend to all project environments and release artifacts; add secret scanning, action SHA pinning, format/type gates and signed provenance.
+- [x] Add SEC-12 offline CycloneDX/Trivy evidence assessment with duplicate detection, severity policy, unknown-severity fail-closed behavior, SHA-256 input provenance, unit tests and synthetic CI artifact. [ ] Add full schema validation, VEX/exception expiry, licence policy, signed in-toto/SLSA provenance and pinned scanner execution in isolated CI.
 - [x] Add SEC-12 offline CycloneDX/Trivy evidence assessment with duplicate detection, severity policy, unknown-severity fail-closed behavior, SHA-256 input provenance, unit tests and synthetic CI artifact. [ ] Add full schema validation, VEX/exception expiry, licence policy, signed in-toto/SLSA provenance and pinned scanner execution in isolated CI.
 - Add compatibility matrix and reproducible local test instructions.
 
@@ -171,6 +174,36 @@ A passing unit test is not a live integration. A successful synthetic replay is 
 | DevSecOps and software supply chain | CI tests, pip-audit and CycloneDX 1.6 SBOMs for four active Python projects | Secret scanning, signed provenance, action SHA pinning, complete repository SBOM and release attestations |
 | Governance and secure engineering | Threat models, SECURITY.md, CONTRIBUTING.md, CODEOWNERS and licensing/provenance policy | Dedicated product repository, licence decision, Issues/Discussions, maintainers, release cadence and vulnerability SLA |
 | Product design and operator experience | Architecture diagrams, runbooks and machine-readable evidence artifacts | Unified analyst console, search UX, case timeline, accessibility and usability studies |
+
+
+## 10. 2026-12-28 benchmark refresh and engineering response
+
+### Repository-level comparison
+
+| Repository | Stars at snapshot | Primary role | Current portfolio relationship |
+|---|---:|---|---|
+| [DJM2050/DJM2050](https://github.com/DJM2050/DJM2050) | 1 | Public profile hub and cybersecurity portfolio index | Contains SEC-01–SEC-12 reference code and cybersecurity engineering documentation; Issues are currently disabled; no repository licence is declared. |
+| [DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) | 2 | Broader BARI AI/ML and agentic engineering portfolio | Separate portfolio with its own AI/agentic labs and workflows; 5 open issues at snapshot; no SPDX licence is declared. |
+
+**Structural priority:** preserve the profile repository as a discoverability/index layer long term, while evaluating a dedicated BARI cybersecurity product repository for versioned packages, issues, discussions, releases, security advisories and maintainers. Do not move repository history or select a licence without an explicit ownership decision.
+
+### Highest-value capability gaps
+
+1. **Detection quality and interoperability:** add target-specific Sigma backend conversion and labelled precision/recall evaluation; do not infer effectiveness from rule count or ATT&CK tags.
+2. **Supply-chain assurance:** expand SEC-12 from report assessment to full CycloneDX/SPDX validation, VEX, exception expiry, licence obligations and signed build provenance.
+3. **Endpoint evidence:** add read-only osquery/Fleet and Velociraptor export adapters, signed collector identity and evidence chain-of-custody controls.
+4. **Network investigation:** add PCAP-derived Zeek/Suricata fixtures, Arkime session pivots and reproducible performance/loss measurements.
+5. **Collaborative response:** add explicit case state transitions, retry/DLQ, approval expiry, analyst task/timeline UX and remote immutable audit storage.
+6. **Runtime and cloud security:** validate Falco/Tetragon/Kubernetes mappings against pinned live lab versions and add IaC/image scanning through Trivy.
+7. **Product engineering:** publish a versioned compatibility matrix, reproducible container profiles, signed releases, SBOMs, operator runbooks and support policy.
+
+### Differentiation thesis
+
+BARI should not attempt to recreate mature endpoint agents, packet engines, threat-intelligence platforms or scanners. The differentiated product opportunity is an **evidence-first, AI-governed security engineering and assurance plane** that connects best-in-class upstream tools, preserves provenance, measures detection quality, gates software releases and keeps high-impact response under explicit human authorization.
+
+### Star-count provenance
+
+Exact counts were retrieved from GitHub's public repository metadata endpoints on 2026-12-28 for each linked repository. Stars and repository metadata change continuously. GitHub's SPDX field was NOASSERTION for several mixed-licence or non-standard repositories; confirm the actual licence files and component-level obligations before redistributing code or rules.
 
 
 ## 10. 2026-12-28 benchmark refresh and engineering response
