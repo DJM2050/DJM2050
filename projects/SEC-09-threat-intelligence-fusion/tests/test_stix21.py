@@ -14,7 +14,8 @@ BUNDLE = json.loads((ROOT / "data" / "stix_bundle.json").read_text())
 def test_import_stix_bundle_preserves_provenance_and_supported_indicators():
     result = import_stix_bundle(BUNDLE)
     assert result["objects_imported"] == 3
-    assert len(result["objects_skipped"]) == 2
+    assert len(result["objects_skipped"]) == 1
+    assert result["identities_resolved"] == 1
     assert result["indicators"][0]["source"] == "BARI Synthetic Intelligence Feed"
     assert result["indicators"][0]["external_references"][0]["external_id"] == "SYN-IOC-001"
     assert result["indicators"][1]["type"] == "domain"
@@ -40,6 +41,7 @@ def test_export_import_round_trip_keeps_indicator_ids_and_patterns():
     exported = export_stix_bundle(imported["indicators"])
     reimported = import_stix_bundle(exported)
     assert reimported["objects_imported"] == 3
+    assert reimported["identities_resolved"] == 1
     assert {x["value"] for x in reimported["indicators"]} == {
         "198.51.100.44", "updates.example.test", "203.0.113.77"
     }
