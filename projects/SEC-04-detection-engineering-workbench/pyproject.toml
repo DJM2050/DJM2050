@@ -11,10 +11,12 @@ dependencies = ["PyYAML>=6.0.2,<7"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0,<9"]
+sigma = ["pysigma==2.5.0"]
 
 [project.scripts]
 sec04-workbench = "sec04_workbench.cli:main"
 sec04-catalog = "sec04_workbench.catalog:main"
+sec04-sigma-conformance = "sec04_workbench.sigma_conformance:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
