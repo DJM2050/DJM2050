@@ -34,7 +34,7 @@ jobs:
             install_args: ".[dev,sigma]"
           - project: sec06
             path: projects/SEC-06-cloud-kubernetes-threat-detection
-            install_args: ". pytest"
+            install_args: ".[dev]"
           - project: sec09
             path: projects/SEC-09-threat-intelligence-fusion
             install_args: ".[dev]"
