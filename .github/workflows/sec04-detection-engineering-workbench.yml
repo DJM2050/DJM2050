@@ -31,7 +31,17 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
       - name: Run test suite
         run: pytest -q
+      - name: Validate ATT&CK rule catalogue
+        run: sec04-catalog --rules-dir rules --output artifacts/catalogue.json
+      - name: Assert catalogue coverage and conformance boundary
+        run: python -c "import json; r=json.load(open('artifacts/catalogue.json')); assert r['rule_count']==3 and r['technique_count']==3 and r['quality_policy']['full_sigma_specification_conformance'] is False; print('rules:', r['rule_count'], 'ATT&CK techniques:', r['technique_count'])"
       - name: Run sample replay
         run: sec04-workbench --rule rules/failed-logon-burst.yml --events data/events.json --output artifacts/replay.json
+      - name: Publish detection engineering evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec04-detection-engineering-evidence
+          path: projects/SEC-04-detection-engineering-workbench/artifacts/
+          if-no-files-found: error
       - name: Assert offline-only report and expected match count
         run: python -c "import json; r=json.load(open('artifacts/replay.json')); assert r['match_count']==2 and not r['execution_policy']['actions_executed'] and not r['execution_policy']['external_connections']; print('matches:', r['match_count'])"
