@@ -48,3 +48,11 @@ The adapters implement a documented subset of Falco JSON output and Tetragon `pr
 ## Responsible use
 
 Use synthetic fixtures or telemetry you are explicitly authorized to process. Minimize sensitive attributes and never commit credentials or production identity data.
+
+
+## Upstream runtime schema references
+
+- [Falco JSON output fields](https://falco.org/docs/concepts/outputs/channels/)
+- [Falco rule fields and priorities](https://falco.org/docs/concepts/rules/basic-elements/)
+- [Tetragon JSON event model](https://tetragon.io/docs/concepts/events/)
+- [Tetragon process execution events](https://tetragon.io/docs/use-cases/process-lifecycle/process-execution/)
