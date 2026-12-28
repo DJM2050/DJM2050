@@ -2,7 +2,7 @@
 
 This index tracks original engineering work in the personal portfolio repository. It distinguishes implemented reference prototypes from planned integrations and external upstream tools. The target cross-project architecture is documented in the [Cybersecurity Platform HLD/LLD](CYBERSECURITY_REFERENCE_ARCHITECTURE.md), with a [visual architecture](CYBERSECURITY_REFERENCE_ARCHITECTURE.svg).
 
-## Upstream tool coverage
+## Competitive benchmark and engineering priorities\n\nThe [2026 competitive engineering benchmark](CYBERSECURITY_COMPETITIVE_BENCHMARK_2026.md) compares this portfolio with high-adoption upstream projects and defines P0/P1/P2 implementation gates. The [detection rule authoring standard](DETECTION_RULE_AUTHORING_STANDARD.md) defines SEC-04 rule quality and coverage semantics.\n\n## Upstream tool coverage
 
 See the [Security Tool Coverage & Integration Matrix](SECURITY_TOOL_COVERAGE_MATRIX.md) for the SIEM/XDR, SOAR, EDR, IDS/IPS, pentesting, threat-intelligence and unified-stack references, including ARTEX's research-only adoption gates.
 
@@ -27,7 +27,7 @@ The first cross-platform baseline is **Wazuh + Security Onion + TheHive + Shuffl
 | SEC-01 | AI-Native XDR & Threat Detection | Prototype | Synthetic event normalization, deterministic detections, time-window correlation and hash-chained evidence ledger |
 | SEC-02 | Entity Graph & Attack-Path Analytics | Prototype | Entity graph, evidence-linked edges, bounded path discovery and explainable heuristic prioritization |
 | SEC-03 | AI SOC Copilot | CI-validated v0.2 prototype | Deterministic triage plus optional loopback-only local model drafting, evidence citation validation and non-executable recommendation policy |
-| SEC-04 | Detection Engineering Workbench | CI-validated v0.1 prototype | Constrained Sigma-style YAML validation, boolean condition parsing and synthetic event replay |
+| SEC-04 | Detection Engineering Workbench | CI-validated v0.2 prototype | ATT&CK-aware YAML rule catalogue, unique UUID and metadata gates, technique coverage report, positive/negative replay fixtures; full Sigma/pySigma conformance not claimed |
 | SEC-05 | Purple-Team Validation Lab | CI-validated v0.1 prototype | Synthetic-only scenario generation, detection coverage assertions and safety checks |
 | SEC-06 | Cloud & Kubernetes Threat Detection | CI-validated v0.1 prototype | Offline cloud/Kubernetes audit-event validation and deterministic security checks |
 | SEC-07 | AI Agent Security Gateway | CI-validated v0.1 prototype | Principal/tool allowlists, argument schemas, risk decisions and injection marker evaluation |
