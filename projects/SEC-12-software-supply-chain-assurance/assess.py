@@ -89,7 +89,7 @@ def assess(sbom: dict[str, Any], trivy: dict[str, Any], sbom_sha256: str,
     components = validate_sbom(sbom)
     findings = extract_vulnerabilities(trivy)
     counts = Counter(item["severity"] for item in findings)
-    blocking = [item for item in findings if RANK[item["severity"]] <= RANK[fail_on]]
+    blocking = [item for item in findings if item["severity"] == "UNKNOWN" or RANK[item["severity"]] <= RANK[fail_on]]
     return {
         "schema": SCHEMA,
         "policy": {"fail_on": fail_on, "decision": "fail" if blocking else "pass",
