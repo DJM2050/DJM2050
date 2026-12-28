@@ -1,0 +1,127 @@
+# Cybersecurity Competitive Engineering Benchmark — 2026-12-28
+
+**Scope:** compare the portfolio's SEC-01–SEC-10 projects and v2.2 SOC lab against mature, widely adopted open-source security repositories. This is an engineering capability benchmark, not a claim that BARI should clone or replace those products.
+
+**Repository boundary:** this repository is the DJM2050 public portfolio/profile hub and contains the SEC-01–SEC-10 reference implementations. The related `BARI_AI_ML_Agentic_Portfolio_v2.2.0` repository is the broader AI/agentic engineering portfolio. Cybersecurity source code, test evidence and project maturity statements in this benchmark refer to this repository unless a different repository is explicitly linked.
+
+**Star snapshot:** public GitHub star counts observed on 2026-12-28. Counts are rounded to the nearest 100 where shown; they change continuously and are only an adoption signal—not a measure of security quality, support, or correctness.
+
+## 1. Upstream benchmark set
+
+| Upstream project | Approx. GitHub stars at snapshot | Primary capability | Engineering pattern worth adopting |
+|---|---:|---|---|
+| [osquery](https://github.com/osquery/osquery) | 23.7k | SQL-based endpoint instrumentation and host visibility | Stable queryable endpoint schema, cross-platform collection, extension model |
+| [Wazuh](https://github.com/wazuh/wazuh) | 18.5k | Endpoint security, SIEM and XDR | Agent lifecycle, rules/integrations, index-backed telemetry, deployment and upgrade discipline |
+| [Sigma](https://github.com/SigmaHQ/sigma) | 11.8k | Vendor-neutral detection rule corpus | Portable rule format, community contribution model, taxonomy, validation and backend conversion |
+| [OpenCTI](https://github.com/OpenCTI-Platform/opencti) | 10.7k | Cyber threat intelligence knowledge platform | Typed intelligence objects, relationships, provenance, connectors and lifecycle management |
+| [Falco](https://github.com/falcosecurity/falco) | 9.8k | Linux/cloud-native runtime detection | Runtime event sources, rules, plugins, metadata enrichment and low-latency detection |
+| [Zeek](https://github.com/zeek/zeek) | 8.4k | Network protocol analysis and telemetry | Protocol-aware structured logs, extensibility and event semantics |
+| [Suricata](https://github.com/OISF/suricata) | 7.1k | Network IDS/IPS and network security monitoring | Signature detection, protocol inspection, EVE telemetry and performance tuning |
+| [MISP](https://github.com/MISP/MISP) | 6.8k | Threat intelligence sharing | Indicator/event relationships, sharing controls, confidence, taxonomy and API contracts |
+| [Tetragon](https://github.com/cilium/tetragon) | 5.4k | eBPF runtime security and enforcement | Kernel-level visibility, policy-driven observability and explicit enforcement boundaries |
+| [Velociraptor](https://github.com/Velocidex/velociraptor) | 4.7k | Endpoint DFIR and collection | Artifact/query packs, fleet-scale collection, forensic provenance and investigator workflows |
+| [Tracecat](https://github.com/TracecatHQ/tracecat) | 4.0k | Agentic security automation and case management | Durable workflows, explicit state, typed integrations, case lifecycle and operational metrics |
+| [DFIR-IRIS](https://github.com/dfir-iris/iris-web) | 1.6k | Collaborative incident response | Analyst collaboration, evidence, tasks, timeline and case ownership |
+| [Shuffle](https://github.com/Shuffle/Shuffle) | 2.5k | Security orchestration and automation | OpenAPI-driven integrations, workflow authoring and reusable app ecosystem |
+
+**Important interpretation:** these projects solve different layers of the security stack. Their stars are not directly comparable as product rankings. The BARI objective is interoperability and differentiated engineering around governed operations, not a monolithic rewrite of mature upstream platforms.
+
+## 2. Current portfolio position
+
+The portfolio has ten original project tracks:
+
+- SEC-01 AI-Native XDR & Threat Detection
+- SEC-02 Entity Graph & Attack-Path Analytics
+- SEC-03 AI SOC Copilot
+- SEC-04 Detection Engineering Workbench
+- SEC-05 Purple-Team Validation Lab
+- SEC-06 Cloud & Kubernetes Threat Detection
+- SEC-07 AI Agent Security Gateway
+- SEC-08 Network Detection & Response
+- SEC-09 Threat Intelligence Fusion
+- SEC-10 Purple-Team Metrics & Assurance
+
+The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. CI validates the offline pipeline. No live platform integration or production operation is claimed.
+
+## 3. Capability gap analysis
+
+| Capability benchmark | Mature upstream pattern | Current portfolio gap | Priority |
+|---|---|---|---|
+| Detection engineering | Sigma's broad rule corpus, taxonomy, validation and backend conversion | SEC-04 supports a deliberately small Sigma-style subset; no rule-pack catalogue, ATT&CK coverage report, official pySigma conformance or detection-quality evaluation | P0 |
+| Endpoint visibility / DFIR | osquery query packs and Velociraptor artifacts | No runnable endpoint query pack, evidence collection contract, fleet identity model or chain-of-custody workflow | P1 |
+| Network detection | Zeek protocol telemetry + Suricata signature alerts | Offline normalizers exist; no real PCAP replay, source schema conformance against a deployed sensor, throughput or loss measurement | P1 |
+| Runtime / Kubernetes | Falco and Tetragon event/policy model | SEC-06 is offline event analysis; no Falco/Tetragon fixture contract, Kubernetes audit feed, policy test or runtime benchmark | P1 |
+| Threat intelligence | MISP/OpenCTI typed objects, provenance and connectors | SEC-09 handles local indicators; no STIX 2.1/MISP/OpenCTI exchange, confidence calibration, source reliability or revocation sync | P1 |
+| Incident response | IRIS/Tracecat/Shuffle durable cases and workflows | Local TheHive payload/API client and Shuffle contract exist; no deployed case platform, workflow state, retry/DLQ, SLA or analyst UX evidence | P1 |
+| Detection validation | Atomic Red Team/Caldera-style repeatable validation and rule tests | SEC-05 synthetic scenarios are safe and useful, but lack a versioned ATT&CK test catalogue, precision/recall dataset, baseline comparisons and signed evidence bundles | P1 |
+| Cloud security | Cloud posture and workload detection integrated with cloud APIs and CI | SEC-06 has no live cloud account integration, IaC scanning evidence, workload policy conformance or multi-cloud normalization | P2 |
+| Platform engineering | Mature repos provide packaging, reproducible deploys, upgrade paths and operations | Projects have individual tests and workflows; need a unified dev environment, version matrix, dependency/SBOM controls, release artefacts and compatibility tests | P0 |
+| Product experience | Mature platforms provide usable investigation, search and case workflows | Portfolio is primarily CLI/docs; no unified analyst console, evidence explorer, rule catalogue UI or operational dashboards | P2 |
+| Governance and trust | Maintainer processes, contribution standards, security policy, licensing and release governance | Need repository-wide ownership, license/provenance inventory, supported-version policy, threat-model coverage and contribution/release discipline | P0 |
+
+## 4. Differentiation strategy
+
+Do not attempt to outbuild Wazuh, Zeek, Suricata, Falco, osquery, Velociraptor, MISP or OpenCTI as standalone replacements. Build the connective tissue those products do not provide together:
+
+1. **Evidence-first security data plane:** versioned event, detection, observable, case and validation contracts with provenance and replayable evidence.
+2. **Governed AI-assisted SOC:** retrieval-grounded analyst assistance, tool policy enforcement, explicit approvals, decision audit and deterministic fallback.
+3. **Cross-domain detection assurance:** ATT&CK-mapped rules, data-source coverage, scenario replay, false-positive measurement and remediation tracking.
+4. **Sovereign and hybrid deployment patterns:** local-first, offline-capable workflows; constrained egress; secret isolation; low-resource lab profiles; auditable upgrades.
+5. **Interoperability over lock-in:** source-specific adapters for Wazuh, Zeek, Suricata, Sigma, osquery, Velociraptor, Falco, MISP/OpenCTI and case/automation platforms.
+
+The portfolio should be positioned as a security engineering reference platform and integration accelerator—not a drop-in replacement for upstream products.
+
+## 5. Implementation programme
+
+### P0 — engineering credibility
+
+- Upgrade SEC-04 into an ATT&CK-aware detection catalogue with strict metadata linting, stable rule IDs, duplicate detection, severity/status governance and measurable coverage.
+- Add rule-level positive and negative test fixtures; report match rate, false-positive rate, false-negative rate, precision and recall only when labelled ground truth exists.
+- Add repository-wide quality gates: formatting, type checks where practical, dependency audit, secret scanning, SBOM generation, licence inventory and artifact provenance.
+- Add compatibility matrix and reproducible local test instructions.
+
+### P1 — operational depth
+
+- Build SEC-11 Endpoint Threat Hunting & DFIR: read-only osquery-inspired query packs, Velociraptor-style artifact contracts, collection authorization, evidence hashes and chain-of-custody manifests. No remote collection or destructive response in the first release.
+- Extend SEC-08 with PCAP-derived or documented synthetic Zeek/Suricata replay, schema conformance and packet-loss/throughput measurement where a real lab exists.
+- Extend SEC-06 with Falco/Tetragon/Kubernetes audit event contracts and policy replay.
+- Extend SEC-09 with STIX 2.1 import/export and a MISP/OpenCTI adapter contract; live API integration remains credential- and environment-gated.
+- Add case workflow resilience: idempotency, retries, dead-letter records, approval expiry, state transitions and analyst-visible audit.
+
+### P2 — product and ecosystem
+
+- Build a unified analyst evidence explorer and rule catalogue UI only after stable APIs and schemas exist.
+- Add multi-tenant isolation, role-based access, retention policy, disaster recovery and operational SLO evidence.
+- Publish reproducible releases, SBOMs, signed checksums and versioned container/deployment profiles.
+- Add performance and resilience test harnesses using synthetic workloads and explicit test budgets.
+
+## 6. Acceptance criteria
+
+A capability moves from prototype to lab-integrated only when:
+
+- the exact upstream version and API/schema are recorded;
+- the integration uses least privilege and TLS with secrets outside Git;
+- representative, sanitized events are tested against a pinned schema;
+- event identity, timestamp, source provenance and data classification survive normalization;
+- retries and duplicate delivery are deterministic;
+- security tests cover malformed input, access control and failure paths;
+- the test run publishes machine-readable evidence;
+- a rollback and operator runbook exist.
+
+A passing unit test is not a live integration. A successful synthetic replay is not an operational effectiveness claim.
+
+## 7. Reference sources
+
+- Wazuh: https://github.com/wazuh/wazuh
+- Sigma: https://github.com/SigmaHQ/sigma
+- Zeek: https://github.com/zeek/zeek
+- Suricata: https://github.com/OISF/suricata
+- OpenCTI: https://github.com/OpenCTI-Platform/opencti
+- MISP: https://github.com/MISP/MISP
+- osquery: https://github.com/osquery/osquery
+- Velociraptor: https://github.com/Velocidex/velociraptor
+- Falco: https://github.com/falcosecurity/falco
+- Tetragon: https://github.com/cilium/tetragon
+- Tracecat: https://github.com/TracecatHQ/tracecat
+- DFIR-IRIS: https://github.com/dfir-iris/iris-web
+- Shuffle: https://github.com/Shuffle/Shuffle
