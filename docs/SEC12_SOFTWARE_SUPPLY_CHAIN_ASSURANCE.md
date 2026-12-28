@@ -56,6 +56,7 @@ The default gate blocks CRITICAL findings. A configurable threshold may be set t
 - [x] CycloneDX 1.4–1.6 bounded inventory parsing.
 - [x] Trivy JSON vulnerability extraction.
 - [x] Duplicate component rejection.
+- [x] Non-empty component inventory requirement and 20 MiB input ceiling.
 - [x] Severity threshold with unknown severity fail-closed.
 - [x] Input SHA-256 provenance.
 - [x] Unit tests and synthetic CI evidence artifact.
