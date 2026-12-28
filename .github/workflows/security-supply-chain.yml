@@ -1,0 +1,76 @@
+name: Security Supply Chain Audit and SBOM
+
+on:
+  push:
+    paths:
+      - "projects/SEC-04-detection-engineering-workbench/**"
+      - "projects/SEC-06-cloud-kubernetes-threat-detection/**"
+      - "projects/SEC-09-threat-intelligence-fusion/**"
+      - "projects/SEC-11-endpoint-threat-hunting-dfir/**"
+      - ".github/workflows/security-supply-chain.yml"
+  pull_request:
+    paths:
+      - "projects/SEC-04-detection-engineering-workbench/**"
+      - "projects/SEC-06-cloud-kubernetes-threat-detection/**"
+      - "projects/SEC-09-threat-intelligence-fusion/**"
+      - "projects/SEC-11-endpoint-threat-hunting-dfir/**"
+      - ".github/workflows/security-supply-chain.yml"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-sbom:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: sec04
+            path: projects/SEC-04-detection-engineering-workbench
+            install_args: ".[dev,sigma]"
+          - project: sec06
+            path: projects/SEC-06-cloud-kubernetes-threat-detection
+            install_args: ". pytest"
+          - project: sec09
+            path: projects/SEC-09-threat-intelligence-fusion
+            install_args: ".[dev]"
+          - project: sec11
+            path: projects/SEC-11-endpoint-threat-hunting-dfir
+            install_args: ".[dev]"
+    defaults:
+      run:
+        working-directory: ${{ matrix.path }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Create isolated project environment
+        run: python -m venv .venv
+      - name: Install project dependencies
+        run: |
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -e ${{ matrix.install_args }}
+      - name: Install audit and SBOM tools outside project environment
+        run: python -m pip install pip-audit cyclonedx-bom==9.0.2
+      - name: Audit project environment for known Python vulnerabilities
+        run: |
+          mkdir -p artifacts
+          SITE_PACKAGES="$(find .venv/lib -type d -name site-packages -print -quit)"
+          test -n "$SITE_PACKAGES"
+          pip-audit --path "$SITE_PACKAGES" --format json --output artifacts/pip-audit.json
+      - name: Generate CycloneDX 1.6 SBOM from isolated project environment
+        run: |
+          cyclonedx-py environment .venv --spec-version 1.6 --output-format JSON --output-file artifacts/sbom.cdx.json --output-reproducible
+          python -c "import json; b=json.load(open('artifacts/sbom.cdx.json')); assert b['bomFormat']=='CycloneDX' and b['specVersion']=='1.6' and 'components' in b; print('SBOM components:', len(b['components']))"
+      - name: Publish audit and SBOM evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-supply-chain-evidence
+          path: projects/${{ matrix.path }}/artifacts/
+          if-no-files-found: warn
