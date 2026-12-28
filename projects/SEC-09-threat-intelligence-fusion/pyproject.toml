@@ -10,6 +10,8 @@ requires-python = ">=3.11"
 
 [project.scripts]
 sec09-ti-fusion = "sec09_ti_fusion.cli:main"
+sec09-stix-import = "sec09_ti_fusion.stix_cli:import_main"
+sec09-stix-export = "sec09_ti_fusion.stix_cli:export_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
