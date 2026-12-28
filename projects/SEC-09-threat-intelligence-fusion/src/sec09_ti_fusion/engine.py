@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from ipaddress import ip_address
 import re
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 
 SHA256_RE = re.compile(r"^[a-fA-F0-9]{64}$")
@@ -48,6 +49,29 @@ def normalize_value(kind: str, value: Any) -> str:
         if not SHA256_RE.fullmatch(value):
             raise IntelligenceError("SHA-256 indicators must contain 64 hexadecimal characters")
         return value.lower()
+    if kind == "url":
+        try:
+            parsed = urlsplit(value)
+            port = parsed.port
+        except ValueError as exc:
+            raise IntelligenceError("Invalid URL indicator") from exc
+        if parsed.scheme.casefold() not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
+            raise IntelligenceError("URL indicators must be absolute HTTP(S) URLs without embedded credentials")
+        hostname = parsed.hostname
+        try:
+            host_ip = ip_address(hostname)
+            normalized_host = f"[{host_ip.compressed}]" if host_ip.version == 6 else host_ip.compressed
+        except ValueError:
+            try:
+                normalized_host = hostname.rstrip(".").encode("idna").decode("ascii").lower()
+            except UnicodeError as exc:
+                raise IntelligenceError("Invalid URL hostname") from exc
+            if not DOMAIN_RE.fullmatch(normalized_host):
+                raise IntelligenceError("Invalid URL hostname")
+        scheme = parsed.scheme.casefold()
+        if port is not None and not (scheme == "http" and port == 80 or scheme == "https" and port == 443):
+            normalized_host += f":{port}"
+        return urlunsplit((scheme, normalized_host, parsed.path or "/", parsed.query, parsed.fragment))
     raise IntelligenceError(f"Unsupported indicator type: {kind}")
 
 
@@ -104,6 +128,9 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
             "created": created.isoformat(),
             "expires": expires.isoformat(),
             "labels": sorted(set(labels)),
+            "external_references": indicator.get("external_references", []),
+            "name": indicator.get("name", ""),
+            "description": indicator.get("description", ""),
         })
 
     grouped: dict[tuple[str, str], dict[str, Any]] = {}
@@ -111,13 +138,14 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
         key = (item["type"], item["value"])
         target = grouped.setdefault(key, {
             "type": item["type"], "value": item["value"], "indicator_ids": [],
-            "sources": [], "labels": [], "max_confidence": 0, "expiries": [],
+            "sources": [], "labels": [], "max_confidence": 0, "expiries": [], "external_references": [],
         })
         target["indicator_ids"].append(item["indicator_id"])
         target["sources"].append(item["source"])
         target["labels"].extend(item["labels"])
         target["max_confidence"] = max(target["max_confidence"], item["confidence"])
         target["expiries"].append(item["expires"])
+        target["external_references"].extend(item["external_references"])
 
     fused = []
     for item in grouped.values():
@@ -125,6 +153,10 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
         item["sources"] = sorted(set(item["sources"]))
         item["labels"] = sorted(set(item["labels"]))
         item["expiries"] = sorted(item["expiries"])
+        item["external_references"] = sorted(
+            {__import__("json").dumps(ref, sort_keys=True): ref for ref in item["external_references"]}.values(),
+            key=lambda ref: __import__("json").dumps(ref, sort_keys=True),
+        )
         fused.append(item)
 
     matches = []
@@ -143,6 +175,7 @@ def fuse(payload: dict[str, Any]) -> dict[str, Any]:
                     "sources": item["sources"],
                     "confidence": item["max_confidence"],
                     "labels": item["labels"],
+                    "external_references": item["external_references"],
                 })
 
     return {
