@@ -26,7 +26,13 @@
 
 **Important interpretation:** these projects solve different layers of the security stack. Their stars are not directly comparable as product rankings. The BARI objective is interoperability and differentiated engineering around governed operations, not a monolithic rewrite of mature upstream platforms.
 
-## 2. Portfolio baseline and structure\n\nAs of the same snapshot, [DJM2050/DJM2050](https://github.com/DJM2050/DJM2050) has 1 star and is described by GitHub as a profile configuration repository; it has no repository licence declared and GitHub Issues are disabled. The related [BARI_AI_ML_Agentic_Portfolio_v2.2.0](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) has 2 stars and is the broader AI/agentic portfolio, not the home of SEC-01–SEC-11 implementation code. These numbers are the starting baseline, not a quality judgement.\n\n**Structural gap:** security engineering source code currently lives inside the profile hub rather than a dedicated product repository. Before inviting external contributions or claiming an open-source product, create a dedicated BARI cybersecurity repository, decide the licence with legal/ownership implications in mind, enable Issues and Discussions, publish contribution/security policies, and establish maintainers and release governance. No licence has been selected here because that is an ownership decision.\n\n## 3. Current portfolio position
+## 2. Portfolio baseline and structure
+
+As of the same snapshot, [DJM2050/DJM2050](https://github.com/DJM2050/DJM2050) has 1 star and is described by GitHub as a profile configuration repository; it has no repository licence declared and GitHub Issues are disabled. The related [BARI_AI_ML_Agentic_Portfolio_v2.2.0](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) has 2 stars and is the broader AI/agentic portfolio, not the home of SEC-01–SEC-11 implementation code. These numbers are the starting baseline, not a quality judgement.
+
+**Structural gap:** security engineering source code currently lives inside the profile hub rather than a dedicated product repository. Before inviting external contributions or claiming an open-source product, create a dedicated BARI cybersecurity repository, decide the licence with legal/ownership implications in mind, enable Issues and Discussions, publish contribution/security policies, and establish maintainers and release governance. No licence has been selected here because that is an ownership decision.
+
+## 3. Current portfolio position
 
 The portfolio now has eleven original project tracks:
 
@@ -39,7 +45,8 @@ The portfolio now has eleven original project tracks:
 - SEC-07 AI Agent Security Gateway
 - SEC-08 Network Detection & Response
 - SEC-09 Threat Intelligence Fusion
-- SEC-10 Purple-Team Metrics & Assurance\n- SEC-11 Endpoint Threat Hunting & DFIR
+- SEC-10 Purple-Team Metrics & Assurance
+- SEC-11 Endpoint Threat Hunting & DFIR
 
 The v2.2 integration lab adds synthetic Wazuh 5.x WCS and Security Onion 3 Zeek/Suricata adapters, bounded read-only Elasticsearch-compatible search, cross-source correlation, TheHive alert/case payloads, analyst-gated API methods, a Shuffle approval contract and local hash-chain audit evidence. CI validates the offline pipeline. No live platform integration or production operation is claimed.
 
