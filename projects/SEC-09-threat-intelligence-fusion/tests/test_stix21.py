@@ -84,3 +84,14 @@ def test_fusion_output_retains_stix_external_reference_provenance():
     }
     result = fuse(payload)
     assert result["matches"][0]["external_references"][0]["external_id"] == "SYN-IOC-001"
+
+
+def test_rejects_invalid_identity_version_and_created_by_reference():
+    broken = copy.deepcopy(BUNDLE)
+    broken["objects"][0]["spec_version"] = "2.0"
+    with pytest.raises(StixError, match="identity spec_version"):
+        import_stix_bundle(broken)
+    broken = copy.deepcopy(BUNDLE)
+    broken["objects"][1]["created_by_ref"] = broken["objects"][1]["id"]
+    with pytest.raises(StixError, match="invalid STIX identity id"):
+        import_stix_bundle(broken)
