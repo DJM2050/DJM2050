@@ -24,7 +24,7 @@ SEC-11 parses a user-supplied JSON endpoint snapshot and generates local triage 
 
 ## Abuse cases
 
-1. Attacker supplies oversized or malformed JSON. The current prototype validates shape but does not yet enforce an input byte ceiling; deploy behind a trusted file-size limit until this is added.
+1. Attacker supplies oversized or malformed JSON. The CLI enforces a 5 MiB input ceiling before JSON parsing.
 2. Attacker fabricates a snapshot and collector identity. The report must not imply authenticity; signed collector attestations are a future requirement.
 3. Analyst treats an unsigned autorun or writable path as conclusive malware. Findings remain triage signals and require independent validation.
 4. Sensitive host metadata is committed to a public repository. Only synthetic data belongs in fixtures; real endpoint snapshots must remain in approved secure storage.
@@ -41,4 +41,4 @@ SEC-11 parses a user-supplied JSON endpoint snapshot and generates local triage 
 
 ## Residual risk
 
-The prototype does not cryptographically authenticate the collector or endpoint, sign the report, enforce a file-size ceiling or provide immutable chain-of-custody storage. It is suitable for synthetic demonstrations and controlled local triage experiments, not forensic certification or production DFIR.
+The prototype does not cryptographically authenticate the collector or endpoint, sign the report or provide immutable chain-of-custody storage. It is suitable for synthetic demonstrations and controlled local triage experiments, not forensic certification or production DFIR.
