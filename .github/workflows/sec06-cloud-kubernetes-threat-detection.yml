@@ -33,5 +33,21 @@ jobs:
         run: pytest -q
       - name: Run sample analysis
         run: sec06-cloud-scan --input data/events.json --output artifacts/findings.json
-      - name: Assert expected findings and disabled response
+      - name: Assert expected cloud and Kubernetes findings
         run: python -c "import json; r=json.load(open('artifacts/findings.json')); assert r['detection_count']==4 and not r['policy']['response_actions_executed']; print(r['detection_count'])"
+      - name: Normalize Falco runtime alert
+        run: sec06-runtime-normalize --source falco --input data/falco_alert.json --output artifacts/falco-events.json
+      - name: Normalize Tetragon process event
+        run: sec06-runtime-normalize --source tetragon --input data/tetragon_process_exec.json --output artifacts/tetragon-events.json
+      - name: Combine and analyze runtime telemetry
+        run: |
+          python -c "import json; a=json.load(open('artifacts/falco-events.json')); b=json.load(open('artifacts/tetragon-events.json')); json.dump(a+b, open('artifacts/runtime-events.json','w'))"
+          sec06-cloud-scan --input artifacts/runtime-events.json --output artifacts/runtime-findings.json
+      - name: Assert runtime detections and no response actions
+        run: python -c "import json; r=json.load(open('artifacts/runtime-findings.json')); assert r['events_examined']==2 and r['detection_count']==2 and not r['policy']['response_actions_executed']; print('runtime findings:', r['detection_count'])"
+      - name: Publish cloud and runtime security evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec06-cloud-runtime-security-evidence
+          path: projects/SEC-06-cloud-kubernetes-threat-detection/artifacts/
+          if-no-files-found: error"
