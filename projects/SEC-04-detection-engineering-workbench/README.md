@@ -1,24 +1,27 @@
 # SEC-04 — Detection Engineering Workbench
 
-> Defensive security engineering · Offline rule validation and replay · Synthetic event data
+> Defensive detection engineering · ATT&CK-aware rule catalogue · Offline replay · Synthetic event data
 
-SEC-04 provides a runnable Python workbench for validating and replaying a constrained Sigma-style detection-rule subset against synthetic or explicitly authorized event records. It supports a controlled condition grammar, common string modifiers, evidence-linked match output and CI tests.
+SEC-04 provides a safe, deterministic workbench for validating a deliberately constrained Sigma-inspired rule subset, linting ATT&CK metadata, measuring technique coverage and replaying rules against synthetic or explicitly authorized event records.
 
-**Status:** v0.1 reference prototype. Not the official Sigma CLI, not a full Sigma backend, and not connected to a live SIEM.
+**Status:** tested reference prototype. It is not the official Sigma CLI, not a full Sigma backend, and not connected to a live SIEM. The catalogue explicitly reports that full Sigma and pySigma backend conformance are not yet established.
 
-![SEC-04 architecture](docs/architecture.svg)
+## Competitive engineering direction
 
-## Capabilities
+The design borrows proven patterns from [SigmaHQ](https://github.com/SigmaHQ/sigma): portable rule metadata, ATT&CK tags, false-positive notes, references and reusable rule packs. It does not copy upstream rules or imply compatibility beyond the documented supported subset. See the [portfolio competitive benchmark](../../../docs/CYBERSECURITY_COMPETITIVE_BENCHMARK_2026.md).
 
-| Capability | Evidence in this repository |
+## Capabilities and evidence
+
+| Capability | Current implementation |
 |---|---|
-| Rule ingestion | YAML safe parsing and required metadata validation |
-| Rule identity | UUID validation, status and severity allowlists |
-| Condition evaluation | Named selectors; AND, OR, NOT and parentheses |
+| Rule parsing | YAML safe parsing and strict required-field checks |
+| Rule identity | UUID validation and duplicate-ID rejection across the catalogue |
+| Detection logic | Fixed boolean grammar; AND, OR, NOT and parentheses |
 | Field operators | Exact, contains, startswith, endswith and all |
-| Offline replay | Deterministic evaluation over JSON event arrays |
-| Traceability | Rule metadata, event indexes and stable event IDs |
-| Safety boundary | No eval, regex, shell, network or response actions |
+| ATT&CK mapping | Validated `attack.t####` tags and technique coverage report |
+| Rule quality | Required description, author, date, logsource, references and false-positive notes |
+| Replay | Deterministic event-level matching against JSON fixtures |
+| Safety | No eval, shell, regex execution, network access or response actions |
 
 ## Quick start
 
@@ -29,37 +32,46 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
 sec04-workbench --rule rules/failed-logon-burst.yml --events data/events.json --output artifacts/replay.json
+sec04-catalog --rules-dir rules --output artifacts/catalogue.json
 pytest -q
 ~~~
 
-On Windows PowerShell, activate with .venv\Scripts\Activate.ps1.
+On Windows PowerShell, activate with `.venv\\Scripts\\Activate.ps1`.
 
-## Example
+## Rule catalogue
 
-The supplied rule selects failed network logons from the documentation-only IP range 198.51.100.0/24. The event file contains four synthetic records; two should match. The output is a replay result—not an incident verdict or proof of attack.
+The starter pack includes three defensive rules:
 
-## Supported subset
+- Failed network logon from a reserved documentation IP range — ATT&CK T1110.
+- PowerShell encoded-command process creation — ATT&CK T1059.001.
+- Windows service installation referencing a user-writable path — ATT&CK T1543.003.
 
-- Required top-level fields: id, title, status, logsource, detection and level.
-- Detection selectors are mappings of field names to scalar or list values.
-- Conditions support selector names, parentheses, AND, OR and NOT.
+The rule catalogue fails closed for invalid YAML, missing metadata, duplicate UUIDs, missing ATT&CK tags, invalid references and unsupported detection syntax. The generated report lists rule IDs, severity/status, technique coverage and explicit conformance boundaries.
+
+## Replay semantics
+
+The sample authentication rule detects an individual matching event. It does **not** perform burst aggregation or time-window correlation. The title and description are deliberately event-level to avoid overstating detection logic. Correlation and threshold logic will be implemented as a separate, explicitly tested capability.
+
+The supplied fixtures use reserved documentation IP ranges and synthetic event identifiers. Positive and negative cases are included for each rule. Replay output retains event IDs and states that no actions or external connections were executed.
+
+## Supported subset and limitations
+
+- Required detection metadata: `id`, `title`, `description`, `author`, `date`, `status`, `logsource`, `detection`, `falsepositives`, `references`, `level`, and ATT&CK tags.
+- Conditions support named selectors, parentheses, AND, OR and NOT.
 - String modifiers: contains, startswith, endswith and all.
 - Field lookup is case-insensitive.
+- Unsupported constructs fail closed.
 
-Unsupported constructs fail closed. Timeframe aggregation, correlation rules, pipelines, wildcards, regular expressions, field mapping backends and full Sigma specification compatibility are outside v0.1.
+Full Sigma aggregation/timeframe semantics, wildcards, regular expressions, backend conversion, field mapping profiles and official pySigma conformance are not included. Use official Sigma tooling for production rule validation and backend conversion.
 
-## Architecture and security
+## Security and responsible use
 
-See the HLD/LLD architecture in docs/ARCHITECTURE.md and the threat model in docs/THREAT_MODEL.md. The engine parses rules as data, uses a fixed grammar and only evaluates supplied records. It has no live telemetry connectors and cannot execute remediation.
+The engine treats YAML as untrusted data and uses `yaml.safe_load`; it does not evaluate arbitrary Python, regex, shell commands or rule-provided code. Run only against synthetic or explicitly authorized records. Review matches and false-positive notes before operational decisions. This prototype cannot block, quarantine, isolate or remediate endpoints.
 
 ## Roadmap
 
-1. Expand rule conformance tests against a pinned Sigma specification subset.
-2. Add ATT&CK technique metadata validation and rule coverage reporting.
-3. Add deterministic time-window aggregation with explicit event-time semantics.
-4. Add adapters only as separately tested, read-only integrations.
-5. Add analyst feedback and false-positive evaluation datasets.
-
-## Responsible use
-
-Run against synthetic events or minimized data you are explicitly authorized to process. Do not commit production logs, credentials, customer data or personal information. Review each match and validate data provenance before operational decisions.
+1. Add official pySigma parser/backend conformance as an optional integration with pinned versions.
+2. Add explicit event-time threshold/correlation rules with deterministic late-event and duplicate handling.
+3. Add labelled validation corpora and report precision/recall only where ground truth exists.
+4. Add ATT&CK data-source coverage and versioned technique catalogue.
+5. Add read-only Wazuh/SIEM export adapters after exact lab versions are approved.
