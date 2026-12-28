@@ -1,0 +1,29 @@
+{
+  "process_exec": {
+    "process": {
+      "exec_id": "synthetic-exec-001",
+      "pid": 4421,
+      "uid": 0,
+      "cwd": "/",
+      "binary": "/tmp/worker",
+      "arguments": "--mode worker",
+      "flags": "execve rootcwd",
+      "start_time": "2026-12-28T11:31:00.000Z",
+      "parent_exec_id": "synthetic-parent-001",
+      "pod": {
+        "namespace": "apps",
+        "name": "demo-web",
+        "container": {
+          "id": "containerd://synthetic-container-02",
+          "name": "web",
+          "image": {
+            "id": "sha256:synthetic",
+            "name": "example/demo-web:1.0"
+          }
+        }
+      }
+    }
+  },
+  "node_name": "bari-k8s-node-01",
+  "time": "2026-12-28T11:31:00.000Z"
+}
